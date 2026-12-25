@@ -1,0 +1,310 @@
+---
+import Meldung from "../components/download/Meldung.astro";
+import Zeile from "../components/download/Zeile.astro";
+import { FIRST_START, INSTALL, LATER, LINUX, TERMINAL, fileName } from "../content/installieren";
+import { LINKS } from "../content/site";
+import Layout from "../layouts/Layout.astro";
+import { detectOs, MAIN_FILE, megabytes, OS_NAMES, type FileKind, type Os } from "../lib/dateien";
+import { release } from "../lib/release";
+import { software } from "../lib/seo";
+
+const systems = Object.keys(OS_NAMES) as Os[];
+const crumbs = [{ name: "Herunterladen", path: "/download/" }];
+const programs = release.assets.filter((a) => !a.name.endsWith(".json"));
+const FILE_ENDING: Partial<Record<FileKind, string>> = { deb: ".deb", rpm: ".rpm", appimage: "AppImage" };
+/** Läuft vor dem ersten Bild, damit die Seite nicht springt. Ohne JavaScript stehen alle drei Systeme untereinander. */
+const choose = `{const detect=${detectOs.toString()};const root=document.querySelector("[data-install]");const real=detect(navigator.userAgent,navigator.maxTouchPoints);const wish=location.hash.match(/^#(macos|windows|linux)/);root.dataset.real=real;root.dataset.os=wish?wish[1]:real==="phone"?"macos":real}`;
+---
+
+<Layout
+  title="Klarwert herunterladen für macOS, Windows und Linux"
+  description={`Klarwert ${release.version} kostenlos laden und Schritt für Schritt installieren. Für macOS, Windows und Linux, ohne Konto und ohne Terminal.`}
+  crumbs={crumbs}
+  data={[software]}
+>
+  <div data-install data-version={release.version}>
+    <div class="wide head">
+      <h1>Klarwert installieren.</h1>
+      <p class="lead">Ein Klick lädt die Datei. Danach führt dich diese Seite durch jeden Schritt, ohne Terminal.</p>
+      <div class="phone card" id="handy">
+        <h2>Klarwert läuft auf dem Computer.</h2>
+        <p class="soft">Schick dir den Link und öffne ihn dort. Die Datei lädst du dann mit einem Klick.</p>
+        <button type="button" class="button" data-share>Link teilen</button>
+      </div>
+      <nav class="tabs" aria-label="Dein System">
+        {systems.map((os) => <a href={`#${os}`} data-tab={os}>{OS_NAMES[os]}</a>)}
+      </nav>
+      <script is:inline set:html={choose} />
+    </div>
+
+    {systems.map((os) => {
+      const { fits, steps, held } = INSTALL[os];
+      const file = release.files[MAIN_FILE[os]];
+      return (
+        <section class="wide panel" id={os} data-panel={os} aria-label={OS_NAMES[os]}>
+          {steps.length > 0 ? (
+            <>
+              <div class="load">
+                <a class="button big" href={file.url} data-file={file.kind} data-start>
+                  <svg width="20" height="20" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2v9.5M4.8 7.6 9 11.8l4.2-4.2M2.5 15.8h13" /></svg>
+                  Für {OS_NAMES[os]} laden
+                </a>
+                <p class="small soft num">Version <span data-version-text>{release.version}</span> vom <span data-date>{release.dateText}</span>{file.size && <> · <span data-size={file.kind}>{file.size}</span></>}<br />{fits}</p>
+                <p class="small soft started" role="status" data-started></p>
+                {held && <p class="small soft">{held}</p>}
+              </div>
+              <div class="guide">
+                <h2>So geht es weiter</h2>
+                <ol>
+                  {steps.map(({ title, text, picture, action }, i) => (
+                    <li>
+                      <div class="say">
+                        <label><input type="checkbox" /><span class="no num" aria-hidden="true">{i + 1}</span><h3>{title}</h3><span class="sr">erledigt</span></label>
+                        <p class="soft">{text}</p>
+                        {action && <p class="only-mac"><a class="button quiet slim" href={action.href}>{action.label}</a></p>}
+                      </div>
+                      {picture && <Meldung kind={picture} file={file.name} />}
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </>
+          ) : (
+            <div class="packages">
+              <p class="small soft num">Version <span data-version-text>{release.version}</span> vom <span data-date>{release.dateText}</span> · {fits}</p>
+              {LINUX.map(({ kind, title, text, commands }) => (
+                <div class="package">
+                  <div>
+                    <h2>{title}</h2>
+                    <p><a class="button" href={release.files[kind].url} data-file={kind}>{FILE_ENDING[kind]} laden</a> {release.files[kind].size && <span class="small soft num" data-size={kind}>{release.files[kind].size}</span>}</p>
+                  </div>
+                  <div class="how">
+                    <p class="soft">{text}</p>
+                    {commands.map(({ label, line }) => <Zeile label={label} line={line.replaceAll("{name}", fileName(kind))} />)}
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+          {os !== "windows" && (
+            <details class="fold">
+              <summary>{TERMINAL.title}</summary>
+              <div>
+                <Zeile line={TERMINAL.line} />
+                <p>{TERMINAL.text} {TERMINAL[os]}</p>
+                <p><a href="/install.sh">{TERMINAL.read}</a></p>
+              </div>
+            </details>
+          )}
+        </section>
+      );
+    })}
+  </div>
+
+  <section class="wide files" aria-label="Alle Dateien">
+    <details class="fold" id="pruefsummen">
+      <summary>Alle Dateien und Prüfsummen</summary>
+      <div>
+        <p>Die Prüfsumme zeigt dir, ob deine Datei genau die von GitHub ist. Berechne sie im Terminal und vergleich sie mit der Tabelle: am Mac mit <code>shasum -a 256</code>, unter Linux mit <code>sha256sum</code>, unter Windows in der PowerShell mit <code>Get-FileHash</code>, jeweils gefolgt vom Dateinamen.</p>
+        <div class="scroll" tabindex="0" role="region" aria-label="Dateien und Prüfsummen">
+          <table class="small">
+            <thead><tr><th>Datei</th><th>Größe</th><th>SHA-256</th></tr></thead>
+            <tbody data-all>{programs.map((a) => <tr><td><a href={a.url}>{a.name}</a></td><td class="num">{megabytes(a.size)}</td><td><code>{a.sha256}</code></td></tr>)}</tbody>
+          </table>
+        </div>
+        <p><a href={release.url}>Release auf GitHub</a>, <a href={LINKS.releases}>ältere Versionen</a></p>
+      </div>
+    </details>
+  </section>
+
+  <section class="block wide first" aria-labelledby="erster-start">
+    <h2 id="erster-start">{FIRST_START.title}</h2>
+    <ol>{FIRST_START.steps.map(({ title, text }) => <li><h3>{title}</h3><p class="soft">{text}</p></li>)}</ol>
+    <p class="soft">Welche Datei du von deiner Bank brauchst, steht auch hier: <a href="/banken/">alle Bankanleitungen</a></p>
+  </section>
+
+  <section class="wide later" aria-label="Später">
+    {LATER.map(({ id, title, text }) => <div id={id}><h2>{title}</h2><div class="soft">{text.map((p) => <p set:html={p} />)}</div></div>)}
+  </section>
+
+</Layout>
+
+<style>
+  .head { padding-block: clamp(3rem, 7vw, 6rem) 0; }
+  .head .lead { max-width: 38rem; margin-block: 1.5rem 2.5rem; }
+  .phone { display: none; justify-items: start; gap: 1rem; margin-bottom: 2.5rem; padding: clamp(1.5rem, 5vw, 2.5rem); scroll-margin-top: 6rem; }
+  .phone h2 { font-size: clamp(1.6rem, 5vw, 2.25rem); }
+  [data-real="phone"] .phone, .phone:target { display: grid; }
+
+  .tabs { display: inline-flex; gap: 0.25rem; padding: 0.3rem; border-radius: 99px; background: var(--fill); }
+  .tabs a { padding: 0.65rem clamp(1rem, 4vw, 1.75rem); border-radius: 99px; color: var(--soft); font-weight: 600; text-decoration: none; }
+  .tabs a:hover { color: var(--text); }
+  [data-os="macos"] [data-tab="macos"], [data-os="windows"] [data-tab="windows"], [data-os="linux"] [data-tab="linux"] { background: var(--violet); color: var(--on-violet); }
+  [data-os="macos"] .panel:not(#macos), [data-os="windows"] .panel:not(#windows), [data-os="linux"] .panel:not(#linux) { display: none; }
+
+  .panel { display: grid; grid-template-columns: minmax(0, 21rem) minmax(0, 1fr); align-items: start; gap: 3rem clamp(2.5rem, 7vw, 7rem); padding-top: clamp(2.5rem, 5vw, 4rem); scroll-margin-top: 12rem; }
+  .load { position: sticky; top: 6.5rem; display: grid; justify-items: start; gap: 1.1rem; }
+  .big { min-height: 4.25rem; padding-inline: 2.1rem; font-size: 1.1875rem; }
+  .started:empty { display: none; }
+  .started { padding: 0.9rem 1.1rem; border-radius: 14px; background: var(--fill); color: var(--text); }
+  .guide h2 { margin-bottom: 2rem; font-size: clamp(1.75rem, 3vw, 2.5rem); scroll-margin-top: 6rem; }
+  ol { list-style: none; }
+  .guide li { display: grid; gap: 1.5rem; padding-block: 2rem; border-top: 1px solid var(--line); scroll-margin-top: 5.5rem; }
+  .guide label { display: flex; align-items: center; gap: 1rem; margin-bottom: 0.5rem; cursor: pointer; }
+  .guide h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); }
+  .guide .say > p { max-width: 38rem; padding-left: 3.25rem; }
+  .guide .say > p + p { margin-top: 1rem; }
+  input { position: absolute; width: 2.25rem; height: 2.25rem; margin: 0; opacity: 0; cursor: pointer; }
+  .no { display: grid; flex: none; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--fill); font-weight: 650; }
+  input:focus-visible + .no { outline: 3px solid var(--violet); outline-offset: 3px; }
+  .guide li.now .no { background: var(--violet); color: var(--on-violet); }
+  .guide input:checked + .no { background: var(--good); color: var(--bg); font-size: 0; }
+  .guide input:checked + .no::after { content: "✓"; font-size: 1.125rem; }
+  .guide li:has(input:checked) { gap: 0; padding-block: 1.25rem; }
+  .guide li:has(input:checked) :global(.stage), .guide li:has(input:checked) .say > p { display: none; }
+  .guide li:has(input:checked) label { margin: 0; color: var(--soft); }
+  .only-mac { display: none; }
+  [data-real="macos"] .only-mac { display: block; }
+
+  .packages { grid-column: 1 / -1; }
+  .package { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 1.5rem clamp(2rem, 5vw, 5rem); padding-block: 2.5rem; border-bottom: 1px solid var(--line); }
+  .package h2 { margin-bottom: 1.25rem; font-size: clamp(1.5rem, 2.6vw, 2rem); }
+  .package .num { margin-left: 0.75rem; }
+  .how { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 1rem; min-width: 0; }
+
+  .fold { grid-column: 1 / -1; border-block: 1px solid var(--line); }
+  .fold summary { padding-block: 1.25rem; font-weight: 600; cursor: pointer; }
+  .fold summary::marker { color: var(--violet); }
+  .fold > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.1rem; max-width: 52rem; padding-bottom: 2rem; }
+  .fold p { color: var(--soft); }
+  .fold code { font-family: var(--mono); font-size: 0.9em; }
+  .files { margin-top: -1px; scroll-margin-top: 6rem; }
+  .files .fold > div { max-width: none; }
+  .files .fold p { max-width: 52rem; }
+  .scroll { overflow-x: auto; }
+  th, td { padding: 0.65rem 1.5rem 0.65rem 0; border-top: 1px solid var(--line); text-align: left; white-space: nowrap; }
+  th { color: var(--soft); font-weight: 500; }
+
+  .first { display: grid; gap: clamp(2.5rem, 5vw, 4rem); }
+  .first ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 2.5rem clamp(2rem, 5vw, 4.5rem); counter-reset: n; }
+  .first li::before { counter-increment: n; content: counter(n); display: block; margin-bottom: 0.75rem; color: var(--violet); font-size: clamp(3rem, 6vw, 5rem); font-weight: 700; line-height: 1; letter-spacing: -0.05em; }
+  .first h3 { margin-bottom: 0.6rem; }
+  .later { padding-bottom: clamp(5rem, 11vw, 10rem); }
+  .later > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 1rem clamp(2rem, 6vw, 6rem); padding-block: 2.25rem; border-top: 1px solid var(--line); scroll-margin-top: 5rem; }
+  .later h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); line-height: 1.15; }
+  .later div div { display: grid; gap: 0.8rem; }
+
+  @media (max-width: 960px) {
+    .panel, .package, .later > div { grid-template-columns: minmax(0, 1fr); }
+    .load { position: static; }
+    .guide .say > p { padding-left: 0; }
+  }
+  @media (max-width: 480px) { .big, .phone .button { width: 100%; } .tabs { display: flex; } .tabs a { flex: 1; padding-inline: 0.5rem; text-align: center; } }
+</style>
+
+<script>
+  import { FILE_KINDS, megabytes, type FileKind } from "../lib/dateien";
+
+  const root = document.querySelector<HTMLElement>("[data-install]")!;
+  const panel = () => root.querySelector<HTMLElement>(`[data-panel="${root.dataset.os}"]`)!;
+
+  /* Reiter: Die Adresse merkt sich das System, ein Neuladen zeigt dasselbe. */
+  const tabs = [...root.querySelectorAll<HTMLAnchorElement>("[data-tab]")];
+  const show = (os: string) => {
+    root.dataset.os = os;
+    for (const tab of tabs) {
+      if (tab.dataset.tab === os) tab.setAttribute("aria-current", "true");
+      else tab.removeAttribute("aria-current");
+    }
+  };
+  show(root.dataset.os!);
+  for (const tab of tabs)
+    tab.addEventListener("click", (event) => {
+      event.preventDefault();
+      history.replaceState(null, "", tab.hash);
+      show(tab.dataset.tab!);
+    });
+
+  /* Geführte Schritte: Der erste offene ist hervorgehoben. */
+  const mark = (steps: HTMLElement) => {
+    const items = [...steps.querySelectorAll<HTMLLIElement>("li")];
+    const next = items.find((li) => !li.querySelector("input")!.checked);
+    for (const li of items) li.classList.toggle("now", li === next);
+    return next;
+  };
+  for (const list of root.querySelectorAll<HTMLElement>(".guide ol")) {
+    list.addEventListener("change", (event) => {
+      const next = mark(list);
+      if ((event.target as HTMLInputElement).checked) next?.scrollIntoView({ block: "nearest" });
+    });
+  }
+  const started = () => {
+    const box = panel();
+    box.querySelector("[data-started]")!.textContent = "Der Download läuft. Nichts passiert? Klick noch einmal auf den Knopf.";
+    mark(box.querySelector<HTMLElement>("ol")!);
+    box.querySelector(".guide h2")!.scrollIntoView({ block: "start" });
+  };
+  for (const button of root.querySelectorAll("[data-start]")) button.addEventListener("click", () => setTimeout(started, 150));
+
+  /* Vom Knopf der Startseite: #macos-laden startet den Download gleich. */
+  const begin = () => {
+    const os = location.hash.match(/^#(macos|windows|linux)(-laden)?$/);
+    if (!os) return;
+    show(os[1]);
+    if (!os[2]) return;
+    // Die Adresse ohne „-laden“, damit ein Neuladen nicht noch einmal lädt.
+    history.replaceState(null, "", `#${os[1]}`);
+    const start = panel().querySelector<HTMLAnchorElement>("[data-start]");
+    if (start) start.click();
+    else panel().scrollIntoView();
+  };
+  addEventListener("hashchange", begin);
+
+  const share = root.querySelector<HTMLButtonElement>("[data-share]")!;
+  share.addEventListener("click", async () => {
+    const url = `${location.origin}/download/`;
+    try {
+      if (navigator.share) return await navigator.share({ title: "Klarwert herunterladen", url });
+      await navigator.clipboard.writeText(url);
+      share.textContent = "Link kopiert ✓";
+    } catch {
+      // Teilen abgebrochen: nichts zu tun.
+    }
+  });
+
+  /* Ist seit dem letzten Bauen ein neues Release erschienen, zeigen die Knöpfe darauf. */
+  const newer = async () => {
+    const answer = await fetch("https://api.github.com/repos/Klarwert/Klarwert/releases/latest", { signal: AbortSignal.timeout(4000) });
+    if (!answer.ok) return;
+    const latest: { tag_name: string; published_at: string; assets: { name: string; size: number; browser_download_url: string; digest?: string }[] } = await answer.json();
+    const version = latest.tag_name.replace(/^v/, "");
+    if (version === root.dataset.version) return;
+    for (const [kind, pattern] of Object.entries(FILE_KINDS) as [FileKind, RegExp][]) {
+      const asset = latest.assets.find((a) => pattern.test(a.name));
+      // Fehlt eine Datei, ist das Release noch nicht fertig. Dann bleibt alles, wie es ist.
+      if (!asset) return;
+      const link = root.querySelector<HTMLAnchorElement>(`[data-file="${kind}"]`);
+      const before = link?.href.split("/").pop();
+      if (link) link.href = asset.browser_download_url;
+      for (const size of root.querySelectorAll(`[data-size="${kind}"]`)) size.textContent = megabytes(asset.size);
+      if (before) for (const text of root.querySelectorAll("[data-name-of], code")) text.textContent = text.textContent!.replaceAll(before, asset.name);
+    }
+    for (const text of root.querySelectorAll("[data-version-text]")) text.textContent = version;
+    for (const text of root.querySelectorAll("[data-date]")) text.textContent = new Date(latest.published_at).toLocaleDateString("de-DE", { day: "numeric", month: "long", year: "numeric" });
+    document.querySelector("[data-all]")!.replaceChildren(
+      ...latest.assets.filter((a) => !a.name.endsWith(".json")).map((a) => {
+        const row = document.createElement("tr");
+        row.innerHTML = `<td><a></a></td><td class="num"></td><td><code></code></td>`;
+        Object.assign(row.querySelector("a")!, { href: a.browser_download_url, textContent: a.name });
+        row.children[1].textContent = megabytes(a.size);
+        row.querySelector("code")!.textContent = a.digest?.replace("sha256:", "") ?? "";
+        return row;
+      }),
+    );
+  };
+  // Erst die neueste Datei, dann laden. Antwortet GitHub nicht, gilt der Stand der Seite.
+  newer().catch(() => {}).finally(begin);
+
+  const files = document.querySelector<HTMLDetailsElement>("#pruefsummen")!;
+  if (location.hash === "#pruefsummen") files.open = true;
+</script>

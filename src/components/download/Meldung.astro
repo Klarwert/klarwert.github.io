@@ -1,0 +1,115 @@
+---
+/** Nachgebaute Fenster von macOS und Windows. Der richtige Knopf ist markiert. Für Vorleseprogramme beschreibt `label` das Bild. */
+import type { Picture } from "../../content/installieren";
+import { logo } from "../../lib/app";
+interface Props { kind: Picture; file: string }
+const { kind, file } = Astro.props;
+// Dieselbe Meldung kommt je System einmal vor, die Verläufe im Logo brauchen eigene Kennungen.
+const icon = (id: string) => logo(`${id}-${kind}-${file.replace(/\W/g, "")}`);
+
+const LABELS: Record<Picture, string> = {
+  datei: `Die geladene Datei heißt ${file}.`,
+  ziehen: "Ein Fenster mit dem Symbol von Klarwert links und dem Ordner „Programme“ rechts. Ein Pfeil zeigt nach rechts.",
+  "mac-warnung": "Meldung: „Klarwert“ nicht geöffnet. Der Knopf „Fertig“ ist markiert.",
+  "mac-einstellung": "Einstellung „Datenschutz & Sicherheit“: „Klarwert“ wurde blockiert, um deinen Mac zu schützen. Der Knopf „Dennoch öffnen“ ist markiert.",
+  "mac-rueckfrage": "Meldung: „Klarwert“ öffnen? Der Knopf „Dennoch öffnen“ ist markiert.",
+  "win-weitere": "Blaues Fenster: Der Computer wurde durch Windows geschützt. Der Link „Weitere Informationen“ ist markiert.",
+  "win-trotzdem": "Dasselbe blaue Fenster, jetzt mit dem Knopf „Trotzdem ausführen“. Er ist markiert.",
+};
+---
+
+<div class:list={["stage", kind]} role="img" aria-label={LABELS[kind]}>
+  <div class="inner" aria-hidden="true">
+    {kind === "datei" && (
+      <div class="file"><span class="logo" set:html={icon("d")} /><span><b data-name-of={file}>{file.split("_").map((part, i) => <>{i > 0 && <>_<wbr /></>}{part}</>)}</b><small>Gerade geladen</small></span></div>
+    )}
+    {kind === "ziehen" && (
+      <div class="window">
+        <i class="lights"><u /><u /><u /></i>
+        <div class="drag">
+          <span><span class="logo" set:html={icon("z")} />Klarwert</span>
+          <svg width="96" height="36" viewBox="0 0 96 36" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18h84M74 5l14 13-14 13" /></svg>
+          <span>
+            <svg class="folder" viewBox="0 0 88 72"><path d="M4 14a8 8 0 0 1 8-8h19a8 8 0 0 1 6 2.6l5 5.4h34a8 8 0 0 1 8 8v36a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8z" fill="#3f9ee8" /><path d="M4 26h80v32a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8z" fill="#63b8f7" /><path d="m44 33-11 24m11-24 11 24m-19-8h16" fill="none" stroke="#2c86cf" stroke-width="4" stroke-linecap="round" /></svg>
+            Programme
+          </span>
+        </div>
+      </div>
+    )}
+    {kind === "mac-warnung" && (
+      <div class="alert">
+        <span class="logo" set:html={icon("w")} />
+        <b>„Klarwert“ nicht geöffnet</b>
+        <p>Apple konnte nicht überprüfen, ob „Klarwert“ frei von Schadsoftware ist, die deinen Mac beschädigen oder deine Privatsphäre verletzen kann.</p>
+        <span class="buttons"><span class="right">Fertig</span><span>In den Papierkorb legen</span></span>
+      </div>
+    )}
+    {kind === "mac-einstellung" && (
+      <div class="window settings">
+        <i class="lights"><u /><u /><u /></i>
+        <b>Datenschutz & Sicherheit</b>
+        <div class="row"><span>„Klarwert“ wurde blockiert, um deinen Mac zu schützen.</span><span class="buttons"><span class="right">Dennoch öffnen</span></span></div>
+      </div>
+    )}
+    {kind === "mac-rueckfrage" && (
+      <div class="alert">
+        <span class="logo" set:html={icon("r")} />
+        <b>„Klarwert“ öffnen?</b>
+        <p>Öffne es nicht, außer du bist sicher, dass die Quelle vertrauenswürdig ist.</p>
+        <span class="buttons"><span class="right">Dennoch öffnen</span><span>In den Papierkorb legen</span><span>Fertig</span></span>
+      </div>
+    )}
+    {(kind === "win-weitere" || kind === "win-trotzdem") && (
+      <div class="smart">
+        <b>Der Computer wurde durch Windows geschützt</b>
+        <p>Von Microsoft Defender SmartScreen wurde der Start einer unbekannten App verhindert. Die Ausführung dieser App stellt u. U. ein Risiko für den PC dar.</p>
+        {kind === "win-weitere" ? (
+          <><p><span class="right link">Weitere Informationen</span></p><span class="buttons"><span>Nicht ausführen</span></span></>
+        ) : (
+          <><p>App: <span data-name-of={file}>{file}</span><br />Herausgeber: Unbekannter Herausgeber</p><span class="buttons"><span class="right">Trotzdem ausführen</span><span>Nicht ausführen</span></span></>
+        )}
+      </div>
+    )}
+  </div>
+</div>
+
+<style>
+  /* Die Fenster sehen aus wie im System, deshalb eigene Farben. */
+  .stage { --win: #fff; --ink: #1d1d1f; --quiet: #6e6e73; --key: #e6e6ea; --edge: rgb(0 0 0 / 0.12); display: grid; place-items: center; padding: clamp(1.5rem, 4vw, 3rem) 1rem; border-radius: var(--radius); background: var(--fill); color: var(--ink); font-size: 0.9375rem; line-height: 1.45; }
+  @media (prefers-color-scheme: dark) { .stage { --win: #2b2b2f; --ink: #f5f5f7; --quiet: #a9a9b1; --key: #45454b; --edge: rgb(255 255 255 / 0.12); } }
+  .inner { display: grid; justify-items: center; width: 100%; }
+  .inner b { font-weight: 650; letter-spacing: -0.01em; }
+  .logo { display: block; width: 3.5rem; }
+  .file { display: flex; align-items: center; gap: 1rem; width: min(100%, 25rem); padding: 1rem 1.25rem; border-radius: 14px; background: var(--win); box-shadow: 0 0 0 1px var(--edge), 0 12px 32px rgb(0 0 0 / 0.14); }
+  .file .logo { width: 2.75rem; flex: none; }
+  .file b { overflow-wrap: anywhere; line-height: 1.3; }
+  .file small { display: block; color: var(--quiet); font-size: 0.875rem; }
+  .window, .alert { border-radius: 16px; background: var(--win); box-shadow: 0 0 0 1px var(--edge), 0 18px 48px rgb(0 0 0 / 0.2); }
+  .window { width: min(100%, 29rem); }
+  .lights { display: flex; gap: 0.5rem; padding: 0.9rem 1rem 0; }
+  .lights u { width: 0.75rem; height: 0.75rem; border-radius: 50%; background: #ff5f57; }
+  .lights u:nth-child(2) { background: #febc2e; }
+  .lights u:nth-child(3) { background: #28c840; }
+  .drag { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; justify-items: center; padding: 1.75rem 1rem 2rem; }
+  .drag > span { display: grid; justify-items: center; gap: 0.6rem; }
+  .drag > svg { width: clamp(3rem, 14vw, 6rem); color: var(--violet); }
+  .drag .logo, .folder { width: 5rem; }
+  .folder { height: 5rem; }
+  .settings > b { display: block; padding: 0.9rem 1.25rem 0.5rem; font-size: 1.125rem; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 0.5rem 1rem 1.25rem; padding: 0.9rem 1rem; border-radius: 10px; background: color-mix(in srgb, var(--key) 45%, transparent); }
+  .row .buttons { flex: none; width: auto; margin: 0; }
+  .alert { display: grid; gap: 0.75rem; width: min(100%, 18rem); padding: 1.4rem 1.25rem 1.25rem; }
+  .alert p { font-size: 0.875rem; }
+  .buttons { display: grid; gap: 0.5rem; width: 100%; margin-top: 0.4rem; }
+  .buttons > span { padding: 0.4rem 0.9rem; border-radius: 99px; background: var(--key); font-size: 0.9rem; font-weight: 500; text-align: center; }
+  .right { position: relative; outline: 3px solid var(--violet); outline-offset: 3px; }
+  .smart { display: grid; gap: 1rem; width: min(100%, 31rem); padding: 1.75rem 1.75rem 1.5rem; background: #0a55b5; color: #fff; box-shadow: 0 18px 48px rgb(0 0 0 / 0.25); }
+  .smart b { font-size: 1.375rem; line-height: 1.25; }
+  .smart .link { display: inline-block; padding-inline: 0.2rem; text-decoration: underline; }
+  .smart .right { outline-color: #fff; }
+  .smart .buttons { display: flex; flex-wrap: wrap; justify-content: end; gap: 0.75rem; }
+  .smart .buttons > span { border-radius: 0; background: #0a55b5; box-shadow: inset 0 0 0 2px #fff; }
+  .smart .buttons .right { background: #fff; color: #0a3f86; }
+  .smart p span { overflow-wrap: anywhere; }
+  @media (max-width: 480px) { .row { flex-direction: column; align-items: start; } .smart { padding: 1.25rem; } }
+</style>

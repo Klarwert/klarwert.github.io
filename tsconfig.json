@@ -1,0 +1,14 @@
+{
+  "extends": "astro/tsconfigs/strict",
+  "include": [".astro/types.d.ts", "src", "tests", "*.ts"],
+  "exclude": ["dist", ".app", "node_modules"],
+  "compilerOptions": {
+    "paths": {
+      "@app/*": ["./.app/src/*"],
+      "react": ["./src/lib/app-ersatz.ts"],
+      "@/i18n": ["./src/lib/app-ersatz.ts"],
+      "@/stores/settingsStore": ["./src/lib/app-ersatz.ts"],
+      "@/*": ["./.app/src/*"]
+    }
+  }
+}

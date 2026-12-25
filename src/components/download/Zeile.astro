@@ -1,0 +1,38 @@
+---
+/** Eine Zeile zum Kopieren. Sie lässt sich seitlich schieben und bricht nie um. */
+interface Props { line: string; label?: string }
+const { line, label } = Astro.props;
+---
+
+<div class="line">
+  {label && <span class="small soft">{label}</span>}
+  <div>
+    <code tabindex="0">{line}</code>
+    <button type="button" class="button quiet slim" data-copy hidden>Kopieren</button>
+  </div>
+</div>
+
+<style>
+  .line { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.3rem; min-width: 0; }
+  .line > div { display: flex; align-items: center; gap: 0.5rem; padding: 0.4rem 0.4rem 0.4rem 1.1rem; border-radius: 16px; background: var(--fill); }
+  code { flex: 1; min-width: 0; padding-block: 0.6rem; overflow-x: auto; scrollbar-width: none; font: 0.9375rem/1.4 var(--mono); white-space: pre; }
+  button { flex: none; min-width: 6.25rem; background: var(--raised); }
+</style>
+
+<script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>("[data-copy]")) {
+    button.hidden = false;
+    button.addEventListener("click", async () => {
+      const code = button.previousElementSibling!;
+      try {
+        await navigator.clipboard.writeText(code.textContent!.trim());
+        button.textContent = "Kopiert ✓";
+      } catch {
+        // Ohne Erlaubnis für die Zwischenablage: Zeile markieren, damit ⌘C oder Strg+C genügt.
+        getSelection()?.selectAllChildren(code);
+        button.textContent = "Markiert";
+      }
+      setTimeout(() => (button.textContent = "Kopieren"), 2500);
+    });
+  }
+</script>

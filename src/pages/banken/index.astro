@@ -1,0 +1,54 @@
+---
+import Suche from "../../components/Suche.astro";
+import { automatic, GUIDES_DATE, shortInfo } from "../../content/banken";
+import { LINKS } from "../../content/site";
+import Layout from "../../layouts/Layout.astro";
+import { bankPath, count, GROUPS, hasPage, providers } from "../../lib/anbieter";
+---
+
+<Layout
+  title={`Umsätze als CSV exportieren: ${count} Banken und Broker`}
+  description={`Anleitungen für ${count} Banken, Broker und Finanz-Apps: So lädst du deine Umsätze als CSV oder Excel herunter. Auch, wo es keinen brauchbaren Export gibt.`}
+  crumbs={[{ name: "Banken", path: "/banken/" }]}
+>
+  <div class="wide page">
+    <h1>So bekommst du deine Umsätze.</h1>
+    <p class="lead">Als Datei von {count} Banken, Brokern und Apps, Schritt für Schritt. Bei vielen Banken holt Klarwert sie auf Wunsch auch selbst ab. Stand {GUIDES_DATE}.</p>
+    <Suche label="Bank, Broker oder App suchen" empty={`Dafür gibt es noch keine Anleitung. Such im Online-Banking bei den Umsätzen nach „Export“ oder „CSV“. Klarwert erkennt den Aufbau meist von selbst. <a href="${LINKS.idea}">Anleitung vorschlagen</a>`}>
+      {GROUPS.map(({ key, title }) => {
+        const all = providers.filter((p) => p.group === key);
+        const [ready, rest] = [all.filter(hasPage), all.filter((p) => !hasPage(p))];
+        return (
+          <section data-group aria-labelledby={key}>
+            <h2 id={key}>{title}</h2>
+            <div>
+              <ul class="ready">
+                {ready.map((p) => <li data-search={`${p.name} ${p.aliases ?? ""}`}><a href={bankPath(p)}><strong>{p.name}</strong><span class="small">{automatic(p).label}</span></a></li>)}
+              </ul>
+              {rest.length > 0 && <ul class="rest">{rest.map((p) => <li data-search={`${p.name} ${p.aliases ?? ""}`}><strong>{p.name}</strong> <span class="small soft">{shortInfo(p)}</span></li>)}</ul>}
+            </div>
+          </section>
+        );
+      })}
+    </Suche>
+    <p class="soft text"><strong>Automatisch</strong> heißt: Klarwert kann neue Buchungen selbst abrufen, wenn du es einschaltest. <strong>Meist automatisch</strong> heißt: Das klappt bei vielen dieser Banken über Enable Banking. <a href="/datenschutz/">Was dabei übertragen wird</a></p>
+  </div>
+</Layout>
+
+<style>
+  .page { padding-block: clamp(3rem, 7vw, 6rem) clamp(5rem, 11vw, 10rem); }
+  h1 { max-width: 14ch; }
+  .page > .lead { max-width: 44rem; margin-block: 1.75rem 2.5rem; }
+  section { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); gap: 1.5rem clamp(2rem, 5vw, 5rem); margin-bottom: clamp(3.5rem, 7vw, 6rem); scroll-margin-top: 6rem; }
+  h2 { font-size: clamp(1.75rem, 3vw, 2.5rem); }
+  ul { list-style: none; }
+  .ready { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 0 clamp(1.5rem, 3vw, 3rem); }
+  .ready a { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding-block: 0.95rem; border-top: 1px solid var(--line); color: var(--soft); text-decoration: none; }
+  .ready strong { color: var(--text); font-size: 1.1875rem; font-weight: 650; letter-spacing: -0.02em; }
+  .ready span { flex: none; }
+  .ready a:hover strong { color: var(--violet); }
+  .rest { margin-top: 1.75rem; }
+  .rest li { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: 0.1rem 1.5rem; padding-block: 0.6rem; border-top: 1px solid var(--line); }
+  .rest strong { font-weight: 500; }
+  @media (max-width: 860px) { section, .rest li { grid-template-columns: minmax(0, 1fr); } }
+</style>

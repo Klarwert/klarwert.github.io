@@ -1,0 +1,46 @@
+---
+import { NAV } from "../content/site";
+import { logo } from "../lib/app";
+const here = Astro.url.pathname;
+const current = (href: string) => (here.startsWith(href) ? "page" : undefined);
+---
+
+<header>
+  <div class="wide bar">
+    <a href="/" class="brand" aria-label="Klarwert, zur Startseite"><span class="mark" set:html={logo("kopf")} /><span class="word">Klarwert</span></a>
+    <nav aria-label="Hauptmenü" class="links">
+      {NAV.map(({ href, label }) => <a href={href} aria-current={current(href)}>{label}</a>)}
+    </nav>
+    <a href="/download/" class="button slim" aria-current={current("/download/")}>Herunterladen</a>
+    <details class="menu">
+      <summary aria-label="Menü"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 7h16M3 15h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary>
+      <nav aria-label="Menü">
+        {NAV.map(({ href, label }) => <a href={href} aria-current={current(href)}>{label}</a>)}
+      </nav>
+    </details>
+  </div>
+</header>
+
+<style>
+  header { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(16px); }
+  .bar { display: flex; align-items: center; gap: 0.5rem 1.75rem; height: 4.5rem; }
+  .brand { display: flex; align-items: center; gap: 0.7rem; min-width: 0; margin-right: auto; color: var(--text); font-size: 1.25rem; font-weight: 600; letter-spacing: -0.03em; text-decoration: none; }
+  .mark { flex: none; width: 1.875rem; }
+  .word { overflow: hidden; }
+  .links { display: flex; gap: 1.75rem; }
+  nav a { color: var(--soft); font-size: 0.9875rem; text-decoration: none; }
+  nav a:hover, nav a[aria-current] { color: var(--text); }
+  .menu { display: none; position: relative; }
+  summary { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin-right: -0.6rem; list-style: none; cursor: pointer; }
+  summary::-webkit-details-marker { display: none; }
+  .menu nav { position: absolute; right: 0; top: 3.25rem; display: grid; min-width: 14rem; padding: 0.5rem; border-radius: var(--radius); background: var(--raised); box-shadow: 0 16px 48px rgb(0 0 0 / 0.35), 0 0 0 1px var(--line); }
+  .menu nav a { padding: 0.75rem 1rem; border-radius: 12px; color: var(--text); font-size: 1.0625rem; }
+  .menu nav a[aria-current] { background: var(--fill); }
+  @media (max-width: 860px) {
+    .links { display: none; }
+    .menu { display: block; }
+    .bar { gap: 0.75rem; }
+    .bar > :not(.brand) { flex: none; }
+  }
+  @media (max-width: 370px) { .word { display: none; } }
+</style>

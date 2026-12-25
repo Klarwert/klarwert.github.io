@@ -1,0 +1,26 @@
+version: 2
+
+# Ein gemeinsamer Vorschlag pro Woche. Neue Hauptversionen kommen von Hand, Sicherheitsupdates warten nicht.
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+    groups:
+      pakete:
+        patterns: ["*"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+    groups:
+      aktionen:
+        patterns: ["*"]

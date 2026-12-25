@@ -1,0 +1,43 @@
+{
+  "name": "klarwert-website",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "app": "node scripts/app-holen.mjs",
+    "dev": "npm run app && astro dev",
+    "build": "npm run app && astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "ausprobieren": "node scripts/ausprobieren.mjs",
+    "bilder": "node scripts/bilder.mjs",
+    "test": "playwright test",
+    "lighthouse": "node scripts/lighthouse.mjs",
+    "links": "node scripts/links.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^7.5.3"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@axe-core/playwright": "^4.14.1",
+    "@fontsource/inter": "^5.3.2",
+    "@playwright/test": "^1.66.1",
+    "@sqlite.org/sqlite-wasm": "^3.55.0-build1",
+    "chrome-launcher": "^1.2.3",
+    "fontkitten": "^1.0.3",
+    "lighthouse": "^13.9.1",
+    "sharp": "^0.35.6",
+    "typescript": "^6.0.3"
+  },
+  "overrides": {
+    "css-what": "^8.1.0",
+    "css-select": "^7.0.0",
+    "domutils": "^4.1.2"
+  }
+}

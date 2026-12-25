@@ -1,0 +1,47 @@
+---
+/** Ein Knopf für das erkannte System. Ohne JavaScript führt er zur Download-Seite. */
+import { MAIN_FILE, OS_NAMES, type Os } from "../lib/dateien";
+import { release } from "../lib/release";
+const notes = Object.fromEntries((Object.keys(OS_NAMES) as Os[]).map((os) => [os, release.files[MAIN_FILE[os]].size]));
+---
+
+<div class="get" data-get data-version={release.version} data-sizes={JSON.stringify(notes)}>
+  <a href="/download/" class="button" data-main>
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-icon d="M9 2v9.5M4.8 7.6 9 11.8l4.2-4.2M2.5 15.8h13" /></svg>
+    <span data-label>Kostenlos herunterladen</span>
+  </a>
+  <p class="small soft">
+    <span class="num" data-note>Version {release.version} für Mac, Windows und Linux</span> <a href="/download/" data-others>Andere Systeme</a>
+    <span class="free">Kostenlos, ohne Konto, Open Source</span>
+  </p>
+</div>
+
+<style>
+  .get { display: grid; justify-items: start; gap: 0.85rem; }
+  .button { min-height: 3.75rem; padding-inline: 1.9rem; font-size: 1.125rem; }
+  .free { display: block; margin-top: 0.15rem; }
+  p a { margin-left: 0.6rem; color: inherit; }
+</style>
+
+<script>
+  import { detectOs, OS_NAMES } from "../lib/dateien";
+
+  for (const box of document.querySelectorAll<HTMLElement>("[data-get]")) {
+    const os = detectOs(navigator.userAgent, navigator.maxTouchPoints);
+    const main = box.querySelector<HTMLAnchorElement>("[data-main]")!;
+    const label = box.querySelector("[data-label]")!;
+    const note = box.querySelector("[data-note]")!;
+    if (os === "phone") {
+      note.textContent = "Klarwert läuft auf dem Computer. Schick dir den Link.";
+      label.textContent = "Link teilen";
+      box.querySelector("[data-icon]")!.setAttribute("d", "M9 11.5V2M4.8 6.2 9 2l4.2 4.2M3 9.5v6h12v-6");
+      box.querySelector<HTMLElement>("[data-others]")!.hidden = true;
+      main.href = "/download/#handy";
+    } else {
+      const size = JSON.parse(box.dataset.sizes!)[os];
+      label.textContent = `Für ${OS_NAMES[os]} laden`;
+      note.textContent = [`Version ${box.dataset.version}`, size].filter(Boolean).join(" · ");
+      main.href = `/download/#${os}-laden`;
+    }
+  }
+</script>

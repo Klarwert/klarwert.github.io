@@ -1,0 +1,101 @@
+---
+import type { Provider } from "@app/lib/providers/guides";
+import AppBild from "../../components/AppBild.astro";
+import DownloadButton from "../../components/DownloadButton.astro";
+import { automatic, GUIDES_DATE, layout, mistakes, pageTexts, reportUrl, result, shortName } from "../../content/banken";
+import Layout from "../../layouts/Layout.astro";
+import { bankPath, GROUPS, withPage } from "../../lib/anbieter";
+
+export const getStaticPaths = () => withPage.map((p) => ({ params: { id: p.id }, props: { p } }));
+const { p } = Astro.props as { p: Provider };
+const { name, heading, title, description, file } = pageTexts(p);
+const table = layout(p);
+const way = automatic(p);
+const group = GROUPS.find((g) => g.key === p.group)!;
+/** Die nächsten sechs derselben Gruppe, damit jede Seite von mehreren anderen aus erreichbar ist */
+const same = withPage.filter((o) => o.group === p.group);
+const place = same.indexOf(p);
+const others = [...same.slice(place + 1), ...same.slice(0, place)].slice(0, 6);
+---
+
+<Layout title={title} description={description} crumbs={[{ name: "Banken", path: "/banken/" }, { name, path: bankPath(p) }]}>
+  <article class="wide">
+    <p class="small"><a href="/banken/" class="soft">Alle Banken, Broker und Apps</a></p>
+    <h1>{heading}</h1>
+    <ol class="steps">{p.steps.map(([de]) => <li><p>{de}</p></li>)}</ol>
+    {p.note && <p class="note">{p.note[0]}</p>}
+    <p class="small soft">Stand {GUIDES_DATE}. <a href={reportUrl(p)}>Stimmt etwas nicht?</a></p>
+
+    <section aria-labelledby="datei">
+      <h2 id="datei">Was in der Datei steht</h2>
+      <div>
+        {table ? (
+          <>
+            <p class="soft">Die {file === "CSV" ? "CSV-Datei" : "Datei"} von {name} hat {table.count} Spalten{file === "CSV" && <>, getrennt durch {table.separator === "Komma" ? "Kommas" : "Semikolons"}</>}. Das sind die wichtigsten:</p>
+            <table>
+              <thead class="sr"><tr><th scope="col">Spalte</th><th scope="col">Bedeutung</th></tr></thead>
+              <tbody>{table.columns.map((c) => <tr><th scope="row">{c.name}</th><td>{c.meaning}</td></tr>)}</tbody>
+            </table>
+          </>
+        ) : (
+          <p class="soft">{p.file === "account" ? "Eine Zeile je Buchung, mit Datum, Betrag, Verwendungszweck und meist auch dem Namen der Gegenseite." : "Eine Zeile je Geschäft, mit Datum, Wertpapier, Stückzahl und Preis."} Eine Tabelle also, die du auch in Excel oder Numbers öffnen kannst.</p>
+        )}
+      </div>
+    </section>
+
+    <section aria-labelledby="fehler">
+      <h2 id="fehler">Häufige Fehler</h2>
+      <dl>{mistakes(p).map((m) => <div><dt>{m.title}</dt><dd>{m.text}</dd></div>)}</dl>
+    </section>
+
+    <section aria-labelledby="automatisch">
+      <h2 id="automatisch">{p.group === "app" ? "Und danach?" : "Geht es auch automatisch?"}</h2>
+      <p class="soft">{way.text}</p>
+    </section>
+
+    <aside>
+      <h2>Und was machst du mit der Datei?</h2>
+      <p class="lead">{p.group === "app" ? "" : "Zieh sie in Klarwert. "}{result(p)} Alles auf deinem Rechner, kostenlos.</p>
+      <DownloadButton />
+      {p.file === "account" ? (
+        <AppBild name="transaktionen" narrow="verfuegbar" alt="Die Buchungen in Klarwert, jede mit ihrer Kategorie." sizes="(max-width: 1420px) 84vw, 1160px" />
+      ) : (
+        <AppBild name="depot" narrow="verlauf" alt="Das Depot in Klarwert mit Wert und eingezahltem Geld im Verlauf." sizes="(max-width: 1420px) 84vw, 1160px" />
+      )}
+    </aside>
+
+    <nav aria-label={`Weitere ${group.title}`}>
+      <h2>{p.group === "app" ? "Andere Programme" : group.title}</h2>
+      <ul>{others.map((o) => <li><a href={bankPath(o)}>{shortName(o)}</a></li>)}<li><a href="/banken/" class="more">Alle</a></li></ul>
+    </nav>
+  </article>
+</Layout>
+
+<style>
+  article { padding-block: clamp(2rem, 5vw, 4rem) clamp(5rem, 10vw, 9rem); }
+  h1 { max-width: 17ch; margin-block: 1.25rem clamp(2.5rem, 5vw, 4rem); font-size: clamp(2.3rem, 5.6vw, 4.75rem); }
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 2.25rem clamp(2rem, 5vw, 4.5rem); list-style: none; counter-reset: step; }
+  .steps li { counter-increment: step; }
+  .steps li::before { content: counter(step); display: block; margin-bottom: 0.9rem; color: var(--violet); font-size: clamp(3.25rem, 7vw, 6rem); font-weight: 700; line-height: 0.9; letter-spacing: -0.05em; }
+  .steps p { max-width: 26rem; font-size: clamp(1.15rem, 1.7vw, 1.375rem); font-weight: 500; line-height: 1.45; letter-spacing: -0.012em; }
+  .note { max-width: 46rem; margin-top: 2.5rem; padding: 1.1rem 1.4rem; border-radius: var(--radius); background: var(--surface); }
+  .note + .small, .steps + .small { margin-top: 1.5rem; }
+  section { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 1.5rem clamp(2rem, 6vw, 6rem); margin-top: clamp(4rem, 8vw, 7rem); }
+  section h2, nav h2 { font-size: clamp(1.75rem, 3vw, 2.5rem); }
+  table { width: 100%; margin-top: 1.25rem; }
+  th, td { padding: 0.75rem 1.5rem 0.75rem 0; border-top: 1px solid var(--line); text-align: left; vertical-align: top; }
+  tbody th { width: 45%; font: 0.9375rem/1.6 var(--mono); overflow-wrap: anywhere; }
+  td { color: var(--soft); }
+  dl div { padding-block: 1.1rem; border-top: 1px solid var(--line); }
+  dl div:first-child { padding-top: 0; border: 0; }
+  dt { font-size: 1.1875rem; font-weight: 650; letter-spacing: -0.02em; }
+  dd { color: var(--soft); }
+  aside { display: grid; justify-items: start; gap: 1.5rem; margin-top: clamp(4rem, 8vw, 7rem); padding: clamp(1.75rem, 5vw, 4.5rem); border-radius: 28px; background: var(--surface); }
+  aside .lead { max-width: 44rem; margin-bottom: 0.5rem; }
+  aside :global(figure) { margin-top: 1.5rem; }
+  nav { margin-top: clamp(4rem, 8vw, 7rem); }
+  nav ul { display: flex; flex-wrap: wrap; gap: 0.6rem 2rem; margin-top: 1.25rem; list-style: none; font-size: 1.1875rem; }
+  @media (max-width: 860px) { section { grid-template-columns: minmax(0, 1fr); } }
+  /* Am Handy steht die Bedeutung unter dem Spaltennamen, sonst bricht er mitten im Wort um. */
+  @media (max-width: 560px) { tbody, tr, tbody th, tbody td { display: block; } tbody th { width: auto; padding-bottom: 0; } tbody td { padding-top: 0.15rem; border: 0; } }
+</style>

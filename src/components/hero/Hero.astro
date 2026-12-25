@@ -1,0 +1,74 @@
+---
+/** Der laufende Text sitzt in einem Band, das sich rechts zum passenden Bild öffnet. Texte: src/content/hero.ts */
+import { HERO } from "../../content/hero";
+import { DEMO } from "../../lib/app";
+import DownloadButton from "../DownloadButton.astro";
+import Scenes from "./Scenes.astro";
+import Ticker from "./Ticker.astro";
+---
+
+<div class="clip"><section class="hero" data-hero>
+  <h1>{HERO.title}</h1>
+  <div class="band"><Ticker /></div>
+  <Scenes />
+  <div class="copy">
+    <p class="lead">{HERO.lead}</p>
+    <DownloadButton />
+    {DEMO && <p class="try"><a href="/ausprobieren/" class="more">Erst im Browser ausprobieren</a></p>}
+  </div>
+</section></div>
+
+<style>
+  .try { margin-top: 1.25rem; }
+  .clip { overflow-x: clip; }
+  /* Das Bild ist im Verhältnis 760 × 560 gezeichnet, sein Band beginnt links 330 tief und ist 64 dick. */
+  .hero { --w: min(52vw, 760px); --unit: calc(var(--w) / 760); --band: calc(64 * var(--unit)); display: grid; grid-template: minmax(calc(298 * var(--unit)), auto) var(--band) minmax(calc(198 * var(--unit)), auto) auto / minmax(0, 1fr) var(--w); width: min(100% - 2 * var(--edge), var(--wide)); margin: clamp(1.5rem, 5vh, 3.5rem) auto clamp(3rem, 7vw, 6rem); }
+  h1 { align-self: end; padding-bottom: 1.6rem; }
+  .hero > :global(.stage) { grid-area: 2 / 2; margin-top: calc(-298 * var(--unit)); }
+  .hero > :global(.sample) { grid-area: 4 / 2; padding-top: 0.75rem; }
+  .band { position: relative; grid-area: 2 / 1; display: flex; align-items: center; }
+  .band::before { content: ""; position: absolute; inset: 0 0 0 -50vw; background: var(--violet); opacity: 0.2; }
+  .band :global(p) { position: relative; }
+  .copy { grid-area: 3 / 1 / 5; display: grid; align-content: start; gap: 1.75rem; padding: 1.75rem 2.5rem 0 0; }
+  @media (max-width: 1000px) {
+    .hero { --w: 100%; --band: 5rem; display: flex; flex-direction: column; }
+    h1 { align-self: start; }
+    .copy { order: 1; padding: 0 0 2.5rem; }
+    .band { order: 2; height: var(--band); }
+    .band::before { inset-inline: -50vw; }
+    .hero > :global(.stage) { order: 3; margin-top: 0; }
+    .hero > :global(.sample) { order: 4; }
+  }
+</style>
+
+<script>
+  import { LINES, type HeroLine } from "../../content/hero";
+  import { startTicker } from "../../scripts/ticker";
+  const hero = document.querySelector<HTMLElement>("[data-hero]");
+  if (hero) {
+    const stage = hero.querySelector("[data-stage]")!;
+    const euro = new Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR" });
+    const show = (line: HeroLine) => {
+      for (const s of hero.querySelectorAll<HTMLElement>("[data-scene]")) s.classList.toggle("on", s.dataset.scene === line.scene);
+      for (const b of hero.querySelectorAll<HTMLElement>("[data-branch]")) b.classList.toggle("on", b.dataset.branch === line.branch);
+    };
+    /** Die Summe im Zweig zählt um den Betrag der Buchung hoch. */
+    const count = ({ branch, cents = 0 }: HeroLine) => {
+      for (const value of hero.querySelectorAll<SVGTextElement>(`[data-branch="${branch}"] [data-cents]`)) {
+        const [total, start] = [Number(value.dataset.cents), performance.now() + 450];
+        const step = (now: number) => {
+          const t = Math.min(1, Math.max(0, (now - start) / 700));
+          value.textContent = euro.format((total - cents * (1 - t) ** 3) / 100);
+          if (t < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      }
+    };
+    show(LINES[0]);
+    startTicker(hero, LINES, (line) => {
+      stage.classList.add("live");
+      show(line);
+      if (line.cents) count(line);
+    });
+  }
+</script>

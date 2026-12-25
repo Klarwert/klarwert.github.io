@@ -1,0 +1,14 @@
+---
+/** /impressum/ entsteht erst, wenn in src/content/impressum.ts etwas steht. */
+import { IMPRINT } from "../content/impressum";
+import Layout from "../layouts/Layout.astro";
+export const getStaticPaths = () => (IMPRINT.lines.length ? [{ params: { recht: "impressum" } }] : []);
+---
+
+<Layout title="Impressum von Klarwert" description="Wer für die Website von Klarwert verantwortlich ist, mit Anschrift und E-Mail-Adresse." crumbs={[{ name: "Impressum", path: "/impressum/" }]} hidden>
+  <section class="wide block">
+    <h1>Impressum</h1>
+    <p class="lead" style="margin-top:2rem">{IMPRINT.lines.map((line) => <>{line}<br /></>)}</p>
+    <p class="lead" style="margin-top:1.5rem">E-Mail: <a href={`mailto:${IMPRINT.email}`}>{IMPRINT.email}</a></p>
+  </section>
+</Layout>

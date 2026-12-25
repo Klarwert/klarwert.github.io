@@ -1,0 +1,67 @@
+/* Farben kommen aus der App (src/lib/app.ts), hier stehen nur Maße, Schrift und gemeinsame Bausteine. */
+:root {
+  --on-violet: #fff;
+  --gold: #cb9232;
+  --good: #0a7a2c;
+  --bad: #c42a27;
+  --radius: 20px;
+  --edge: clamp(1.25rem, 4.5vw, 4rem);
+  --wide: 1320px;
+  --font: -apple-system, "Segoe UI Variable Text", "Segoe UI", Inter, system-ui, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, "Cascadia Code", "Liberation Mono", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --on-violet: #0b0a10;
+    --gold: #e6c07f;
+    --good: #45c96b;
+    --bad: #ff736c;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--bg); color: var(--text); font: 400 1.0625rem/1.6 var(--font); -webkit-text-size-adjust: 100%; scroll-padding-top: 5.5rem; }
+body { margin: 0; overflow-wrap: break-word; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure, table { margin: 0; }
+ul, ol { padding: 0; }
+img, svg { display: block; max-width: 100%; }
+img { height: auto; }
+button, input, select { font: inherit; color: inherit; }
+table { border-collapse: collapse; }
+
+h1, h2, h3 { font-weight: 700; letter-spacing: -0.04em; text-wrap: balance; }
+h1 { font-size: clamp(2.75rem, 7.2vw, 6rem); line-height: 0.98; }
+h2 { font-size: clamp(2.1rem, 4.6vw, 4rem); line-height: 1.02; }
+h3 { font-size: 1.375rem; line-height: 1.2; letter-spacing: -0.025em; }
+
+a { color: var(--violet); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--violet); outline-offset: 3px; border-radius: 6px; }
+::selection { background: var(--violet); color: var(--on-violet); }
+
+/* Lange Wörter trennen sich auf schmalen Bildschirmen, statt über den Rand zu ragen. */
+@media (max-width: 380px) { h1, h2, h3, h4, summary, li, a { overflow-wrap: anywhere; hyphens: auto; } }
+
+.wide { width: min(100% - 2 * var(--edge), var(--wide)); margin-inline: auto; }
+.text { max-width: 42rem; }
+.lead { font-size: clamp(1.15rem, 1.6vw, 1.4rem); line-height: 1.5; color: var(--soft); text-wrap: pretty; }
+.soft { color: var(--soft); }
+.small { font-size: 0.9375rem; line-height: 1.5; }
+.num { font-variant-numeric: tabular-nums; }
+.block { padding-block: clamp(5rem, 11vw, 10rem); }
+.card { background: var(--surface); border-radius: var(--radius); }
+
+.button { display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; min-height: 3.25rem; padding: 0.7rem 1.6rem; border: 0; border-radius: 99px; background: var(--violet); color: var(--on-violet); font-weight: 600; text-decoration: none; cursor: pointer; }
+.button:hover { filter: brightness(1.08); }
+.button.quiet { background: var(--fill); color: var(--text); }
+.button.slim { min-height: 2.5rem; padding: 0.35rem 1.1rem; font-size: 0.9375rem; }
+
+.more { font-weight: 600; text-decoration: none; }
+.more::after { content: " →"; }
+.more:hover { text-decoration: underline; }
+
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; left: 1rem; top: -4rem; z-index: 20; }
+.skip:focus { top: 1rem; }
+[hidden] { display: none !important; }

@@ -1,0 +1,41 @@
+---
+/** Fragen zum Aufklappen, ohne JavaScript. Eine geöffnete Adresse mit # klappt die Frage auf. */
+import type { Question } from "../content/faq";
+interface Props {
+  items: Question[];
+  /** Kennungen vergeben, damit jede Frage eine eigene Adresse hat. Nur auf einer Seite sinnvoll. */
+  anchors?: boolean;
+}
+const { items, anchors = false } = Astro.props;
+---
+
+<div class="questions">
+  {items.map(({ id, q, a }) => (
+    <details id={anchors ? id : undefined}>
+      <summary><h3>{q}</h3></summary>
+      <div class="answer-text">{a.map((p) => <p set:html={p} />)}{anchors && <p class="small"><a href={`#${id}`} class="soft">Link zu dieser Frage</a></p>}</div>
+    </details>
+  ))}
+</div>
+
+<style>
+  details { border-top: 1px solid var(--line); scroll-margin-top: 6rem; }
+  details:last-child { border-bottom: 1px solid var(--line); }
+  summary { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding-block: 1.35rem; list-style: none; cursor: pointer; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: ""; flex: none; width: 0.65rem; height: 0.65rem; margin-right: 0.35rem; border: solid var(--soft); border-width: 0 2px 2px 0; transform: translateY(-25%) rotate(45deg); transition: transform 0.2s; }
+  details[open] summary::after { transform: translateY(20%) rotate(-135deg); }
+  h3 { font-size: clamp(1.15rem, 1.6vw, 1.375rem); font-weight: 600; }
+  summary:hover h3 { color: var(--violet); }
+  .answer-text { display: grid; gap: 0.8rem; max-width: 44rem; padding-bottom: 1.75rem; color: var(--soft); }
+  .answer-text :global(code) { font-family: var(--mono); font-size: 0.92em; }
+</style>
+
+<script>
+  const openFromAddress = () => {
+    const target = location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+    if (target instanceof HTMLDetailsElement) target.open = true;
+  };
+  openFromAddress();
+  addEventListener("hashchange", openFromAddress);
+</script>

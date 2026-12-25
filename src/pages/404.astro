@@ -1,0 +1,32 @@
+---
+import Suche from "../components/Suche.astro";
+import { CALCULATORS, calculatorPath } from "../content/rechner";
+import { NAV } from "../content/site";
+import Layout from "../layouts/Layout.astro";
+import { bankPath, withPage } from "../lib/anbieter";
+const places = [
+  ...NAV.map(({ href, label }) => ({ href, label, more: "" })),
+  { href: "/download/", label: "Herunterladen", more: "Installieren macOS Windows Linux Download" },
+  { href: "/datenschutz/", label: "Datenschutz", more: "Sicherheit" },
+  ...CALCULATORS.map((c) => ({ href: calculatorPath(c.id), label: c.name, more: `Rechner ${c.title}` })),
+  ...withPage.map((p) => ({ href: bankPath(p), label: p.name, more: `${p.aliases ?? ""} Export CSV` })),
+];
+---
+
+<Layout title="Seite nicht gefunden" description="Diese Seite gibt es nicht. Such nach deiner Bank oder einem Rechner." hidden>
+  <div class="wide page">
+    <h1>Hier ist nichts.</h1>
+    <p class="lead">Such nach deiner Bank oder einem Rechner, oder geh <a href="/">zur Startseite</a>.</p>
+    <Suche label="Bank oder Rechner suchen" empty={`Dazu gibt es keine Seite. Vielleicht hilft die <a href="/banken/">Übersicht aller Banken</a>.`}>
+      <ul>{places.map(({ href, label, more }) => <li data-search={`${label} ${more}`}><a href={href}>{label}</a></li>)}</ul>
+    </Suche>
+  </div>
+</Layout>
+
+<style>
+  .page { padding-block: clamp(3rem, 7vw, 6rem) clamp(5rem, 11vw, 10rem); }
+  .lead { margin-block: 1.5rem 2.5rem; }
+  ul { columns: 16rem; column-gap: 3rem; list-style: none; }
+  li a { display: block; padding-block: 0.5rem; font-size: 1.125rem; font-weight: 600; text-decoration: none; }
+  li a:hover { text-decoration: underline; }
+</style>

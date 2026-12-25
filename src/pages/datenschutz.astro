@@ -1,0 +1,63 @@
+---
+import { PRIVACY } from "../content/datenschutz";
+import { IMPRINT } from "../content/impressum";
+import Layout from "../layouts/Layout.astro";
+const { table, shield, limits, site } = PRIVACY;
+---
+
+<Layout
+  title="Datenschutz: was Klarwert ins Internet überträgt"
+  description="Ab Werk überträgt Klarwert nichts. Hier steht für jede Funktion, wohin sie sich verbindet und was übertragen wird, und was diese Website tut."
+  crumbs={[{ name: "Datenschutz", path: "/datenschutz/" }]}
+>
+  <header class="wide head"><h1>{PRIVACY.title}</h1><p class="lead">{PRIVACY.lead}</p></header>
+
+  <section class="wide" aria-labelledby="verbindungen">
+    <h2 id="verbindungen">{table.title}</h2>
+    <table class="stack">
+      <thead><tr>{table.head.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+      <tbody>{table.rows.map(([name, where, what]) => <tr><th scope="row">{name}</th><td data-label={table.head[1]}>{where}</td><td data-label={table.head[2]}>{what}</td></tr>)}</tbody>
+    </table>
+    <p class="soft small note" set:html={table.note} />
+  </section>
+
+  <section class="wide block two" aria-labelledby="schutz">
+    <h2 id="schutz">{shield.title}</h2>
+    <dl>{shield.items.map(([name, text]) => <div><dt>{name}</dt><dd>{text}</dd></div>)}</dl>
+  </section>
+
+  <section class="wide two" aria-labelledby="grenzen">
+    <h2 id="grenzen">{limits.title}</h2>
+    <div class="prose soft">{limits.items.map((p) => <p>{p}</p>)}<p set:html={limits.link} /></div>
+  </section>
+
+  <section class="wide block two" id="website" aria-labelledby="diese-website">
+    <h2 id="diese-website">{site.title}</h2>
+    <div class="prose">{site.text.map((p) => <p set:html={p} />)}{IMPRINT.lines.length > 0 && <p>Verantwortlich für diese Website ist {IMPRINT.lines[0]}. Anschrift und E-Mail-Adresse stehen im <a href="/impressum/">Impressum</a>.</p>}</div>
+  </section>
+</Layout>
+
+<style>
+  .head { padding-block: clamp(3rem, 7vw, 6rem); }
+  .head .lead { max-width: 46rem; margin-top: 1.75rem; }
+  h2 { font-size: clamp(1.9rem, 3.6vw, 3rem); }
+  table { width: 100%; margin-top: 2.25rem; }
+  th, td { padding: 1.1rem 2rem 1.1rem 0; border-top: 1px solid var(--line); text-align: left; vertical-align: top; }
+  thead th { border: 0; padding-block: 0 0.75rem; color: var(--soft); font-size: 0.9375rem; font-weight: 500; }
+  tbody th { width: 24%; font-weight: 650; }
+  td:nth-child(2) { width: 30%; color: var(--soft); }
+  .note { max-width: 46rem; margin-top: 1.25rem; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 2rem clamp(2rem, 6vw, 6rem); }
+  dl div { padding-block: 1.2rem; border-top: 1px solid var(--line); }
+  dl div:first-child { padding-top: 0; border: 0; }
+  dt { font-size: 1.1875rem; font-weight: 650; letter-spacing: -0.02em; }
+  dd { color: var(--soft); }
+  .prose { display: grid; align-content: start; gap: 1rem; }
+  @media (max-width: 800px) {
+    .two { grid-template-columns: minmax(0, 1fr); }
+    .stack thead { position: absolute; clip-path: inset(50%); }
+    .stack tr { display: grid; padding-block: 1.1rem; border-top: 1px solid var(--line); }
+    .stack th, .stack td { width: auto !important; padding: 0.15rem 0; border: 0; }
+    .stack td::before { content: attr(data-label) ": "; color: var(--soft); }
+  }
+</style>

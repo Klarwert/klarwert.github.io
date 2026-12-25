@@ -1,0 +1,60 @@
+---
+import "../styles.css";
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import { SITE } from "../content/site";
+import { colorCss, colors } from "../lib/app";
+import { breadcrumbs, jsonLd, type Crumb } from "../lib/seo";
+
+interface Props {
+  /** Unter 60 Zeichen, Suchbegriff vorn */
+  title: string;
+  description: string;
+  /** Weg von der Startseite hierher, ohne die Startseite */
+  crumbs?: Crumb[];
+  /** Weitere strukturierte Daten */
+  data?: object[];
+  /** Nicht in Suchmaschinen aufnehmen */
+  hidden?: boolean;
+}
+const { title, description, crumbs = [], data = [], hidden = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, SITE.url).href;
+const preview = new URL(`/vorschau/${Astro.url.pathname.split("/").filter(Boolean).join("-") || "start"}.png`, SITE.url).href;
+const graph = [...data, ...(crumbs.length ? [breadcrumbs(crumbs)] : [])];
+---
+
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {hidden ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content={colors.light.bg} media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content={colors.dark.bg} media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:locale" content="de_DE" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={preview} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    {SITE.googleVerification && <meta name="google-site-verification" content={SITE.googleVerification} />}
+    {SITE.bingVerification && <meta name="msvalidate.01" content={SITE.bingVerification} />}
+    <style is:inline set:html={colorCss} />
+    {graph.length > 0 && <script is:inline type="application/ld+json" set:html={jsonLd(graph)} />}
+  </head>
+  <body>
+    <a href="#inhalt" class="skip button slim">Zum Inhalt</a>
+    <Header />
+    <main id="inhalt"><slot /></main>
+    <Footer />
+  </body>
+</html>

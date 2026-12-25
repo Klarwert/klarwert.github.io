@@ -1,0 +1,60 @@
+# Prüft jede Woche alle Links nach außen, auch die Downloads, und hält den täglichen Lauf am Leben.
+name: Wöchentliche Prüfung
+
+on:
+  schedule:
+    - cron: "41 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    name: Links nach außen
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GITHUB_TOKEN: ${{ github.token }}
+      TITEL: Tote Links auf der Website
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm run links
+      # Es gibt höchstens ein offenes Issue dazu. Sind alle Links wieder in Ordnung, schließt es sich.
+      - name: Issue anlegen, ändern oder schließen
+        run: |
+          nummer=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "in:title \"$TITEL\"" --json number --jq '.[0].number // empty')
+          if [ -f tote-links.md ]; then
+            if [ -n "$nummer" ]; then gh issue edit "$nummer" --repo "$GITHUB_REPOSITORY" --body-file tote-links.md
+            else gh issue create --repo "$GITHUB_REPOSITORY" --title "$TITEL" --body-file tote-links.md; fi
+          elif [ -n "$nummer" ]; then
+            gh issue close "$nummer" --repo "$GITHUB_REPOSITORY" --comment "Alle Links gehen wieder."
+          fi
+
+  # GitHub schaltet geplante Läufe ab, wenn 60 Tage lang nichts im Repository passiert. Nach 45 ruhigen Tagen
+  # entsteht deshalb ein leerer Commit. Er löst keinen weiteren Lauf aus.
+  wachhalten:
+    name: Geplante Läufe am Leben halten
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: |
+          if [ $(( ($(date +%s) - $(git log -1 --format=%ct)) / 86400 )) -lt 45 ]; then echo "Der letzte Commit ist jung genug."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit --allow-empty -m "chore: Geplante Läufe am Leben halten"
+          git push

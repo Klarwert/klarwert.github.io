@@ -1,0 +1,111 @@
+/** Alles zum Installieren. Dateinamen, Größen und Prüfsummen kommen aus dem neuesten Release (lib/release.ts). */
+import { release } from "../lib/release";
+import type { FileKind, Os } from "../lib/dateien";
+import { LINKS } from "./site";
+
+export type Picture = "datei" | "ziehen" | "mac-warnung" | "mac-einstellung" | "mac-rueckfrage" | "win-weitere" | "win-trotzdem";
+export interface Step {
+  title: string;
+  text: string;
+  picture?: Picture;
+  /** Knopf unter dem Text, nur am passenden System zu sehen */
+  action?: { label: string; href: string };
+}
+
+const NORMAL = "Das ist normal, weil Klarwert kein kostenpflichtiges Zertifikat hat.";
+
+export const INSTALL: Record<Os, { fits: string; steps: Step[]; held?: string }> = {
+  macos: {
+    fits: "Für alle Macs ab macOS 10.15, mit Apple-Chip oder Intel",
+    steps: [
+      { title: "Öffne die geladene Datei", text: "Du findest sie im Ordner „Downloads“ oder oben rechts in deinem Browser.", picture: "datei" },
+      { title: "Zieh Klarwert auf „Programme“", text: "Im Fenster steht der Ordner manchmal auf Englisch: „Applications“. Danach kannst du das Fenster schließen.", picture: "ziehen" },
+      { title: "Öffne Klarwert einmal", text: `Du findest es im Ordner „Programme“. Dein Mac hält es zurück. Klick auf „Fertig“, nicht auf den Papierkorb. ${NORMAL}`, picture: "mac-warnung" },
+      {
+        title: "Erlaube Klarwert in den Einstellungen",
+        text: "Öffne die Systemeinstellungen und dort „Datenschutz & Sicherheit“. Ganz unten steht Klarwert. Klick auf „Dennoch öffnen“.",
+        picture: "mac-einstellung",
+        action: { label: "Diese Einstellung öffnen", href: "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Security" },
+      },
+      { title: "Bestätige ein letztes Mal", text: "Klick noch einmal auf „Dennoch öffnen“ und gib das Passwort deines Macs ein oder leg den Finger auf. Ab jetzt startet Klarwert ohne Nachfrage.", picture: "mac-rueckfrage" },
+    ],
+  },
+  windows: {
+    fits: "Für Windows, 64 Bit",
+    held: "Hält dein Browser die Datei zurück? Öffne seine Liste der Downloads und wähl aus, dass du die Datei behalten möchtest.",
+    steps: [
+      { title: "Öffne die geladene Datei", text: "Du findest sie im Ordner „Downloads“ oder oben rechts in deinem Browser.", picture: "datei" },
+      { title: "Klick auf „Weitere Informationen“", text: `Windows zeigt ein blaues Fenster. ${NORMAL}`, picture: "win-weitere" },
+      { title: "Klick auf „Trotzdem ausführen“", text: "Der Knopf erscheint erst nach dem vorigen Klick. Windows fragt nur dieses eine Mal.", picture: "win-trotzdem" },
+      { title: "Folge den Schritten", text: "Umstellen musst du nichts. Danach findest du Klarwert im Startmenü." },
+    ],
+  },
+  linux: {
+    fits: "Für 64-Bit-Rechner mit Intel oder AMD",
+    steps: [],
+  },
+};
+
+/** Linux: je Paketart ein Knopf und ein Befehl. `{name}` wird zum Dateinamen. */
+export const LINUX: { kind: FileKind; title: string; text: string; commands: { label?: string; line: string }[] }[] = [
+  { kind: "deb", title: "Debian, Ubuntu, Linux Mint", text: "Doppelklick auf die Datei genügt meist. Sonst im Ordner „Downloads“:", commands: [{ line: "sudo apt install ./{name}" }] },
+  {
+    kind: "rpm",
+    title: "Fedora, openSUSE",
+    text: "Im Ordner mit der geladenen Datei:",
+    commands: [
+      { label: "Fedora", line: "sudo dnf install ./{name}" },
+      { label: "openSUSE", line: "sudo zypper install --allow-unsigned-rpm ./{name}" },
+    ],
+  },
+  { kind: "appimage", title: "Alle anderen", text: "Das AppImage läuft ohne Installation. Mach die Datei ausführbar und starte sie:", commands: [{ line: "chmod +x {name} && ./{name}" }] },
+];
+
+export const TERMINAL = {
+  title: "Lieber mit einer Zeile im Terminal?",
+  line: "curl -fsSL https://klarwert.github.io/install.sh | sh",
+  text: "Die Zeile lädt ein kleines Skript und startet es. Es holt das neueste Release von GitHub, vergleicht die Prüfsumme und bricht ab, wenn sie nicht stimmt. Deine Daten fasst es nie an.",
+  macos: "Klarwert landet im Ordner „Programme“, ohne Administratorrechte. Die Warnung beim ersten Start entfällt, weil dein Mac nur Dateien aus dem Browser als geladen markiert.",
+  linux: "Auf Debian, Ubuntu, Fedora und openSUSE nimmt das Skript das passende Paket. Dafür fragt Linux nach deinem Passwort, das Skript kündigt es an. Auf allen anderen legt es das AppImage nach ~/.local/bin.",
+  read: "Lies das Skript vorher. Das solltest du bei jeder solchen Zeile tun.",
+};
+
+export const FIRST_START = {
+  title: "Der erste Start",
+  steps: [
+    { title: "Schau dich um oder leg los", text: "Trag deinen Namen ein und such deine Bank. Oder sieh dir Klarwert erst mit Beispieldaten an." },
+    { title: "Leg den Wiederherstellungscode ab", text: "Klarwert zeigt ihn dir einmal. Druck ihn aus, speicher ihn als Datei oder leg ihn in deinen Passwortmanager. Ohne ihn kommst du nach einem Defekt nicht mehr an deine Daten." },
+    { title: "Hol deine Umsätze", text: "Klarwert zeigt dir für deine Bank jeden Schritt, automatisch oder über eine Datei." },
+  ],
+};
+
+export const LATER: { id: string; title: string; text: string[] }[] = [
+  {
+    id: "umsteigen",
+    title: "Von Version 0.1 umsteigen",
+    text: ["Installier die neue Version einfach darüber. Deine Daten bleiben. Beim ersten Start verschlüsselt Klarwert, was schon da ist, und zeigt dir deinen Wiederherstellungscode."],
+  },
+  {
+    id: "aktualisieren",
+    title: "Aktualisieren",
+    text: ["Lade die neue Version hier und installier sie darüber, wie beim ersten Mal. Klarwert aktualisiert sich nicht selbst. In den Einstellungen kannst du einschalten, dass es dir von einer neuen Version erzählt."],
+  },
+  {
+    id: "entfernen",
+    title: "Entfernen",
+    text: [
+      "Öffne in Klarwert Einstellungen → Daten & App → „Klarwert zurücksetzen oder entfernen“. Du kannst von vorn anfangen, nur die App entfernen oder alles restlos löschen. Vorher siehst du jeden Ordner, der gelöscht wird.",
+      "Am Mac löscht der Papierkorb nur das Programm. Deine Daten bleiben dabei auf dem Rechner.",
+    ],
+  },
+  {
+    id: "hilfe",
+    title: "Etwas klappt nicht?",
+    text: [
+      `Lies in der <a href="${LINKS.manual}#wenn-etwas-nicht-klappt">Anleitung</a> nach oder <a href="${LINKS.bug}">melde den Fehler</a>, bitte ohne echte Kontodaten. Zum Melden brauchst du ein kostenloses GitHub-Konto.`,
+      `Apple beschreibt das Öffnen unbekannter Programme <a href="${LINKS.apple}">auf einer eigenen Seite</a>.`,
+    ],
+  },
+];
+
+export const fileName = (kind: FileKind): string => release.files[kind].name || "Klarwert";

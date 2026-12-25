@@ -1,0 +1,36 @@
+---
+import { IMPRINT } from "../content/impressum";
+import { LINKS, NAV } from "../content/site";
+import { DEMO } from "../lib/app";
+import { release } from "../lib/release";
+const groups = [
+  { title: "Klarwert", links: [{ href: "/download/", label: "Herunterladen" }, ...(DEMO ? [{ href: "/ausprobieren/", label: "Ausprobieren" }] : []), ...NAV] },
+  { title: "Projekt", links: [{ href: LINKS.repo, label: "Quelltext auf GitHub" }, { href: LINKS.changelog, label: "Was ist neu?" }, { href: LINKS.bug, label: "Fehler melden" }, { href: LINKS.idea, label: "Idee vorschlagen" }] },
+  { title: "Rechtliches", links: [{ href: "/datenschutz/", label: "Datenschutz" }, ...(IMPRINT.lines.length ? [{ href: "/impressum/", label: "Impressum" }] : []), { href: LINKS.license, label: "MIT-Lizenz" }, { href: LINKS.security, label: "Sicherheit" }] },
+];
+---
+
+<footer>
+  <div class="wide">
+    <div class="groups">
+      {groups.map(({ title, links }) => (
+        <div>
+          <p class="title">{title}</p>
+          <ul>{links.map(({ href, label }) => <li><a href={href}>{label}</a></li>)}</ul>
+        </div>
+      ))}
+    </div>
+    <p class="small soft">
+      Klarwert {release.version} vom {release.dateText}. Kostenlos und quelloffen. Alle Zahlen in Bildern sind erfundene Beispieldaten.
+    </p>
+  </div>
+</footer>
+
+<style>
+  footer { padding-block: 4rem 3rem; border-top: 1px solid var(--line); }
+  .groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 2.5rem; margin-bottom: 3.5rem; }
+  .title { margin-bottom: 0.75rem; font-weight: 600; }
+  ul { list-style: none; }
+  a { display: inline-block; padding-block: 0.3rem; color: var(--soft); text-decoration: none; }
+  a:hover { color: var(--text); text-decoration: underline; }
+</style>

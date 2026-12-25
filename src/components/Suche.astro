@@ -1,0 +1,45 @@
+---
+/** Suchfeld für eine Liste, die schon vollständig auf der Seite steht. Durchsucht alles mit data-search im selben Bereich. */
+interface Props { label: string; empty: string }
+const { label, empty } = Astro.props;
+---
+
+<div data-finder>
+  <label hidden><span class="sr">{label}</span>
+    <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="9.5" cy="9.5" r="6.5" /><path d="m14.5 14.5 5 5" /></svg>
+    <input type="search" placeholder={label} autocomplete="off" spellcheck="false" />
+  </label>
+  <slot />
+  <p class="lead" data-empty role="status" hidden set:html={empty} />
+</div>
+
+<style>
+  label { position: relative; display: block; max-width: 40rem; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+  svg { position: absolute; left: 1.4rem; top: 50%; translate: 0 -50%; color: var(--soft); pointer-events: none; }
+  input { width: 100%; height: 4.25rem; padding: 0 1.5rem 0 3.75rem; border: 1px solid var(--line); border-radius: 99px; background: var(--surface); font-size: 1.25rem; }
+  input::placeholder { color: var(--soft); opacity: 1; }
+</style>
+
+<script>
+  const simple = (text: string) => text.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ß/g, "ss").replace(/[^a-z0-9]/g, "");
+  for (const root of document.querySelectorAll<HTMLElement>("[data-finder]")) {
+    const input = root.querySelector("input")!;
+    const items = [...root.querySelectorAll<HTMLElement>("[data-search]")].map((el) => ({ el, text: simple(el.dataset.search!) }));
+    const groups = [...root.querySelectorAll<HTMLElement>("[data-group]")];
+    const empty = root.querySelector<HTMLElement>("[data-empty]")!;
+    input.closest("label")!.hidden = false;
+    const search = () => {
+      const wanted = simple(input.value);
+      for (const { el, text } of items) el.hidden = !text.includes(wanted);
+      for (const group of groups) group.hidden = !group.querySelector("[data-search]:not([hidden])");
+      empty.hidden = items.some(({ el }) => !el.hidden);
+    };
+    input.addEventListener("input", search);
+    // Enter öffnet den einzigen Treffer.
+    input.addEventListener("keydown", (event) => {
+      const hits = items.filter(({ el }) => !el.hidden);
+      if (event.key === "Enter" && hits.length === 1) hits[0].el.querySelector("a")?.click();
+    });
+    if (input.value) search();
+  }
+</script>

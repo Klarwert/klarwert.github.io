@@ -1,0 +1,19 @@
+---
+import { LINES } from "../../content/hero";
+const [first] = LINES;
+---
+
+<p aria-hidden="true" class="ticker"><span class="what num"><span data-what>{first.text} · {first.amount}</span><i></i></span><span class="tag" data-tag>{first.tag}</span></p>
+<p class="sr">Klarwert erkennt Buchungen wie „Rewe, 42,17 Euro“ und ordnet sie von selbst ein. Daraus entstehen Geldfluss, Depotverlauf, Dividenden und Vergleiche.</p>
+
+<style>
+  .ticker { display: flex; flex-wrap: wrap; align-items: center; gap: 0.1rem 0.9rem; font-size: clamp(1.0625rem, 1.7vw, 1.5rem); font-weight: 600; letter-spacing: -0.02em; line-height: 1.3; }
+  .what { white-space: nowrap; }
+  i { display: inline-block; width: 2px; height: 1.1em; margin-left: 3px; background: currentColor; vertical-align: -0.18em; animation: blink 1.1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .tag { color: var(--violet); white-space: nowrap; transition: opacity 0.25s; }
+  .tag::before { content: "→"; margin-right: 0.6rem; color: var(--soft); font-weight: 400; }
+  :global([data-paused]) i { animation: none; }
+  @media (max-width: 1000px) { .ticker { display: grid; font-size: 1.1875rem; } }
+  @media (prefers-reduced-motion: reduce) { i { display: none; } .tag { transition: none; } }
+</style>

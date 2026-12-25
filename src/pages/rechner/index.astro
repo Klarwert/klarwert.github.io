@@ -1,0 +1,44 @@
+---
+import { CALCULATORS, calculatorPath, DISCLAIMER, VALUES_DATE } from "../../content/rechner";
+import Layout from "../../layouts/Layout.astro";
+import { calculators } from "../../lib/rechner/alle";
+const rows = CALCULATORS.map((page) => ({ page, view: calculators[page.id].compute(calculators[page.id].defaults)! }));
+---
+
+<Layout
+  title="Finanzrechner mit Steuern: Immobilie, ETF, Sparplan"
+  description="Fünf Rechner ohne Anmeldung: Mieten oder kaufen, Immobilie oder ETF, finanziell frei, Zinseszins und Entnahmeplan. Mit Steuern und Inflation gerechnet."
+  crumbs={[{ name: "Rechner", path: "/rechner/" }]}
+>
+  <div class="wide page">
+    <h1>Rechne es selbst durch.</h1>
+    <p class="lead">Fünf Rechner, die Steuern, Kosten und Inflation nicht weglassen. Du musst dich nirgends anmelden, und deine Zahlen verlassen deinen Browser nicht.</p>
+    <ul>
+      {rows.map(({ page, view }) => (
+        <li>
+          <a href={calculatorPath(page.id)}>
+            <span class="words"><h2>{page.name}</h2><span class="soft">{page.short}</span></span>
+            <span class="sample num"><span class="small soft">Beispiel · {view.lead === page.name ? "Finanziell frei ab" : view.lead}</span><b>{view.verdict}</b></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p class="small soft text">Stand der Steuersätze: {VALUES_DATE}. {DISCLAIMER}</p>
+    <p class="after">Dieselben Rechner stecken in Klarwert, der kostenlosen Finanz-App für den Computer. <a href="/download/">Klarwert herunterladen</a> oder <a href="/depot/">das Depot ansehen</a></p>
+  </div>
+</Layout>
+
+<style>
+  .page { padding-block: clamp(3rem, 7vw, 6rem) clamp(5rem, 11vw, 10rem); }
+  h1 { max-width: 12ch; }
+  .lead { max-width: 44rem; margin-block: 1.75rem clamp(3rem, 6vw, 5rem); }
+  ul { margin-bottom: 2.5rem; list-style: none; }
+  li a { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: center; gap: 1rem clamp(2rem, 6vw, 6rem); padding-block: clamp(1.75rem, 3.5vw, 2.75rem); border-top: 1px solid var(--line); color: var(--text); text-decoration: none; }
+  li:last-child a { border-bottom: 1px solid var(--line); }
+  h2 { margin-bottom: 0.4rem; font-size: clamp(1.75rem, 3.6vw, 3rem); }
+  .sample { display: grid; }
+  b { color: var(--violet); font-size: clamp(1.4rem, 2.7vw, 2.25rem); font-weight: 650; line-height: 1.15; letter-spacing: -0.04em; }
+  a:hover h2 { color: var(--violet); }
+  .after { max-width: 42rem; margin-top: 2rem; }
+  @media (max-width: 760px) { li a { grid-template-columns: minmax(0, 1fr); } }
+</style>

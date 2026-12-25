@@ -1,0 +1,95 @@
+---
+import DownloadButton from "../../components/DownloadButton.astro";
+import Fragen from "../../components/Fragen.astro";
+import Rechner from "../../components/Rechner.astro";
+import { CALCULATORS, calculatorPath, DISCLAIMER, exampleText, VALUES_DATE, type CalculatorPage } from "../../content/rechner";
+import Layout from "../../layouts/Layout.astro";
+import { calculators } from "../../lib/rechner/alle";
+
+export const getStaticPaths = () => CALCULATORS.map((page) => ({ params: { id: page.id }, props: { page } }));
+const { page } = Astro.props as { page: CalculatorPage };
+const calculator = calculators[page.id];
+const example = exampleText(page, calculator.defaults, calculator.compute(calculator.defaults)!);
+const related = page.related.map((id) => CALCULATORS.find((c) => c.id === id)!);
+---
+
+<Layout title={page.title} description={page.description} crumbs={[{ name: "Rechner", path: "/rechner/" }, { name: page.name, path: calculatorPath(page.id) }]}>
+  <div class="wide page">
+    <header>
+      <h1>{page.heading}</h1>
+      <div>
+        <p class="lead">{page.lead}</p>
+        <p class="small soft">Mit Steuern gerechnet, ohne Anmeldung und ohne E-Mail-Adresse. Deine Zahlen bleiben in deinem Browser.</p>
+      </div>
+    </header>
+
+    <Rechner id={page.id} calculator={calculator} />
+
+    <section aria-labelledby="beruecksichtigt">
+      <h2 id="beruecksichtigt">Was mitgerechnet wird</h2>
+      <dl>{page.considers.map(({ title, text }) => <div><dt>{title}</dt><dd>{text}</dd></div>)}</dl>
+    </section>
+
+    <section aria-labelledby="formel">
+      <h2 id="formel">So wird gerechnet</h2>
+      <div class="prose">{page.formula.map((p) => <p>{p}</p>)}</div>
+    </section>
+
+    <section aria-labelledby="beispiel">
+      <h2 id="beispiel">Ein Beispiel</h2>
+      <div class="prose num">
+        {example.map((p, i) => <p class={i === example.length - 1 ? "result" : undefined}>{p}</p>)}
+        <p class="small soft">Das sind die voreingestellten Werte. Alle Zahlen kommen aus dem Rechner oben.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="fragen">
+      <h2 id="fragen">Fragen dazu</h2>
+      <Fragen items={page.questions} anchors />
+    </section>
+
+    <section aria-labelledby="stand">
+      <h2 id="stand">Stand und Quellen</h2>
+      <div class="prose">
+        <p>Steuersätze und übliche Werte: {VALUES_DATE}. Grundlage sind:</p>
+        <ul>{page.sources.map(({ label, url }) => <li><a href={url}>{label}</a></li>)}</ul>
+        <p class="small soft">{DISCLAIMER}</p>
+      </div>
+    </section>
+
+    <aside>
+      <h2>Rechne mit deinen echten Zahlen.</h2>
+      <p class="lead">Denselben Rechner gibt es in Klarwert. Dort siehst du auch, was du wirklich sparst und was dein Depot bringt.</p>
+      <DownloadButton />
+      <p><a href="/depot/" class="more">Alles zum Depot</a></p>
+    </aside>
+
+    <nav aria-label="Weitere Rechner">
+      <ul>{related.map((c) => <li><a href={calculatorPath(c.id)}><strong>{c.name}</strong><span class="soft">{c.short}</span></a></li>)}</ul>
+      <p><a href="/rechner/" class="more">Alle Rechner</a></p>
+    </nav>
+  </div>
+</Layout>
+
+<style>
+  .page { padding-block: clamp(2.5rem, 6vw, 5rem) clamp(5rem, 10vw, 9rem); }
+  header { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: end; gap: 1.5rem clamp(2rem, 6vw, 6rem); margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+  header h1 { font-size: clamp(2.6rem, 6.4vw, 5.5rem); }
+  header .small { margin-top: 0.9rem; }
+  section { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 1.5rem clamp(2rem, 6vw, 6rem); margin-top: clamp(4.5rem, 9vw, 8rem); }
+  section h2 { font-size: clamp(1.75rem, 3.2vw, 2.75rem); }
+  dl div { padding-block: 1.2rem; border-top: 1px solid var(--line); }
+  dl div:first-child { padding-top: 0; border: 0; }
+  dt { font-size: 1.1875rem; font-weight: 650; letter-spacing: -0.02em; }
+  dd { color: var(--soft); }
+  .prose { display: grid; align-content: start; gap: 1rem; max-width: 46rem; }
+  .prose ul { padding-left: 1.2rem; }
+  .result { font-size: 1.375rem; font-weight: 650; letter-spacing: -0.02em; }
+  aside { display: grid; justify-items: start; gap: 1.5rem; margin-top: clamp(4.5rem, 9vw, 8rem); padding: clamp(1.75rem, 5vw, 4.5rem); border-radius: 28px; background: var(--surface); }
+  aside .lead { max-width: 42rem; }
+  nav { margin-top: clamp(3rem, 6vw, 5rem); }
+  nav ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 0 3rem; margin-bottom: 1.75rem; list-style: none; }
+  nav li a { display: grid; gap: 0.25rem; padding-block: 1.25rem; border-top: 1px solid var(--line); text-decoration: none; }
+  nav strong { font-size: 1.5rem; font-weight: 650; letter-spacing: -0.03em; }
+  @media (max-width: 860px) { header, section { grid-template-columns: minmax(0, 1fr); } }
+</style>

@@ -1,0 +1,67 @@
+---
+import AppBild from "../components/AppBild.astro";
+import DownloadButton from "../components/DownloadButton.astro";
+import { DEPOT } from "../content/depot";
+import Layout from "../layouts/Layout.astro";
+const { points, next } = DEPOT;
+---
+
+<Layout
+  title="Depot auswerten: Rendite, Dividenden, Vergleich"
+  description="Klarwert wertet dein Depot kostenlos aus: zeit- und geldgewichtete Rendite, Dividenden, Verkäufe, freier Vergleich und Zielaufteilung. Auf deinem Rechner."
+  crumbs={[{ name: "Depot", path: "/depot/" }]}
+>
+  <header class="wide head">
+    <h1>{DEPOT.heading}</h1>
+    <p class="lead">{DEPOT.lead}</p>
+    <AppBild name="depot" narrow="verlauf" alt={DEPOT.picture} caption={DEPOT.picture} sizes="(max-width: 1420px) 92vw, 1320px" eager />
+  </header>
+
+  <div class="wide points">
+    {points.map(({ id, title, text, picture, alt, link }) => (
+      <section id={id} class={id} aria-labelledby={`${id}-titel`}>
+        <div class="words">
+          <h2 id={`${id}-titel`}>{title}</h2>
+          <p class="soft">{text}</p>
+          {link && <p><a class="more" href={link.href}>{link.label}</a></p>}
+        </div>
+        <AppBild name={picture} alt={alt} sizes="(max-width: 900px) 92vw, 700px" />
+      </section>
+    ))}
+  </div>
+
+  <section class="wide after">
+    <p class="soft text">{DEPOT.prices} <a href="/datenschutz/">Was dabei übertragen wird</a></p>
+    <DownloadButton />
+  </section>
+
+  <section class="wide block next">
+    <h2>{next.title}</h2>
+    <p class="lead">{next.text}</p>
+    <p><a class="button quiet" href={next.href}>{next.label}</a></p>
+  </section>
+</Layout>
+
+<style>
+  .head { padding-block: clamp(3rem, 7vw, 6rem) clamp(4rem, 9vw, 8rem); }
+  .head h1 { max-width: 12ch; }
+  .head .lead { max-width: 42rem; margin-block: 1.75rem clamp(2.5rem, 5vw, 4rem); }
+  .points { display: grid; gap: clamp(5rem, 10vw, 9rem); }
+  .points section { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); align-items: center; gap: 2rem clamp(2rem, 7vw, 7rem); scroll-margin-top: 6rem; }
+  .points section:nth-child(4n + 2) { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+  .points section:nth-child(4n + 2) .words { order: 1; }
+  /* Flache Bilder stehen unter dem Text, hohe daneben. */
+  .points .verkaeufe { grid-template-columns: minmax(0, 1fr); }
+  .points .verkaeufe .words { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); align-items: end; gap: 1rem clamp(2rem, 7vw, 7rem); }
+  .words h2 { margin-bottom: 1rem; font-size: clamp(1.9rem, 3.6vw, 3rem); }
+  .verkaeufe h2 { margin: 0; }
+  .words p { max-width: 34rem; font-size: 1.125rem; }
+  .words p + p { margin-top: 1rem; }
+  .after { display: grid; justify-items: start; gap: 2.5rem; margin-top: clamp(4rem, 9vw, 8rem); }
+  .next { display: grid; gap: 1.5rem; }
+  .next h2 { max-width: 18ch; }
+  @media (max-width: 900px) {
+    .points section, .points section:nth-child(4n + 2), .points .verkaeufe .words { grid-template-columns: minmax(0, 1fr); }
+    .points section:nth-child(4n + 2) .words { order: 0; }
+  }
+</style>

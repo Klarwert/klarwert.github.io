@@ -1,0 +1,112 @@
+# Baut die Website aus dem neuesten Release von Klarwert, prüft sie und stellt sie online.
+# Täglich, damit eine neue Version der App von selbst erscheint. Bei Rot bleibt die alte Fassung online.
+name: Website
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: website-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  bauen:
+    name: Bauen und prüfen
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      geaendert: ${{ steps.bauen.outputs.geaendert }}
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      # Inter, damit Bilder und Maße denen auf anderen Systemen gleichen.
+      - run: npx playwright install --with-deps chromium && sudo apt-get install -y fonts-inter
+
+      - name: Neuestes Release der App holen
+        id: app
+        run: |
+          npm run app
+          npm ci --prefix .app --ignore-scripts --no-audit --no-fund
+          version=$(node -p "require('./.app/package.json').version")
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if [ "$version" = "$(cat src/assets/app/version.txt)" ]; then echo "bilder=aktuell" >> "$GITHUB_OUTPUT"; fi
+
+      # Klarwert zum Ausprobieren im Browser. Klappt der Bau nicht, erscheint die Website ohne diese Seite.
+      - run: npm run ausprobieren
+
+      # Neue Bilder nur bei einer neuen Version. Scheitert das, gelten die eingecheckten.
+      - name: Bilder dieser Version aus dem Zwischenspeicher
+        id: speicher
+        if: steps.app.outputs.bilder != 'aktuell'
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: src/assets/app
+          key: bilder-${{ steps.app.outputs.version }}-${{ hashFiles('scripts/bilder.mjs') }}
+      - name: App fotografieren
+        id: bilder
+        if: steps.app.outputs.bilder != 'aktuell' && steps.speicher.outputs.cache-hit != 'true'
+        continue-on-error: true
+        run: npm run bilder
+      - name: Bilder für die nächsten Läufe merken
+        if: steps.bilder.outcome == 'success'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: src/assets/app
+          key: bilder-${{ steps.app.outputs.version }}-${{ hashFiles('scripts/bilder.mjs') }}
+
+      - name: Bauen
+        id: bauen
+        run: |
+          npx astro build
+          echo "geaendert=$(cat .astro/geaendert.json)" >> "$GITHUB_OUTPUT"
+      - run: npm run check
+      - run: npm test
+      - run: npm run lighthouse
+
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          path: dist
+
+  veroeffentlichen:
+    name: Online stellen
+    needs: bauen
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - id: pages
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+      # Bing und andere erfahren so von geänderten Seiten. Der Schlüssel liegt offen in public/ und ist kein Geheimnis.
+      - name: Geänderte Seiten bei IndexNow melden
+        if: needs.bauen.outputs.geaendert != '[]'
+        continue-on-error: true
+        env:
+          PFADE: ${{ needs.bauen.outputs.geaendert }}
+          SCHLUESSEL: 5b1f0c7e9a3d4c2f8e6a7d905c4b3e21
+        run: |
+          jq -n --argjson pfade "$PFADE" --arg key "$SCHLUESSEL" '{host: "klarwert.github.io", key: $key, urlList: ($pfade | map("https://klarwert.github.io" + .))}' |
+            curl --fail --silent --show-error --retry 3 -H "Content-Type: application/json; charset=utf-8" --data @- https://api.indexnow.org/indexnow

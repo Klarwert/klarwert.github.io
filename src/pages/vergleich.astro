@@ -1,0 +1,93 @@
+---
+import DownloadButton from "../components/DownloadButton.astro";
+import { DEMO } from "../lib/app";
+import { CHECKED, FEATURES, KLARWERT, PROGRAMS, type Feature } from "../content/vergleich";
+import Layout from "../layouts/Layout.astro";
+const keys = Object.keys(FEATURES) as Feature[];
+const checked = new Date(`${CHECKED}T12:00:00Z`).toLocaleDateString("de-DE", { day: "numeric", month: "long", year: "numeric" });
+const none = "Keine Angabe gefunden";
+/** In der großen Tabelle stehen nur die Merkmale, nach denen die meisten zuerst fragen. */
+const overview: Feature[] = ["preis", "daten", "konto", "abruf", "depot", "offen", "systeme"];
+---
+
+<Layout
+  title="Finanz-Apps im Vergleich: Klarwert und sechs andere"
+  description={`Klarwert, Portfolio Performance, Finanzguru, Finanzfluss Copilot, Parqet, getquin und Excel im Vergleich. Jede Angabe mit Quelle, geprüft am ${checked}.`}
+  crumbs={[{ name: "Vergleich", path: "/vergleich/" }]}
+>
+  <header class="wide head">
+    <h1>Welches Programm passt zu dir?</h1>
+    <p class="lead">Klarwert ist nicht für alle das Richtige. Hier steht, was es von sechs anderen Programmen unterscheidet und wann du mit einem anderen besser fährst.</p>
+    <p class="small soft">Alle Angaben über andere stammen von deren eigenen Seiten und Einträgen im App Store, geprüft am {checked}. Jede Angabe führt zu ihrer Quelle. Preise und Funktionen können sich seitdem geändert haben.</p>
+  </header>
+
+  <div class="scroll" tabindex="0" role="region" aria-label="Tabelle zum Vergleichen, seitlich verschiebbar">
+    <table>
+      <thead><tr><td></td><th scope="col" class="own">Klarwert</th>{PROGRAMS.map((p) => <th scope="col"><a href={`#${p.id}`}>{p.name}</a></th>)}</tr></thead>
+      <tbody>
+        {overview.map((key) => (
+          <tr>
+            <th scope="row">{FEATURES[key]}</th>
+            <td class="own">{KLARWERT[key]}</td>
+            {PROGRAMS.map(({ facts }) => <td>{facts[key] ? <a href={facts[key].source}>{facts[key].text}</a> : <span class="soft">{none}</span>}</td>)}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  {PROGRAMS.map((p) => (
+    <section class="wide" id={p.id} aria-labelledby={`${p.id}-titel`}>
+      <h2 id={`${p.id}-titel`}>Klarwert und {p.name}</h2>
+      <div>
+        <div class="when">
+          <div><h3>{p.name} passt besser, wenn</h3><p>{p.better} <a href={p.betterSource} class="small">Quelle</a></p></div>
+          <div><h3>Klarwert passt besser, wenn</h3><p>{p.klarwert}</p></div>
+        </div>
+        <details>
+          <summary>Alle Angaben zu {p.name}</summary>
+          <dl class="small">{keys.map((key) => <div><dt>{FEATURES[key]}</dt><dd>{p.facts[key] ? <>{p.facts[key].text} <a href={p.facts[key].source}>Quelle</a></> : none}</dd></div>)}</dl>
+        </details>
+        {p.guide && <p><a href={`/banken/${p.guide}/`} class="more">Daten aus {p.name} mitnehmen</a></p>}
+      </div>
+    </section>
+  ))}
+
+  <section class="wide try">
+    <h2>Am besten probierst du es aus.</h2>
+    <div><p class="lead">Klarwert zeigt dir auf Wunsch zuerst Beispieldaten. Gefällt es dir nicht, entfernt es sich restlos.</p><DownloadButton />{DEMO && <p><a href="/ausprobieren/" class="more">Erst im Browser ansehen</a></p>}</div>
+  </section>
+</Layout>
+
+<style>
+  .head { padding-block: clamp(3rem, 7vw, 6rem) clamp(2.5rem, 5vw, 4rem); }
+  h1 { max-width: 13ch; }
+  .head .lead { max-width: 46rem; margin-block: 1.75rem 1rem; }
+  .head .small { max-width: 46rem; }
+  .scroll { overflow-x: auto; padding-inline: max(var(--edge), calc((100vw - var(--wide)) / 2)); }
+  table { width: 100%; min-width: 76rem; font-size: 0.9375rem; line-height: 1.45; table-layout: fixed; }
+  th, td { padding: 1rem 1.1rem; border-top: 1px solid var(--line); text-align: left; vertical-align: top; }
+  thead th { border: 0; font-size: 1.0625rem; font-weight: 650; }
+  thead td { border: 0; }
+  tbody th { width: 9.5rem; padding-left: 0; color: var(--soft); font-weight: 500; }
+  thead td { width: 9.5rem; }
+  .own { background: var(--surface); }
+  thead .own { border-radius: var(--radius) var(--radius) 0 0; color: var(--violet); }
+  tbody tr:last-child .own { border-radius: 0 0 var(--radius) var(--radius); }
+  td a { color: inherit; text-decoration-color: var(--line); }
+  td a:hover { text-decoration-color: currentColor; }
+  section { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: 1.75rem clamp(2rem, 6vw, 6rem); margin-top: clamp(4.5rem, 9vw, 8rem); scroll-margin-top: 6rem; }
+  h2 { font-size: clamp(1.9rem, 3.6vw, 3rem); }
+  section > div { display: grid; align-content: start; gap: 1.75rem; }
+  .when { display: grid; grid-template-columns: 1fr 1fr; gap: 1.75rem clamp(1.5rem, 4vw, 3.5rem); }
+  .when h3 { margin-bottom: 0.6rem; font-size: 1.1875rem; }
+  .when p { color: var(--soft); }
+  summary { padding-block: 0.25rem; font-weight: 600; cursor: pointer; }
+  summary::marker { color: var(--violet); }
+  dl { margin-top: 0.75rem; }
+  dl div { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: 0.1rem 1.5rem; padding-block: 0.7rem; border-top: 1px solid var(--line); }
+  dt { color: var(--soft); }
+  .try { padding-bottom: clamp(5rem, 11vw, 10rem); }
+  @media (max-width: 860px) { section, .when { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 560px) { dl div { grid-template-columns: minmax(0, 1fr); } table { min-width: 70rem; } }
+</style>

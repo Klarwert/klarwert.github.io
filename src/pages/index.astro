@@ -1,0 +1,155 @@
+---
+import AppBild from "../components/AppBild.astro";
+import DownloadButton from "../components/DownloadButton.astro";
+import Fragen from "../components/Fragen.astro";
+import Hero from "../components/hero/Hero.astro";
+import KleinerRechner from "../components/KleinerRechner.astro";
+import { HOME_QUESTIONS, QUESTION_COUNT } from "../content/faq";
+import { CALCULATORS, calculatorPath } from "../content/rechner";
+import { SITE } from "../content/site";
+import { START } from "../content/start";
+import Layout from "../layouts/Layout.astro";
+import { bankPath, withPage } from "../lib/anbieter";
+import { organization, software, website } from "../lib/seo";
+const { accounts, depot, calculators, banks, privacy, about, install, questions } = START;
+---
+
+<Layout title={START.title} description={SITE.description} data={[website, organization, software]}>
+  <Hero />
+
+  <section class="block wide accounts" aria-labelledby="konten">
+    <div class="intro">
+      <h2 id="konten">{accounts.title}</h2>
+      <p class="lead">{accounts.text}</p>
+    </div>
+    <AppBild name="uebersicht" narrow="vermoegen" alt={accounts.picture} caption={accounts.picture} sizes="(max-width: 1420px) 92vw, 1320px" />
+    <div class="pair">
+      <div class="flow">
+        <h3>{accounts.flow.title}</h3>
+        <p class="soft">{accounts.flow.text}</p>
+        <AppBild name="geldfluss" narrow="geldfluss-schmal" alt="Der Geldfluss: Einnahmen teilen sich in Kategorien auf." sizes="(max-width: 900px) 92vw, 760px" />
+      </div>
+      <div class="left">
+        <h3>{accounts.left.title}</h3>
+        <p class="soft">{accounts.left.text}</p>
+        <AppBild name="verfuegbar" alt="Noch verfügbar in diesem Monat: Einnahmen bisher, ausgegeben und gespart." sizes="(max-width: 900px) 92vw, 460px" />
+      </div>
+    </div>
+  </section>
+
+  <section class="block wide depot" aria-labelledby="depot">
+    <div class="chart"><AppBild name="verlauf" alt="Der Wert des Depots und das eingezahlte Geld über ein Jahr." sizes="(max-width: 900px) 92vw, 640px" /></div>
+    <div class="words">
+      <h2 id="depot">{depot.title}</h2>
+      <p class="lead">{depot.text}</p>
+      <p><a href="/depot/" class="more">{depot.link}</a></p>
+    </div>
+    <div class="numbers"><AppBild name="rendite" alt="Gewinn, zeitgewichtete Rendite und geldgewichtete Rendite pro Jahr." sizes="(max-width: 900px) 92vw, 640px" />
+      <p class="soft move">{depot.move} <a href="/banken/portfolio-performance/">So geht der Umzug</a></p>
+    </div>
+    <div><AppBild name="dividenden" alt="Dividenden je Monat und wer sie gezahlt hat." sizes="(max-width: 900px) 92vw, 620px" /></div>
+  </section>
+
+  <section class="block wide calculators" aria-labelledby="rechner">
+    <div class="intro">
+      <h2 id="rechner">{calculators.title}</h2>
+      <p class="lead">{calculators.text}</p>
+    </div>
+    <KleinerRechner />
+    <ul class="index">
+      {CALCULATORS.map(({ id, name, short }) => <li><a href={calculatorPath(id)}><strong>{name}</strong><span>{short}</span></a></li>)}
+    </ul>
+  </section>
+
+  <section class="block wide" aria-labelledby="banken">
+    <div class="intro">
+      <h2 id="banken">{banks.title}</h2>
+      <p class="lead">{banks.text}</p>
+    </div>
+    <p class="names">{withPage.map((p) => <><a href={bankPath(p)}>{p.name.replace(/ \(.*\)$/, "")}</a>{" "}</>)}</p>
+    <p><a href="/banken/" class="more">{banks.link}</a></p>
+  </section>
+
+  <section class="block wide privacy" aria-labelledby="schutz">
+    <h2 id="schutz">{privacy.title}</h2>
+    <div>
+      <p class="lead">{privacy.text}</p>
+      <dl>
+        {privacy.facts.map(({ title, text }) => <div><dt>{title}</dt><dd>{text}</dd></div>)}
+      </dl>
+      <p><a href="/datenschutz/" class="more">{privacy.link}</a></p>
+    </div>
+  </section>
+
+  <section class="block about" aria-labelledby="was-ist-klarwert">
+    <div class="wide">
+      <div class="said">
+        <h2 id="was-ist-klarwert">{about.title}</h2>
+        {about.text.map((p) => <p>{p}</p>)}
+      </div>
+      <dl>{about.facts.map(([name, value]) => <div><dt>{name}</dt><dd>{value}</dd></div>)}</dl>
+    </div>
+  </section>
+
+  <section class="block wide questions" aria-labelledby="fragen">
+    <h2 id="fragen">{questions.title}</h2>
+    <div>
+      <Fragen items={HOME_QUESTIONS} />
+      <p class="all"><a href="/faq/" class="more">{questions.link} ({QUESTION_COUNT})</a></p>
+    </div>
+  </section>
+
+  <section class="wide install" aria-labelledby="installieren">
+    <h2 id="installieren">{install.title}</h2>
+    <p class="lead">{install.text}</p>
+    <DownloadButton />
+  </section>
+</Layout>
+
+<style>
+  .intro { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: end; gap: 1.25rem clamp(2rem, 6vw, 6rem); margin-bottom: clamp(2.5rem, 5vw, 4.5rem); }
+  .pair { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 3.5rem clamp(2rem, 5vw, 5rem); margin-top: clamp(3.5rem, 7vw, 6rem); }
+  .pair h3 { margin-bottom: 0.6rem; font-size: clamp(1.5rem, 2.4vw, 2rem); }
+  .pair .soft { max-width: 32rem; margin-bottom: 1.75rem; }
+
+  .depot { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(3rem, 6vw, 5rem) clamp(2rem, 6vw, 6rem); }
+  .depot .words { align-self: center; display: grid; gap: 1.5rem; }
+  .depot .move { max-width: 34rem; margin-top: 1.75rem; }
+
+  .index { margin-top: clamp(2rem, 4vw, 3rem); list-style: none; }
+  .index a { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) auto; align-items: baseline; gap: 0.2rem 2rem; padding-block: 1.25rem; border-top: 1px solid var(--line); color: var(--soft); text-decoration: none; }
+  .index li:last-child a { border-bottom: 1px solid var(--line); }
+  .index a::after { content: "→"; color: var(--violet); font-size: 1.25rem; transition: transform 0.2s; }
+  .index a:hover::after { transform: translateX(0.35rem); }
+  .index strong { color: var(--text); font-size: clamp(1.35rem, 2.2vw, 1.875rem); font-weight: 650; letter-spacing: -0.035em; line-height: 1.2; }
+
+  .names { margin-bottom: 2.5rem; font-size: clamp(1.5rem, 3.3vw, 2.75rem); font-weight: 650; line-height: 1.35; letter-spacing: -0.04em; }
+  .names a { display: inline-block; margin-right: 0.55em; color: var(--soft); text-decoration: none; transition: color 0.15s; }
+  .names a:nth-of-type(3n + 1) { color: var(--text); }
+  .names a:hover { color: var(--violet); }
+
+  .privacy, .questions { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 2rem clamp(2rem, 6vw, 6rem); }
+  .privacy dl { margin-block: 2.25rem; }
+  .privacy dl div { padding-block: 1.25rem; border-top: 1px solid var(--line); }
+  .privacy dt { margin-bottom: 0.25rem; font-size: 1.25rem; font-weight: 650; letter-spacing: -0.025em; }
+  .privacy dd { color: var(--soft); }
+
+  .about { background: var(--surface); }
+  .about .wide { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 2.5rem clamp(2rem, 6vw, 6rem); }
+  .about .said { display: grid; align-content: start; gap: 1.25rem; font-size: 1.125rem; }
+  .about dl div { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 1rem; padding-block: 0.85rem; border-top: 1px solid var(--line); }
+  .about dt { color: var(--soft); }
+  .questions .all { margin-top: 1.75rem; }
+
+  .install { display: grid; justify-items: start; gap: 1.5rem; padding-bottom: clamp(5rem, 11vw, 10rem); }
+  .install h2 { font-size: clamp(2.75rem, 7.6vw, 6.5rem); line-height: 0.98; }
+  .install .lead { max-width: 40rem; margin-bottom: 0.75rem; }
+
+  @media (max-width: 900px) {
+    .intro, .pair, .depot, .privacy, .questions, .about .wide { grid-template-columns: minmax(0, 1fr); }
+    .depot .words { order: -1; }
+    .index a { grid-template-columns: minmax(0, 1fr) auto; }
+    .index span { grid-row: 2; }
+    .about dl div { grid-template-columns: 6.5rem minmax(0, 1fr); }
+  }
+</style>

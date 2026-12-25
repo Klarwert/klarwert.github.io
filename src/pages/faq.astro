@@ -1,0 +1,42 @@
+---
+import DownloadButton from "../components/DownloadButton.astro";
+import Fragen from "../components/Fragen.astro";
+import { FAQ } from "../content/faq";
+import { LINKS } from "../content/site";
+import Layout from "../layouts/Layout.astro";
+const anchor = (title: string) => title.toLowerCase().replaceAll(" ", "-");
+---
+
+<Layout
+  title="Fragen zu Klarwert: Kosten, Sicherheit, Banken"
+  description="Was kostet Klarwert, wo liegen deine Daten, warum warnt dein Computer und welche Banken gehen automatisch? Kurze Antworten auf alle wichtigen Fragen."
+  crumbs={[{ name: "Fragen", path: "/faq/" }]}
+>
+  <div class="wide page">
+    <aside>
+      <h1>Fragen.</h1>
+      <nav aria-label="Themen"><ul>{FAQ.map(({ title }) => <li><a href={`#${anchor(title)}`}>{title}</a></li>)}</ul></nav>
+      <p class="small soft">Deine fehlt? <a href={LINKS.idea}>Stell sie auf GitHub</a></p>
+    </aside>
+    <div>
+      {FAQ.map(({ title, items }) => (
+        <section id={anchor(title)} aria-labelledby={`${anchor(title)}-titel`}>
+          <h2 id={`${anchor(title)}-titel`}>{title}</h2>
+          <Fragen items={items} anchors />
+        </section>
+      ))}
+      <DownloadButton />
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .page { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); gap: 3rem clamp(2rem, 7vw, 7rem); padding-block: clamp(3rem, 7vw, 6rem) clamp(5rem, 11vw, 10rem); }
+  aside { position: sticky; top: 7rem; align-self: start; display: grid; gap: 2rem; }
+  ul { list-style: none; }
+  nav a { display: inline-block; padding-block: 0.35rem; color: var(--soft); font-size: 1.1875rem; font-weight: 600; letter-spacing: -0.02em; text-decoration: none; }
+  nav a:hover { color: var(--violet); }
+  section { margin-bottom: clamp(3.5rem, 7vw, 5.5rem); scroll-margin-top: 6rem; }
+  h2 { margin-bottom: 1.5rem; font-size: clamp(1.75rem, 3vw, 2.5rem); }
+  @media (max-width: 860px) { .page { grid-template-columns: minmax(0, 1fr); } aside { position: static; } nav ul { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; } }
+</style>

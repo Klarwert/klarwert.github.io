@@ -1,0 +1,5 @@
+# Alle Suchmaschinen und KI-Dienste sind willkommen.
+User-agent: *
+Allow: /
+
+Sitemap: https://klarwert.github.io/sitemap-index.xml

@@ -1,0 +1,20 @@
+# Ergebnis und Zwischenstände
+dist/
+.astro/
+node_modules/
+
+# Stand der App, holt scripts/app-holen.mjs
+.app/
+.release.json
+
+# Vorschau im Browser, baut scripts/ausprobieren.mjs
+public/ausprobieren/
+
+# Prüfungen
+test-results/
+playwright-report/
+tote-links.md
+
+.env*
+.DS_Store
+npm-debug.log*

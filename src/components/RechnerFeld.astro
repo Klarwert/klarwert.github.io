@@ -1,0 +1,63 @@
+---
+import type { Field } from "../lib/rechner/gemeinsam";
+interface Props {
+  field: Field;
+  value: string | boolean;
+  hidden: boolean;
+}
+const { field, value, hidden } = Astro.props;
+const { key, label, info, kind, unit, options = [], half } = field;
+---
+
+<div class:list={["field", kind, half && "half"]} data-field={key} hidden={hidden}>
+  {kind === "choice" ? (
+    <fieldset>
+      <legend>{label}</legend>
+      <div class="segments">
+        {options.map((o) => <label><input type="radio" name={key} value={o.value} checked={o.value === value} /><span>{o.label}</span></label>)}
+      </div>
+    </fieldset>
+  ) : (
+    <>
+    <label for={key}>{label}</label>
+    {kind === "switch" && <input type="checkbox" role="switch" id={key} name={key} checked={value === true} />}
+    {kind === "select" && <select id={key} name={key}>{options.map((o) => <option value={o.value} selected={o.value === value}>{o.label}</option>)}</select>}
+    {kind === "text" && <span class="input"><input type="text" inputmode="decimal" id={key} name={key} value={String(value)} data-money={unit === "€" ? "" : undefined} /><span aria-hidden="true">{unit}</span></span>}
+    </>
+  )}
+  {info && <details class="info"><summary aria-label={`Was bedeutet „${label}“?`}>i</summary><p>{info}</p></details>}
+</div>
+
+<style is:global>
+  .field { position: relative; grid-column: 1 / -1; display: grid; gap: 0.4rem; min-width: 0; font-size: 0.9375rem; }
+  /* Das mitlaufende Ergebnis am unteren Rand soll das Feld nicht verdecken, in das man gerade springt. */
+  .field input, .field select, .field summary { scroll-margin-block: 6rem; }
+  .field.half { grid-column: auto; align-self: end; }
+  .field > label, .field legend { padding: 0 1.75rem 0 0; color: var(--soft); line-height: 1.35; }
+  .field fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+  .field legend { margin-bottom: 0.4rem; }
+  .field input[type="text"], .field select { width: 100%; min-height: 2.9rem; padding: 0 0.9rem; border: 1px solid transparent; border-radius: 14px; background: var(--fill); font-size: 1.0625rem; font-variant-numeric: tabular-nums; }
+  .field select { appearance: none; padding-right: 2.2rem; text-overflow: ellipsis; background: var(--fill) linear-gradient(45deg, transparent 50%, var(--soft) 50%) right 1.25rem center / 0.38rem 0.38rem no-repeat; background-image: linear-gradient(45deg, transparent 50%, var(--soft) 50%), linear-gradient(-45deg, transparent 50%, var(--soft) 50%); background-position: right 1.25rem center, right 0.9rem center; background-size: 0.38rem 0.38rem; background-repeat: no-repeat; }
+  .field input:hover, .field select:hover { border-color: var(--line); }
+  .input { position: relative; display: block; }
+  .input > span { position: absolute; right: 0.9rem; top: 50%; transform: translateY(-50%); color: var(--soft); pointer-events: none; }
+  .field .input input { padding-right: 2.2rem; text-overflow: ellipsis; }
+  .segments { display: flex; gap: 0.25rem; padding: 0.25rem; border-radius: 99px; background: var(--fill); }
+  .segments label { flex: 1; }
+  .segments input { position: absolute; opacity: 0; }
+  .segments span { display: grid; place-items: center; min-height: 2.4rem; padding: 0.2rem 0.6rem; border-radius: 99px; font-size: 0.9375rem; text-align: center; line-height: 1.2; cursor: pointer; }
+  .segments input:checked + span { background: var(--violet); color: var(--on-violet); font-weight: 600; }
+  .segments input:focus-visible + span { outline: 3px solid var(--violet); outline-offset: 3px; }
+  .field.switch { grid-template-columns: 1fr auto; align-items: center; padding-right: 1.75rem; }
+  .field.switch > label { padding-right: 0; color: var(--text); cursor: pointer; }
+  .field [role="switch"] { appearance: none; position: relative; width: 2.75rem; height: 1.65rem; margin: 0; border-radius: 99px; background: color-mix(in srgb, var(--soft) 65%, var(--bg)); cursor: pointer; transition: background 0.15s; }
+  .field [role="switch"]::after { content: ""; position: absolute; inset: 3px auto 3px 3px; aspect-ratio: 1; border-radius: 50%; background: #fff; transition: transform 0.15s; }
+  .field [role="switch"]:checked { background: var(--violet); }
+  .field [role="switch"]:checked::after { transform: translateX(1.1rem); }
+  .info { grid-column: 1 / -1; }
+  .info summary { position: absolute; top: -0.15rem; right: 0; display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 50%; list-style: none; color: var(--soft); font: italic 600 0.8125rem/1 Georgia, serif; cursor: pointer; box-shadow: inset 0 0 0 1px var(--line); }
+  .info summary::-webkit-details-marker { display: none; }
+  .info summary:hover, .info[open] summary { background: var(--violet); color: var(--on-violet); }
+  .field.switch .info summary { top: 0.1rem; }
+  .info p { padding: 0.15rem 0 0.4rem; color: var(--soft); font-size: 0.875rem; line-height: 1.5; }
+</style>
