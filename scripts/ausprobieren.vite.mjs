@@ -21,5 +21,10 @@ export default {
   ],
   define: { __APP_VERSION__: JSON.stringify(JSON.parse(readFileSync("package.json", "utf8")).version) },
   resolve: { alias: { "@": resolve(app, "src") } },
-  build: { target: "es2022", chunkSizeWarningLimit: 5000 },
+  build: {
+    target: "es2022",
+    chunkSizeWarningLimit: 5000,
+    // Die App lädt jeden Datenbankschritt einzeln. Über das Netz wären das über 40 Anfragen nacheinander, also mehrere Sekunden.
+    rolldownOptions: { output: { codeSplitting: { groups: [{ name: "datenbank", test: /src[\\/]db[\\/]migrations[\\/]/ }] } } },
+  },
 };

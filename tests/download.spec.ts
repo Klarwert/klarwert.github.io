@@ -99,6 +99,7 @@ test("Ein geteilter Link zeigt dieselben Angaben wieder", async ({ page, context
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto("/rechner/zinseszins/");
   await page.locator('[name="zinYears"]').fill("30");
+  await expect(page.locator("[data-output] .answer")).toContainText("30 Jahren");
   const answer = await page.locator("[data-output] .answer").innerText();
   await page.locator("[data-share]").click();
   await expect(page).toHaveURL(/#zinYears=30$/);
