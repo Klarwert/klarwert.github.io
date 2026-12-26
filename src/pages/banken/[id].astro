@@ -2,7 +2,7 @@
 import type { Provider } from "@app/lib/providers/guides";
 import AppBild from "../../components/AppBild.astro";
 import DownloadButton from "../../components/DownloadButton.astro";
-import { automatic, GUIDES_DATE, layout, mistakes, pageTexts, reportUrl, result, shortName } from "../../content/banken";
+import { automatic, connectSteps, GUIDES_DATE, layout, mistakes, pageTexts, reportUrl, result, shortName } from "../../content/banken";
 import Layout from "../../layouts/Layout.astro";
 import { bankPath, GROUPS, withPage } from "../../lib/anbieter";
 
@@ -11,6 +11,7 @@ const { p } = Astro.props as { p: Provider };
 const { name, heading, title, description, file } = pageTexts(p);
 const table = layout(p);
 const way = automatic(p);
+const connect = connectSteps(p);
 const group = GROUPS.find((g) => g.key === p.group)!;
 /** Die nächsten sechs derselben Gruppe, damit jede Seite von mehreren anderen aus erreichbar ist */
 const same = withPage.filter((o) => o.group === p.group);
@@ -50,7 +51,20 @@ const others = [...same.slice(place + 1), ...same.slice(0, place)].slice(0, 6);
 
     <section aria-labelledby="automatisch">
       <h2 id="automatisch">{p.group === "app" ? "Und danach?" : "Geht es auch automatisch?"}</h2>
-      <p class="soft">{way.text}</p>
+      <div>
+        <p class="soft">{way.text}</p>
+        {connect.length > 0 && (
+          <ol class="connect">
+            {connect.map((step) => (
+              <li>
+                <h3>{step.title}</h3>
+                <ul>{step.items.map((item, i) => <li>{item}{i === 0 && step.command && <code>{step.command}</code>}</li>)}</ul>
+                {step.link && <p><a href={step.link.url}>{step.link.text}</a></p>}
+              </li>
+            ))}
+          </ol>
+        )}
+      </div>
     </section>
 
     <aside>
@@ -90,6 +104,13 @@ const others = [...same.slice(place + 1), ...same.slice(0, place)].slice(0, 6);
   dl div:first-child { padding-top: 0; border: 0; }
   dt { font-size: 1.1875rem; font-weight: 650; letter-spacing: -0.02em; }
   dd { color: var(--soft); }
+  .connect { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.75rem; margin-top: 2rem; list-style: none; counter-reset: connect; }
+  .connect > li { counter-increment: connect; padding-top: 1.1rem; border-top: 1px solid var(--line); }
+  .connect h3 { font-size: 1.1875rem; font-weight: 650; letter-spacing: -0.02em; }
+  .connect h3::before { content: counter(connect) ". "; color: var(--violet); }
+  .connect ul { display: grid; gap: 0.5rem; margin-top: 0.6rem; padding-left: 1.1rem; color: var(--soft); overflow-wrap: anywhere; }
+  .connect p { margin-top: 0.75rem; }
+  .connect code { display: block; width: fit-content; max-width: 100%; margin-top: 0.5rem; padding: 0.5rem 0.9rem; border-radius: 10px; background: var(--surface); color: var(--text); overflow-wrap: anywhere; }
   aside { display: grid; justify-items: start; gap: 1.5rem; margin-top: clamp(4rem, 8vw, 7rem); padding: clamp(1.75rem, 5vw, 4.5rem); border-radius: 28px; background: var(--surface); }
   aside .lead { max-width: 44rem; margin-bottom: 0.5rem; }
   aside :global(figure) { margin-top: 1.5rem; }

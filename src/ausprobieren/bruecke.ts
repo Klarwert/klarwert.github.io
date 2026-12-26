@@ -27,7 +27,7 @@ const opened = sqlite3InitModule().then((sqlite) => ({ sqlite, db: new sqlite.oo
 const placeholders = (sql: string) => sql.replace(/\$(\d+)/g, "?$1");
 const bindable = (values: unknown) => ((values as unknown[] | undefined) ?? []).map((v) => (typeof v === "boolean" ? Number(v) : v === undefined ? null : v)) as BindableValue[];
 
-let vault: unknown = null;
+let alpaca = false;
 const only = (what: string) => () => { throw new Error(`${what} gibt es nur in der installierten App.`); };
 
 const commands: Record<string, (args: Args) => unknown> = {
@@ -69,11 +69,13 @@ const commands: Record<string, (args: Args) => unknown> = {
   open_bank_login: only("Den Abruf bei der Bank"),
   scalable_cli: only("Den Abruf bei Scalable"),
   http_request: only("Abrufe im Internet"),
-  vault_get: () => vault,
-  vault_set: ({ value }) => void (vault = value),
-  vault_delete: () => void (vault = null),
-  get_api_credential: () => ["", ""],
-  set_api_credential: () => null,
+  vault_overview: () => ({ enableBanking: null, comdirect: null, sessions: {}, alpaca }),
+  vault_set_enable_banking: only("Den Abruf bei der Bank"),
+  vault_set_comdirect: only("Den Abruf bei der Bank"),
+  vault_set_session: () => null,
+  vault_delete: () => null,
+  set_api_credential: ({ key, secret }) => void (alpaca = Boolean(key && secret)),
+  fints_banks: () => [],
 };
 
 let callbacks = 0;

@@ -12,6 +12,7 @@ export const PRIVACY = {
       ["comdirect abrufen", "comdirect", "Deine Anmeldung hin, Buchungen, Kontostand und Depotbestand zurück"],
       ["Scalable Capital abrufen", "Scalable, über dessen eigenes Programm auf deinem Rechner", "Bestand, Buchungen und Guthaben zurück"],
       ["Kurse laden", "Yahoo Finance oder Alpaca", "Kennungen und Namen deiner Wertpapiere, keine Stückzahlen und keine Beträge"],
+      ["Kurssymbol suchen, wenn Yahoo keins kennt", "OpenFIGI, ein offenes Verzeichnis von Bloomberg", "Nur die ISIN des Wertpapiers"],
       ["Hinweis auf neue Versionen", "GitHub", "Nichts über dich"],
       ["Neue Händler und Bankformate", "GitHub", "Nichts über dich"],
     ],
@@ -22,7 +23,7 @@ export const PRIVACY = {
     items: [
       ["Datenbank und Sicherungen", "Verschlüsselt mit AES-256. Den Schlüssel verwahrt der Schlüsselbund deines Systems."],
       ["App-Passwort", "Freiwillig. Damit öffnet auch an deinem angemeldeten Rechner niemand sonst deine Daten."],
-      ["Zugangsdaten der Banken", "Liegen in einer eigenen verschlüsselten Datei und stehen in keiner Sicherung. Banking-PIN und TAN speichert Klarwert nie."],
+      ["Zugangsdaten der Banken", "Liegen in einer eigenen verschlüsselten Datei und stehen in keiner Sicherung. Einmal hinterlegt, zeigt Klarwert sie nicht mehr an. Banking-PIN und TAN speichert es nie."],
       ["Nur lesen", "Klarwert kann kein Geld bewegen und keine Orders aufgeben."],
     ],
   },

@@ -27,7 +27,11 @@ test.afterAll(() => app?.stop());
 for (const { id, tab, name, changes } of CASES)
   for (const [i, change] of changes.entries())
     test(`${name}, ${i ? `Änderung ${i}` : "Vorgaben"}`, async ({ page: website }) => {
-      await page.evaluate((stored) => localStorage.setItem("klarwert_rechner_persistent_inputs", JSON.stringify(stored)), { activeTab: tab, ...change });
+      // Die App merkt sich Eingaben in ihrer Datenbank.
+      await page.evaluate((value) => {
+        const { invoke } = (window as unknown as { __TAURI_INTERNALS__: { invoke: (command: string, args: unknown) => Promise<unknown> } }).__TAURI_INTERNALS__;
+        return invoke("plugin:sql|execute", { db: "sqlite:klarwert.db", query: "insert or replace into settings (key, value) values ('calculator_inputs', $1)", values: [value] });
+      }, JSON.stringify({ activeTab: tab, ...change }));
       await page.reload();
       await page.getByRole("button", { name: "Rechner", exact: true }).first().click();
       const results = page.getByRole("radio", { name, exact: true }).or(page.getByRole("tab", { name, exact: true })).or(page.getByRole("button", { name, exact: true })).first();

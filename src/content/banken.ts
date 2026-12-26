@@ -4,6 +4,7 @@
  */
 import type { Provider } from "@app/lib/providers/guides";
 import guidesSource from "@app/lib/providers/guides.ts?raw";
+import sync from "@app/locales/de/sync.json";
 import { LINKS } from "./site";
 
 export const HEADERS: Record<string, string> = {
@@ -121,10 +122,44 @@ export interface Way { label: string; text: string }
 export function automatic(p: Provider): Way {
   if (p.connect?.provider === "enable_banking") return { label: "Automatisch", text: "Klarwert ruft dein Konto auf Wunsch von selbst ab, kostenlos über Enable Banking. Dafür legst du einmal einen eigenen Zugang an, das dauert etwa zehn Minuten." };
   if (p.connect?.provider === "comdirect") return { label: "Automatisch", text: "Klarwert ruft Konto und Depot über die offizielle Schnittstelle von comdirect ab. Den kostenlosen Zugang schaltest du im Online-Banking frei. Bei jedem Abruf verlangt comdirect eine TAN." };
-  if (p.connect) return { label: "Automatisch", text: "Klarwert liest dein Depot über das offizielle Programm von Scalable. Du installierst es einmal im Terminal, unter macOS oder Linux. PRIME+ brauchst du dafür nicht." };
+  if (p.connect) return { label: "Automatisch", text: "Klarwert liest dein Depot über das offizielle Programm von Scalable. Du installierst es einmal und meldest dich im Terminal an. PRIME+ brauchst du dafür nicht." };
   if (p.group === "bank") return { label: "Meist automatisch", text: "Viele deutsche Banken kann Klarwert über Enable Banking von selbst abrufen, kostenlos. Ob deine dabei ist, siehst du in Klarwert, wenn du sie verbindest. Mit der Datei klappt es immer." };
   if (p.file === "none") return { label: "Von Hand", text: "" };
   return { label: "Per Datei", text: p.group === "app" ? "Beim Umzug genügt die Datei einmal. Danach holt Klarwert neue Buchungen von deiner Bank oder deinem Broker." : `Einen automatischen Abruf gibt es für ${shortName(p)} nicht. Hol dir ab und zu eine neue Datei. Was Klarwert schon kennt, überspringt es.` };
+}
+
+export interface ConnectStep { title: string; items: string[]; command?: string; link?: { text: string; url: string } }
+/** Wie das Verbinden geht, mit den Texten aus der App. Eingaben zum Kopieren zeigt erst die App. */
+export function connectSteps(p: Provider): ConnectStep[] {
+  const name = shortName(p);
+  const fill = (text: string) => text.replaceAll("{{bank}}", name);
+  if (p.connect?.provider === "enable_banking") {
+    const { setup, form, link, login } = sync.enableBanking;
+    const own = (login.hint as Record<string, string>)[p.id];
+    return [
+      { title: setup.signIn, items: [setup.signInText], link: { text: "Zu Enable Banking", url: "https://enablebanking.com/cp/applications" } },
+      { title: setup.form, items: [form.environment, form.key, "Die übrigen Felder füllst du mit den Texten, die Klarwert dir beim Verbinden zum Kopieren zeigt.", form.register.replace("auf diesen Knopf", "auf „Register“")] },
+      { title: fill(link.title), items: [link.open, link.choose, link.login, link.every].map(fill) },
+      { title: "In Klarwert verbinden", items: [`Wähl unter „Neue Daten holen“ ${name} und dann die heruntergeladene Datei aus.`, `Melde dich im Fenster deiner Bank an. ${own ?? "Deine Zugangsdaten gibst du nur dort ein, Klarwert bekommt sie nicht zu sehen."}`] },
+    ];
+  }
+  if (p.connect?.provider === "comdirect") {
+    const { activate, copy } = sync.comdirect;
+    return [
+      { title: activate.title, items: [activate.web, activate.path, activate.toggle] },
+      { title: "API-Daten nach Klarwert kopieren", items: [`Wähl unter „Neue Daten holen“ comdirect. ${copy.hint}`] },
+      { title: sync.comdirect.login.title, items: ["Gib Zugangsnummer und PIN ein und bestätige die TAN.", sync.comdirect.pinHint] },
+    ];
+  }
+  if (p.connect?.provider === "scalable") {
+    const { allow, install, login } = sync.scalable;
+    return [
+      { title: allow.title, items: [allow.web, allow.path, allow.toggle, allow.confirm] },
+      { title: install.title, items: [`macOS: ${install.mac}`, `Windows: ${install.windows}`, `Linux: ${install.linux}`], link: { text: "Zu den Downloads von Scalable", url: "https://github.com/ScalableCapital/scalable-cli/releases/latest" } },
+      { title: login.title, items: ["Öffne das Terminal, füge diesen Befehl ein und drücke Enter. Unter Windows beginnt er mit scalable-cli.exe statt sc.", login.after], command: "sc login --local-read-only" },
+    ];
+  }
+  return [];
 }
 
 export const result = (p: Provider): string =>
