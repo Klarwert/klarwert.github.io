@@ -6,7 +6,7 @@ import { release } from "../lib/release";
 const groups = [
   { title: "Klarwert", links: [{ href: "/download/", label: "Herunterladen" }, ...(DEMO ? [{ href: "/ausprobieren/", label: "Ausprobieren" }] : []), ...NAV] },
   { title: "Projekt", links: [{ href: LINKS.repo, label: "Quelltext auf GitHub" }, { href: LINKS.changelog, label: "Was ist neu?" }, { href: LINKS.bug, label: "Fehler melden" }, { href: LINKS.idea, label: "Idee vorschlagen" }] },
-  { title: "Rechtliches", links: [{ href: "/datenschutz/", label: "Datenschutz" }, ...(IMPRINT.lines.length ? [{ href: "/impressum/", label: "Impressum" }] : []), { href: LINKS.license, label: "MIT-Lizenz" }, { href: LINKS.security, label: "Sicherheit" }] },
+  { title: "Sicherheit und Rechtliches", links: [{ href: "/sicherheit/", label: "Sicherheit" }, { href: "/datenschutz/", label: "Datenschutz" }, ...(IMPRINT.lines.length ? [{ href: "/impressum/", label: "Impressum" }] : []), { href: LINKS.license, label: "MIT-Lizenz" }] },
 ];
 ---
 

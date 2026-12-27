@@ -75,6 +75,8 @@ export async function startCalculator(root: HTMLElement): Promise<void> {
   });
   window.addEventListener("hashchange", fromAddress);
   fromAddress();
+  // Was schon vor dem Laden dieses Skripts im Formular stand, getippt oder vom Browser wiederhergestellt, kennt das fertige Ergebnis noch nicht.
+  if (view === null && Object.entries(read()).some(([key, value]) => value !== calculator.defaults[key])) update();
   share.hidden = false;
 
   /** Zeigt beim Überfahren oder Tippen die Werte eines Jahres. */

@@ -140,7 +140,7 @@ export function connectSteps(p: Provider): ConnectStep[] {
       { title: setup.signIn, items: [setup.signInText], link: { text: "Zu Enable Banking", url: "https://enablebanking.com/cp/applications" } },
       { title: setup.form, items: [form.environment, form.key, "Die übrigen Felder füllst du mit den Texten, die Klarwert dir beim Verbinden zum Kopieren zeigt.", form.register.replace("auf diesen Knopf", "auf „Register“")] },
       { title: fill(link.title), items: [link.open, link.choose, link.login, link.every].map(fill) },
-      { title: "In Klarwert verbinden", items: [`Wähl unter „Neue Daten holen“ ${name} und dann die heruntergeladene Datei aus.`, `Melde dich im Fenster deiner Bank an. ${own ?? "Deine Zugangsdaten gibst du nur dort ein, Klarwert bekommt sie nicht zu sehen."}`] },
+      { title: "In Klarwert verbinden", items: [`Wähl unter „Neue Daten holen“ ${name} und dann die heruntergeladene Datei aus.`, `Klick auf „Bei ${name} anmelden“. Es öffnet sich die Seite von Enable Banking. Dort gibst du deine Zugangsdaten ein, Enable Banking reicht sie an ${name} weiter. Klarwert bekommt sie nicht zu sehen.`, ...(own ? [own] : [])] },
     ];
   }
   if (p.connect?.provider === "comdirect") {

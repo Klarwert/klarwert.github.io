@@ -2,7 +2,7 @@
 import { PRIVACY } from "../content/datenschutz";
 import { IMPRINT } from "../content/impressum";
 import Layout from "../layouts/Layout.astro";
-const { table, shield, limits, site } = PRIVACY;
+const { table, services, site } = PRIVACY;
 ---
 
 <Layout
@@ -21,14 +21,20 @@ const { table, shield, limits, site } = PRIVACY;
     <p class="soft small note" set:html={table.note} />
   </section>
 
-  <section class="wide block two" aria-labelledby="schutz">
-    <h2 id="schutz">{shield.title}</h2>
-    <dl>{shield.items.map(([name, text]) => <div><dt>{name}</dt><dd>{text}</dd></div>)}</dl>
-  </section>
-
-  <section class="wide two" aria-labelledby="grenzen">
-    <h2 id="grenzen">{limits.title}</h2>
-    <div class="prose soft">{limits.items.map((p) => <p>{p}</p>)}<p set:html={limits.link} /></div>
+  <section class="wide block two" id="dienste" aria-labelledby="wer-dahintersteht">
+    <div><h2 id="wer-dahintersteht">{services.title}</h2><p class="soft intro">{services.text}</p></div>
+    <div>
+      {services.items.map(({ name, who, text, end, links }) => (
+        <details>
+          <summary><span>{name}</span><span class="soft">{who}</span></summary>
+          <div class="prose">
+            {text.map((p) => <p>{p}</p>)}
+            <p><b>Beenden:</b> <Fragment set:html={end} /></p>
+            <p class="links">{links.map(([label, url]) => <a href={url}>{label}</a>)}</p>
+          </div>
+        </details>
+      ))}
+    </div>
   </section>
 
   <section class="wide block two" id="website" aria-labelledby="diese-website">
@@ -48,10 +54,13 @@ const { table, shield, limits, site } = PRIVACY;
   td:nth-child(2) { width: 30%; color: var(--soft); }
   .note { max-width: 46rem; margin-top: 1.25rem; }
   .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 2rem clamp(2rem, 6vw, 6rem); }
-  dl div { padding-block: 1.2rem; border-top: 1px solid var(--line); }
-  dl div:first-child { padding-top: 0; border: 0; }
-  dt { font-size: 1.1875rem; font-weight: 650; letter-spacing: -0.02em; }
-  dd { color: var(--soft); }
+  .intro { max-width: 34rem; margin-top: 1.25rem; }
+  details { border-top: 1px solid var(--line); }
+  details:last-child { border-bottom: 1px solid var(--line); }
+  summary { display: grid; gap: 0.15rem; padding-block: 1.1rem; cursor: pointer; }
+  summary span:first-child { font-size: 1.1875rem; font-weight: 650; letter-spacing: -0.02em; }
+  details .prose { padding-bottom: 1.5rem; }
+  .links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
   .prose { display: grid; align-content: start; gap: 1rem; }
   @media (max-width: 800px) {
     .two { grid-template-columns: minmax(0, 1fr); }

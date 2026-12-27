@@ -85,6 +85,8 @@ jobs:
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
           path: dist
+          # Sonst fehlt .well-known/security.txt.
+          include-hidden-files: true
 
   veroeffentlichen:
     name: Online stellen

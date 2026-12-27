@@ -52,6 +52,27 @@ for (const { path, source } of PAGES) {
   });
 }
 
+test("Jede Seite lässt nur ihre eigenen Skripte zu", async ({ page }) => {
+  for (const { path, source } of PAGES) {
+    const policy = /<meta http-equiv="content-security-policy" content="([^"]*)"/i.exec(source)?.[1] ?? "";
+    const scripts = /script-src ([^;]*)/.exec(policy)?.[1] ?? "";
+    expect(scripts, path).toContain("sha256-");
+    expect(scripts, path).not.toMatch(/unsafe|https?:|\*/);
+    // Die Regel gilt erst ab ihrer Stelle im Quelltext.
+    expect(source.slice(0, source.indexOf(policy)), path).not.toMatch(/<script(?! type="application\/ld\+json")/);
+  }
+  // Untergeschobener Code läuft nicht, auch nicht über ein Attribut.
+  await page.goto("/");
+  await page.evaluate(() => {
+    const script = document.createElement("script");
+    script.textContent = "window.fremd = true";
+    document.body.append(script);
+    document.body.insertAdjacentHTML("beforeend", '<img src="data:," onerror="window.fremd = true">');
+  });
+  await page.waitForTimeout(200);
+  expect(await page.evaluate(() => "fremd" in window)).toBe(false);
+});
+
 test("Titel, Beschreibung und Überschrift stimmen auf jeder Seite", () => {
   const seen = new Map<string, string>();
   for (const { path, source } of PAGES) {

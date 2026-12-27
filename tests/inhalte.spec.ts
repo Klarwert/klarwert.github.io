@@ -1,6 +1,6 @@
 /** Prüft, dass die Inhalte der Website noch zum Quelltext der App passen. */
 import { expect, test } from "@playwright/test";
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { load, unload } from "./laden";
 import type { Calculator, Values } from "../src/lib/rechner/gemeinsam";
 
@@ -60,4 +60,38 @@ test("Jede Bank mit Anleitung hat eine Seite, jede andere steht in der Übersich
   const overview = read("dist/banken/index.html");
   for (const p of providers) expect(overview, p.name).toContain(p.name.replace("&", "&amp;"));
   for (const p of withPage) expect(read(`dist${bankPath(p)}index.html`)).toContain(p.name.split(" (")[0]);
+});
+
+test("Der Datenschutz erklärt jeden Dienst, mit dem die App sprechen darf", () => {
+  const NAMES: Record<string, string> = {
+    "api.enablebanking.com": "Enable Banking",
+    "api.comdirect.de": "comdirect",
+    "query2.finance.yahoo.com": "Yahoo Finance",
+    "data.alpaca.markets": "Alpaca",
+    "api.openfigi.com": "OpenFIGI",
+    "raw.githubusercontent.com": "GitHub",
+    "github.com": "GitHub",
+  };
+  const rules = JSON.parse(read(".app/src-tauri/src/http_rules.json")) as { host: string }[];
+  const { app, plugins } = JSON.parse(read(".app/src-tauri/tauri.conf.json"));
+  const urls: string[] = [...app.security.csp["connect-src"].match(/https:\/\/\S+/g), ...plugins.updater.endpoints];
+  const hosts = new Set([...rules.map((r) => r.host), ...urls.map((url) => new URL(url).hostname)]);
+  const page = read("dist/datenschutz/index.html");
+  const services = page.slice(page.indexOf('id="dienste"'));
+  for (const host of hosts) {
+    expect(NAMES[host], `${host} fehlt auf der Seite Datenschutz`).toBeDefined();
+    expect(services).toContain(`>${NAMES[host]}</span>`);
+  }
+});
+
+test("Neue Funktionen der App stehen erst mit ihrem Release auf der Seite Sicherheit", () => {
+  const released = existsSync(".app/docs/sicherheit.md");
+  const page = read("dist/sicherheit/index.html");
+  for (const text of ["Alle trennen", "Herkunftsnachweis", "docs/sicherheit.md"]) expect(page.includes(text), text).toBe(released);
+});
+
+test("security.txt nennt den Meldeweg und ist nicht abgelaufen", () => {
+  const text = read("dist/.well-known/security.txt");
+  expect(text).toMatch(/^Contact: https:\/\/github\.com\/Klarwert\/Klarwert\/security\/advisories\/new$/m);
+  expect(new Date(/^Expires: (.+)$/m.exec(text)![1]).getTime()).toBeGreaterThan(Date.now());
 });

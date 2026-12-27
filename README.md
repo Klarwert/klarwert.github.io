@@ -24,6 +24,7 @@ Vor jedem Livegang laufen alle Prüfungen. Schlägt eine fehl, bleibt die alte F
 | Vergleich, mit Quellen und Prüfdatum | `src/content/vergleich.ts` |
 | Texte zu Rechnern und Banken | `src/content/rechner.ts`, `src/content/banken.ts` |
 | Depot, Datenschutz | `src/content/depot.ts`, `src/content/datenschutz.ts` |
+| Sicherheit, neue Funktionen der App erscheinen dort erst mit ihrem Release | `src/content/sicherheit.ts` |
 | Impressum, erscheint erst mit Inhalt | `src/content/impressum.ts` |
 | Bestätigung für Google und Bing | `src/content/site.ts` |
 | Schritte je Bank | in der App: `src/lib/providers/guides.ts` |

@@ -19,6 +19,7 @@ const PAGES: Record<string, string> = {
   ausprobieren: "Klarwert im Browser ausprobieren",
   vergleich: "Klarwert und sechs andere im Vergleich",
   faq: "Fragen zu Klarwert, kurz beantwortet",
+  sicherheit: "Wie Klarwert deine Finanzdaten schützt",
   datenschutz: "Was Klarwert überträgt und was nicht",
   impressum: "Impressum",
   "404": "Hier ist nichts",

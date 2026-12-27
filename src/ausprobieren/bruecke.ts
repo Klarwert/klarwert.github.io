@@ -58,6 +58,14 @@ const commands: Record<string, (args: Args) => unknown> = {
   protection_set_password: only("Ein Passwort"),
   protection_code: only("Den Wiederherstellungscode"),
   protection_start_over: only("Das"),
+  // Die nächsten sieben und „unreadable“ gibt es ab 0.2.4.
+  security_check: only("Die Prüfung"),
+  protection_renew_code: only("Den Wiederherstellungscode"),
+  open_bank_page: only("Den Abruf bei der Bank"),
+  pick_key_file: only("Den Abruf bei der Bank"),
+  trash_key_file: only("Den Abruf bei der Bank"),
+  scalable_program: () => null,
+  scalable_approve: only("Den Abruf bei Scalable"),
   create_backup: only("Sicherungen"),
   restore_backup: only("Sicherungen"),
   choose_backup_folder: only("Sicherungen"),
@@ -69,7 +77,7 @@ const commands: Record<string, (args: Args) => unknown> = {
   open_bank_login: only("Den Abruf bei der Bank"),
   scalable_cli: only("Den Abruf bei Scalable"),
   http_request: only("Abrufe im Internet"),
-  vault_overview: () => ({ enableBanking: null, comdirect: null, sessions: {}, alpaca }),
+  vault_overview: () => ({ enableBanking: null, comdirect: null, sessions: {}, alpaca, unreadable: false }),
   vault_set_enable_banking: only("Den Abruf bei der Bank"),
   vault_set_comdirect: only("Den Abruf bei der Bank"),
   vault_set_session: () => null,
@@ -80,6 +88,7 @@ const commands: Record<string, (args: Args) => unknown> = {
 
 let callbacks = 0;
 Object.assign(window, {
+  __TAURI_EVENT_PLUGIN_INTERNALS__: { unregisterListener: () => undefined },
   __TAURI_INTERNALS__: {
     metadata: { currentWindow: { label: "main" }, currentWebview: { label: "main", windowLabel: "main" } },
     plugins: { path: { sep: "/", delimiter: ":" } },

@@ -27,7 +27,7 @@ export const INSTALL: Record<Os, { fits: string; steps: Step[]; held?: string }>
         picture: "mac-einstellung",
         action: { label: "Diese Einstellung öffnen", href: "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Security" },
       },
-      { title: "Bestätige ein letztes Mal", text: "Klick noch einmal auf „Dennoch öffnen“ und gib das Passwort deines Macs ein oder leg den Finger auf. Ab jetzt startet Klarwert ohne Nachfrage.", picture: "mac-rueckfrage" },
+      { title: "Bestätige ein letztes Mal", text: "Klick noch einmal auf „Dennoch öffnen“ und leg den Finger auf Touch ID. Ohne Touch ID gibst du das Passwort deines Macs ein. Reagiert Klarwert danach nicht, hängt die Freigabe von macOS: Leg dann einfach noch einmal den Finger auf.", picture: "mac-rueckfrage" },
     ],
   },
   windows: {
@@ -65,7 +65,7 @@ export const TERMINAL = {
   title: "Lieber mit einer Zeile im Terminal?",
   line: "curl -fsSL https://klarwert.github.io/install.sh | sh",
   text: "Die Zeile lädt ein kleines Skript und startet es. Es holt das neueste Release von GitHub, vergleicht die Prüfsumme und bricht ab, wenn sie nicht stimmt. Deine Daten fasst es nie an.",
-  macos: "Klarwert landet im Ordner „Programme“, ohne Administratorrechte. Die Warnung beim ersten Start entfällt, weil dein Mac nur Dateien aus dem Browser als geladen markiert.",
+  macos: "Klarwert landet im Ordner „Programme“, ohne Administratorrechte. Dein Mac markiert nur Dateien aus dem Browser als geladen, deshalb entfällt hier seine Rückfrage beim ersten Start. Geprüft wird dann nur die Prüfsumme von GitHub.",
   linux: "Auf Debian, Ubuntu, Fedora und openSUSE nimmt das Skript das passende Paket. Dafür fragt Linux nach deinem Passwort, das Skript kündigt es an. Auf allen anderen legt es das AppImage nach ~/.local/bin.",
   read: "Lies das Skript vorher. Das solltest du bei jeder solchen Zeile tun.",
 };
@@ -88,13 +88,13 @@ export const LATER: { id: string; title: string; text: string[] }[] = [
   {
     id: "aktualisieren",
     title: "Aktualisieren",
-    text: ["Lade die neue Version hier und installier sie darüber, wie beim ersten Mal. Klarwert aktualisiert sich nicht selbst. In den Einstellungen kannst du einschalten, dass es dir von einer neuen Version erzählt."],
+    text: ["Ab Version 0.2.3 geht das in Klarwert selbst: Einstellungen → Daten & App → Updates → „Jetzt aktualisieren“. Klarwert lädt die neue Version, prüft ihre Unterschrift und startet neu. Von selbst installiert es nie etwas. Schaltest du dort „Updates von selbst suchen“ ein, meldet es sich beim Start.", "Von einer älteren Version lädst du die neue einmal hier und installierst sie darüber, wie beim ersten Mal. Deine Daten bleiben."],
   },
   {
     id: "entfernen",
     title: "Entfernen",
     text: [
-      "Öffne in Klarwert Einstellungen → Daten & App → „Klarwert zurücksetzen oder entfernen“. Du kannst von vorn anfangen, nur die App entfernen oder alles restlos löschen. Vorher siehst du jeden Ordner, der gelöscht wird.",
+      "Öffne in Klarwert Einstellungen → Daten & App → „Klarwert zurücksetzen oder entfernen“. Du kannst von vorn anfangen, nur die App entfernen oder alles restlos löschen. Vorher siehst du jeden Ordner, der gelöscht wird. Eigene Exporte und Kopien in einer Cloud, auf Sticks oder in Time Machine löschst du selbst.",
       "Am Mac löscht der Papierkorb nur das Programm. Deine Daten bleiben dabei auf dem Rechner.",
     ],
   },

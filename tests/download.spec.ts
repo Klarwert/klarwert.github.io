@@ -107,3 +107,17 @@ test("Ein geteilter Link zeigt dieselben Angaben wieder", async ({ page, context
   await copy.goto(await page.evaluate(() => navigator.clipboard.readText()));
   await expect(copy.locator("[data-output] .answer")).toHaveText(answer.replace(/\s+/g, " "), { useInnerText: true });
 });
+
+test("Der Rechner übernimmt, was man vor dem Laden des Skripts eintippt", async ({ page }) => {
+  let release!: () => void;
+  const loaded = new Promise<void>((done) => (release = done));
+  await page.route("**/*.js", async (route) => {
+    await loaded;
+    await route.continue();
+  });
+  await page.goto("/rechner/zinseszins/", { waitUntil: "commit" });
+  await page.locator('[name="zinYears"]').fill("30");
+  await expect(page.locator("[data-output] .answer")).toContainText("20 Jahren");
+  release();
+  await expect(page.locator("[data-output] .answer")).toContainText("30 Jahren");
+});

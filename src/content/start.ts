@@ -29,13 +29,14 @@ export const START = {
   },
   privacy: {
     title: "Ab Werk fragt Klarwert nichts im Internet ab.",
-    text: "Bankabruf, Kurse und Hinweise auf neue Versionen schaltest du einzeln ein. Einen Klarwert-Server gibt es nicht.",
+    text: "Deine Finanzdaten werden lokal auf deinem Rechner gespeichert. Schaltest du Bankabruf oder Kurse ein, gehen die nötigen Daten verschlüsselt an den Dienst, den du wählst. Einen Klarwert-Server gibt es nicht.",
     facts: [
-      { title: "Verschlüsselt", text: "Datenbank und Sicherungen sind mit AES-256 verschlüsselt. Den Schlüssel verwahrt der Schlüsselbund deines Systems." },
-      { title: "Nur lesen", text: "Klarwert kann kein Geld bewegen und keine Orders aufgeben. Deine Banking-PIN speichert es nie." },
-      { title: "Nachprüfbar", text: "Der ganze Quelltext ist offen, unter der MIT-Lizenz. Jeder kann nachsehen, was die App tut." },
+      { title: "Verschlüsselt", text: "Datenbank und Sicherungen sind mit AES-256 verschlüsselt. Den Schlüssel verwahrt dein System, auf Wunsch schützt ihn ein eigenes Passwort." },
+      { title: "Nur lesen", text: "Klarwert kann kein Geld bewegen und keine Orders aufgeben. Banking-PIN und TAN speichert es nie. Zugänge für den automatischen Abruf liegen verschlüsselt auf deinem Rechner." },
+      { title: "Nachprüfbar", text: "Der Quelltext ist öffentlich, unter der MIT-Lizenz. Das ermöglicht unabhängige Prüfungen, ersetzt aber keinen Sicherheitsaudit. Den gab es bisher nicht." },
     ],
     link: "Was wohin übertragen wird",
+    protection: "Wie Klarwert deine Daten schützt",
   },
   about: {
     title: "Was ist Klarwert?",

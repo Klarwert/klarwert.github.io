@@ -98,7 +98,7 @@ export const PROGRAMS: Program[] = [
     },
     better: "Du möchtest am Handy und im Browser auf dieselben Daten schauen und deine Depots ohne eigene Einrichtung verbinden.",
     betterSource: `${FF}/preise/`,
-    klarwert: "Du willst kein Konto anlegen, keine Daten auf fremden Servern haben und alle Auswertungen ohne Abo nutzen.",
+    klarwert: "Du willst kein Konto beim Anbieter der App, deine Daten auf dem eigenen Rechner speichern und alle Auswertungen ohne Abo nutzen.",
   },
   {
     id: "parqet",
@@ -161,7 +161,7 @@ export const PROGRAMS: Program[] = [
 export const KLARWERT: Record<Feature, string> = {
   preis: "Kostenlos, ohne bezahlte Stufe.",
   daten: "Verschlüsselt auf deinem Rechner. Einen Klarwert-Server gibt es nicht.",
-  konto: "Nein.",
+  konto: "Nein. Nur für den automatischen Abruf vieler Banken legst du einen kostenlosen Zugang bei Enable Banking an.",
   abruf: "Auf Wunsch: DKB, C24 und viele weitere Banken, comdirect und Scalable Capital. Alle anderen über eine Datei.",
   ausgaben: "Ja, mit Kategorien, Verträgen und Budgets.",
   depot: "Ja, mit zeit- und geldgewichteter Rendite, Dividenden und Verkäufen.",

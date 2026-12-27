@@ -1,4 +1,5 @@
 ---
+import { createHash } from "node:crypto";
 import Meldung from "../components/download/Meldung.astro";
 import Zeile from "../components/download/Zeile.astro";
 import { FIRST_START, INSTALL, LATER, LINUX, TERMINAL, fileName } from "../content/installieren";
@@ -14,6 +15,7 @@ const programs = release.assets.filter((a) => !a.name.endsWith(".json"));
 const FILE_ENDING: Partial<Record<FileKind, string>> = { deb: ".deb", rpm: ".rpm", appimage: "AppImage" };
 /** Läuft vor dem ersten Bild, damit die Seite nicht springt. Ohne JavaScript stehen alle drei Systeme untereinander. */
 const choose = `{const detect=${detectOs.toString()};const root=document.querySelector("[data-install]");const real=detect(navigator.userAgent,navigator.maxTouchPoints);const wish=location.hash.match(/^#(macos|windows|linux)/);root.dataset.real=real;root.dataset.os=wish?wish[1]:real==="phone"?"macos":real}`;
+Astro.csp?.insertScriptHash(`sha256-${createHash("sha256").update(choose).digest("base64")}`);
 ---
 
 <Layout
