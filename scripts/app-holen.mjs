@@ -7,7 +7,7 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 
-const REPO = "Klarwert/Klarwert";
+const REPO = "Thesarium/Thesarium";
 const RELEASE = ".release.json";
 const token = process.env.GITHUB_TOKEN;
 

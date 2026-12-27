@@ -2,4 +2,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://klarwert.github.io/sitemap-index.xml
+Sitemap: https://thesarium.github.io/sitemap-index.xml

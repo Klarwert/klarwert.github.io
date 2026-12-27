@@ -5,7 +5,7 @@ import { alias } from "./scripts/alias.mjs";
 import stand from "./scripts/stand.mjs";
 
 export default defineConfig({
-  site: "https://klarwert.github.io",
+  site: "https://thesarium.github.io",
   trailingSlash: "always",
   build: { inlineStylesheets: "always" },
   // Im Browser läuft nur, was beim Bauen feststand: Astro trägt auf jeder Seite die Prüfwerte ihrer Skripte ein.

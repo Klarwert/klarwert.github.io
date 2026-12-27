@@ -2,7 +2,7 @@
 #
 # Installiert Klarwert unter macOS und Linux.
 #
-#   curl -fsSL https://klarwert.github.io/install.sh | sh
+#   curl -fsSL https://thesarium.github.io/install.sh | sh
 #
 # Das Skript lädt das neueste Release von GitHub, vergleicht die SHA-256-Prüfsumme mit der Angabe von GitHub und
 # legt die App ab. Stimmt die Summe nicht, bricht es ab. Deine Daten in Klarwert fasst es nie an.
@@ -11,12 +11,12 @@
 # Linux:  nimmt .deb oder .rpm (dafür fragt sudo nach deinem Passwort), sonst das AppImage in ~/.local/bin.
 #
 # Anderer Zielordner, dann immer ohne sudo:
-#   curl -fsSL https://klarwert.github.io/install.sh | KLARWERT_ZIEL="$HOME/Apps" sh
+#   curl -fsSL https://thesarium.github.io/install.sh | KLARWERT_ZIEL="$HOME/Apps" sh
 #
 # Alles steht in Funktionen, gestartet wird erst in der letzten Zeile. Bricht der Download mittendrin ab, passiert nichts.
 
-SEITE="https://klarwert.github.io/download/"
-RELEASE="https://api.github.com/repos/Klarwert/Klarwert/releases/latest"
+SEITE="https://thesarium.github.io/download/"
+RELEASE="https://api.github.com/repos/Thesarium/Thesarium/releases/latest"
 
 sage() { printf '%s\n' "$@"; }
 abbruch() {
@@ -125,7 +125,7 @@ main() {
   adresse="${gefunden% *}"
   summe="${gefunden##* sha256:}"
   case "$adresse" in
-    https://github.com/Klarwert/Klarwert/releases/download/*) ;;
+    https://github.com/Thesarium/Thesarium/releases/download/*) ;;
     *) abbruch "Im neuesten Release fehlt die passende Datei ($endung)." ;;
   esac
   [ "${#summe}" -eq 64 ] || abbruch "GitHub nennt keine Prüfsumme. Ohne sie installiert dieses Skript nichts."

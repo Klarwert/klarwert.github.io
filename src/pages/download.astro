@@ -276,7 +276,7 @@ Astro.csp?.insertScriptHash(`sha256-${createHash("sha256").update(choose).digest
 
   /* Ist seit dem letzten Bauen ein neues Release erschienen, zeigen die Knöpfe darauf. */
   const newer = async () => {
-    const answer = await fetch("https://api.github.com/repos/Klarwert/Klarwert/releases/latest", { signal: AbortSignal.timeout(4000) });
+    const answer = await fetch("https://api.github.com/repos/Thesarium/Thesarium/releases/latest", { signal: AbortSignal.timeout(4000) });
     if (!answer.ok) return;
     const latest: { tag_name: string; published_at: string; assets: { name: string; size: number; browser_download_url: string; digest?: string }[] } = await answer.json();
     const version = latest.tag_name.replace(/^v/, "");

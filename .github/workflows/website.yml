@@ -110,5 +110,5 @@ jobs:
           PFADE: ${{ needs.bauen.outputs.geaendert }}
           SCHLUESSEL: 5b1f0c7e9a3d4c2f8e6a7d905c4b3e21
         run: |
-          jq -n --argjson pfade "$PFADE" --arg key "$SCHLUESSEL" '{host: "klarwert.github.io", key: $key, urlList: ($pfade | map("https://klarwert.github.io" + .))}' |
+          jq -n --argjson pfade "$PFADE" --arg key "$SCHLUESSEL" '{host: "thesarium.github.io", key: $key, urlList: ($pfade | map("https://thesarium.github.io" + .))}' |
             curl --fail --silent --show-error --retry 3 -H "Content-Type: application/json; charset=utf-8" --data @- https://api.indexnow.org/indexnow

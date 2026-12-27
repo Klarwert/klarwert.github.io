@@ -4,7 +4,7 @@ import { expect, test } from "@playwright/test";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 
 const DIST = "dist/";
-const SITE = "https://klarwert.github.io";
+const SITE = "https://thesarium.github.io";
 const RELEASE = JSON.parse(readFileSync(".release.json", "utf8")) as { tag: string };
 const html = readdirSync(DIST, { recursive: true, encoding: "utf8" }).filter((f) => f.endsWith(".html") && !f.startsWith("ausprobieren/app/"));
 // Kurzadressen wie /macos leiten nur weiter.
@@ -48,7 +48,7 @@ for (const { path, source } of PAGES) {
     expect(errors).toEqual([]);
     // Einzige Anfrage nach außen: die Download-Seite fragt GitHub nach der neuesten Version.
     expect([...outside]).toEqual(path === "/download/" ? ["api.github.com"] : []);
-    expect(source).not.toMatch(/<(script|iframe|img|link)[^>]+(src|href)="https?:\/\/(?!klarwert\.github\.io)[^"]+"/);
+    expect(source).not.toMatch(/<(script|iframe|img|link)[^>]+(src|href)="https?:\/\/(?!thesarium\.github\.io)[^"]+"/);
   });
 }
 

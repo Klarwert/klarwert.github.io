@@ -1,6 +1,6 @@
 # Website von Klarwert
 
-[klarwert.github.io](https://klarwert.github.io), die Website zu [Klarwert](https://github.com/Klarwert/Klarwert). Gebaut mit [Astro](https://astro.build), ohne Cookies, Statistik und fremde Skripte.
+[thesarium.github.io](https://thesarium.github.io), die Website zu [Klarwert](https://github.com/Thesarium/Thesarium). Gebaut mit [Astro](https://astro.build), ohne Cookies, Statistik und fremde Skripte.
 
 ## Pflegt sich selbst
 

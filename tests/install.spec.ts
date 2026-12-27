@@ -22,9 +22,9 @@ function tool(name: string, script: string) {
 function fakeRelease(name: string, { digest, offline = false }: { digest?: string; offline?: boolean } = {}) {
   const file = join(dir, name);
   const sum = createHash("sha256").update(readFileSync(file)).digest("hex");
-  const url = `https://github.com/Klarwert/Klarwert/releases/download/v9.9.9/${name}`;
+  const url = `https://github.com/Thesarium/Thesarium/releases/download/v9.9.9/${name}`;
   const assets = [
-    { name: "bom.json", digest: `sha256:${"0".repeat(64)}`, browser_download_url: "https://github.com/Klarwert/Klarwert/releases/download/v9.9.9/bom.json" },
+    { name: "bom.json", digest: `sha256:${"0".repeat(64)}`, browser_download_url: "https://github.com/Thesarium/Thesarium/releases/download/v9.9.9/bom.json" },
     { name, uploader: { login: "x" }, digest: digest ?? `sha256:${sum}`, browser_download_url: url },
   ];
   writeFileSync(join(dir, "release.json"), JSON.stringify({ tag_name: "v9.9.9", assets }, null, 2));

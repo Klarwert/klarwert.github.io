@@ -63,7 +63,7 @@ export const LINUX: { kind: FileKind; title: string; text: string; commands: { l
 
 export const TERMINAL = {
   title: "Lieber mit einer Zeile im Terminal?",
-  line: "curl -fsSL https://klarwert.github.io/install.sh | sh",
+  line: "curl -fsSL https://thesarium.github.io/install.sh | sh",
   text: "Die Zeile lädt ein kleines Skript und startet es. Es holt das neueste Release von GitHub, vergleicht die Prüfsumme und bricht ab, wenn sie nicht stimmt. Deine Daten fasst es nie an.",
   macos: "Klarwert landet im Ordner „Programme“, ohne Administratorrechte. Dein Mac markiert nur Dateien aus dem Browser als geladen, deshalb entfällt hier seine Rückfrage beim ersten Start. Geprüft wird dann nur die Prüfsumme von GitHub.",
   linux: "Auf Debian, Ubuntu, Fedora und openSUSE nimmt das Skript das passende Paket. Dafür fragt Linux nach deinem Passwort, das Skript kündigt es an. Auf allen anderen legt es das AppImage nach ~/.local/bin.",

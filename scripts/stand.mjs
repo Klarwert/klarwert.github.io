@@ -7,7 +7,7 @@ import { createHash } from "node:crypto";
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
-const SITE = "https://klarwert.github.io";
+const SITE = "https://thesarium.github.io";
 
 async function published() {
   try {

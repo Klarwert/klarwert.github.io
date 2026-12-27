@@ -1,7 +1,7 @@
 /** Name, Links und Angaben, die auf mehreren Seiten stehen. */
 export const SITE = {
   name: "Klarwert",
-  url: "https://klarwert.github.io",
+  url: "https://thesarium.github.io",
   /** Steht in Suchergebnissen der Startseite und in llms.txt */
   description:
     "Klarwert ist eine kostenlose, quelloffene Finanz-App für macOS, Windows und Linux. Konten, Ausgaben und Depot an einem Ort, verschlüsselt auf deinem eigenen Rechner.",
@@ -12,7 +12,7 @@ export const SITE = {
   indexNowKey: "5b1f0c7e9a3d4c2f8e6a7d905c4b3e21",
 } as const;
 
-const REPO = "https://github.com/Klarwert/Klarwert";
+const REPO = "https://github.com/Thesarium/Thesarium";
 export const LINKS = {
   repo: REPO,
   releases: `${REPO}/releases`,
@@ -35,8 +35,8 @@ export const LINKS = {
   bug: `${REPO}/issues/new?template=bug_report.yml`,
   idea: `${REPO}/issues/new?template=feature_request.yml`,
   discussions: `${REPO}/discussions`,
-  rules: "https://github.com/Klarwert/Klarwert-Community-Rules",
-  website: "https://github.com/Klarwert/klarwert.github.io",
+  rules: "https://github.com/Thesarium/Thesarium-Community-Rules",
+  website: "https://github.com/Thesarium/Thesarium.github.io",
   apple: "https://support.apple.com/de-de/102445",
 } as const;
 

@@ -92,6 +92,6 @@ test("Neue Funktionen der App stehen erst mit ihrem Release auf der Seite Sicher
 
 test("security.txt nennt den Meldeweg und ist nicht abgelaufen", () => {
   const text = read("dist/.well-known/security.txt");
-  expect(text).toMatch(/^Contact: https:\/\/github\.com\/Klarwert\/Klarwert\/security\/advisories\/new$/m);
+  expect(text).toMatch(/^Contact: https:\/\/github\.com\/Thesarium\/Thesarium\/security\/advisories\/new$/m);
   expect(new Date(/^Expires: (.+)$/m.exec(text)![1]).getTime()).toBeGreaterThan(Date.now());
 });
