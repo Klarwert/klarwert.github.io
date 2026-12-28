@@ -1,4 +1,4 @@
-# Klarwert-Website – Redesign v6 (Rotations-Beispiel jetzt vollständig CSS-only, OS-Umschalter, Repo-Org korrigiert)
+# Thesarium-Website – Redesign v6 (Rotations-Beispiel jetzt vollständig CSS-only, OS-Umschalter, Repo-Org korrigiert)
 
 Dieser Prompt ist bewusst vollständig ausformuliert – Copy-Texte, Farben, Struktur, Assets sind fertig. Nicht umformulieren, nicht neu gestalten, nicht nach Alternativen suchen. Bei echten technischen Zwängen (siehe "Wenn etwas nicht geht" unten) im Rahmen der genannten Leitplanken selbst entscheiden, nicht nachfragen.
 
@@ -10,12 +10,12 @@ Ein vorheriger Durchlauf (schwächeres Modell) hat nur den Text-/Navigations-Lay
 
 ## Repo & Ausgangslage (korrigiert)
 
-- **Website-Repo:** `https://github.com/Klarwert/klarwert.github.io` – eigene GitHub-Organisation "Klarwert" (nicht der persönliche AnselmJo-Account). Repo-Name-Konvention `<owner>.github.io` bedeutet Root-Domain-Deploy: `astro.config.mjs` braucht `site: 'https://klarwert.github.io'` **ohne** `base`-Pfad.
-- **App-Repo (Referenz für Screenshots/Feature-Fakten):** `https://github.com/Klarwert/Klarwert`.
+- **Website-Repo:** `https://github.com/Thesarium/Thesarium.github.io` – eigene GitHub-Organisation "Thesarium" (nicht der persönliche AnselmJo-Account). Repo-Name-Konvention `<owner>.github.io` bedeutet Root-Domain-Deploy: `astro.config.mjs` braucht `site: 'https://Thesarium.github.io'` **ohne** `base`-Pfad.
+- **App-Repo (Referenz für Screenshots/Feature-Fakten):** `https://github.com/Thesarium/Thesarium`.
 - **Zuerst lesen:** `AGENTS.md` und `CLAUDE.md` im Website-Repo – falls dort Konventionen zu Ordnerstruktur/Namensgebung stehen, haben die Vorrang vor Annahmen in diesem Dokument.
 - **Bestehende Struktur laut Repo-README, nicht neu erfinden:** Astro + **Tailwind CSS** (bereits im Einsatz, bleibt), vier Seiten (`Startseite` + `Windows`/`macOS`/`Linux`-Unterseiten), eine vorhandene Download-Button-Komponente mit clientseitiger OS-Erkennung in `src/components/`, zentrale Repo-Referenzen in `src/lib/repo.ts`. Dieses Redesign betrifft die **Startseite** (Hero, Trust-Leiste, Features, So-funktioniert's, Screenshots, FAQ, Footer) – die drei OS-Unterseiten bleiben inhaltlich unverändert, bekommen nur denselben Header/Footer wie die Startseite.
 - **Download, drei gleichrangige Buttons (korrigiert – nicht mehr "ein erkanntes System + Nebenlink"):** die Primär-CTA-Reihe im Hero (siehe Hero-Sektion unten) trägt `id="download"` und zeigt direkt drei optisch identische Buttons: "Windows" / "macOS" / "Linux", jeweils mit passendem Lucide-Icon, gleiche Größe, gleiches Gewicht. Kein OS-Erkennungs-Vorrang mehr. Der Sticky-Header-Button "Herunterladen" ist ein Anchor-Link `href="#download"` (`scroll-behavior: smooth`), der zu dieser Reihe scrollt – **vorher prüfen, dass die ID tatsächlich existiert und keine andere Sektion diese ID nochmal verwendet**, das war der Grund für den "landet an einem komischen Ort"-Bug.
-- **Nebenbei, niedrige Priorität:** `Klarwert/klarwert.github.io` hat GPL-3.0 als Lizenz, das App-Repo MIT – für Konsistenz auf MIT ändern, aber nicht falls das den Hauptauftrag verzögert.
+- **Nebenbei, niedrige Priorität:** `Thesarium/Thesarium.github.io` hat GPL-3.0 als Lizenz, das App-Repo MIT – für Konsistenz auf MIT ändern, aber nicht falls das den Hauptauftrag verzögert.
 
 **Sofort-Fixes, vor allem anderen, mit Beweis abschließen (siehe Definition of Done):**
 1. Logo-Bildlink reparieren (war zuletzt weiterhin kaputt).
@@ -26,8 +26,8 @@ Ein vorheriger Durchlauf (schwächeres Modell) hat nur den Text-/Navigations-Lay
 Nach Abschluss für **jeden** der folgenden Punkte explizit angeben, wo im Code er umgesetzt ist (Datei + kurzer Auszug), nicht nur "erledigt" behaupten. Ein Ergebnis, das nur Fließtext und eine Navigationsleiste zeigt, aber keinen der folgenden Punkte, gilt als **nicht umgesetzt** – unabhängig davon, ob `npm run build` fehlerfrei durchläuft:
 
 - [ ] Logo lädt sichtbar (kein gebrochenes Bild-Icon)
-- [ ] Browser-Tab zeigt Klarwert-Favicon + korrekten Titel, nicht Astro-Standard
-- [ ] Hero: SVG-Notebook-Mockup mit `klarwert-dashboard-dummy.svg` sichtbar
+- [ ] Browser-Tab zeigt Thesarium-Favicon + korrekten Titel, nicht Astro-Standard
+- [ ] Hero: SVG-Notebook-Mockup mit `thesarium-dashboard-dummy.svg` sichtbar
 - [ ] Hero: mindestens 2 der 3 `.glass-card`-Elemente sichtbar mit erkennbarem Blur-Effekt (visuell prüfen, `backdrop-filter` kann in manchen Dev-Umgebungen ohne GPU-Beschleunigung schwach wirken – Code-Vorhandensein zählt)
 - [ ] Floating-Animation der Glass Cards läuft (im Browser beobachten, nicht nur Code lesen)
 - [ ] Drei gleichrangige Download-Buttons (Windows/macOS/Linux) sichtbar, Header-Link "Herunterladen" scrollt tatsächlich zu ihnen, Ziel ist **nicht** vom Sticky-Header verdeckt (`scroll-margin-top` gesetzt und im Browser geprüft)
@@ -57,7 +57,7 @@ Diese drei Punkte einmal im Layout beheben und auf allen vier Seiten prüfen, ni
 - **OS-Umschalter oben auf jeder der drei Seiten:** drei kleine Tabs/Pills ("Windows" / "macOS" / "Linux"), aktueller Tab hervorgehoben, führt direkt zur jeweils anderen Seite – verhindert, dass jemand, der auf der falschen Seite landet, erst zurück zur Startseite muss.
 - **Version, Dateigröße, Systemanforderung** unter jedem Download-Button, aus denselben zur Build-Zeit abgerufenen GitHub-Release-Daten wie im Footer (keine zweite Datenquelle): z. B. "v1.2.0 · 84 MB · Windows 10 oder neuer".
 - **Code-/Terminal-Blöcke brauchen einen Kopieren-Button:** kleine wiederverwendbare Komponente (`<CodeBlock>` o. ä.), Lucide-"copy"-Icon oben rechts im Block, `navigator.clipboard.writeText(...)` bei Klick, kurzes visuelles Feedback (Icon wechselt kurz zu "check", z. B. 1,5 s). Betrifft insbesondere die macOS-Seite (Terminal-Befehl für Gatekeeper/Quarantäne-Attribut).
-- **macOS-Seite, ruhigere Formulierung vor dem Terminal-Befehl:** kurz erklären, warum der Schritt nötig ist, statt nur den Befehl hinzuwerfen – z. B. "Klarwert ist noch nicht kostenpflichtig code-signiert, macOS zeigt deshalb beim ersten Start eine Warnung. Einmalig folgenden Befehl im Terminal ausführen:" – beruhigend statt alarmierend, kein Verweis auf eine separate FAQ nötig, die Erklärung steht direkt davor.
+- **macOS-Seite, ruhigere Formulierung vor dem Terminal-Befehl:** kurz erklären, warum der Schritt nötig ist, statt nur den Befehl hinzuwerfen – z. B. "Thesarium ist noch nicht kostenpflichtig code-signiert, macOS zeigt deshalb beim ersten Start eine Warnung. Einmalig folgenden Befehl im Terminal ausführen:" – beruhigend statt alarmierend, kein Verweis auf eine separate FAQ nötig, die Erklärung steht direkt davor.
 - Der Inhalt des Terminal-Befehls bleibt **statischer Text im Repo**, niemals dynamisch/aus externer Quelle zusammengesetzt – Sicherheitsprinzip, siehe Abschnitt "Sicherheit" unten.
 
 ```css
@@ -98,7 +98,7 @@ Die CSS-Variablen (`:root { --petrol: ...; }`) zusätzlich in einer kleinen `src
 
 ## Design-Sprache: "Warmes Glas"
 
-Apples durchscheinende Ebenen-Optik, übersetzt in Klarwerts warme Töne statt Apples Kühl-Palette. Verbindliches Karten-Muster, überall verwendet (Hero-Karten, Feature-Karten, FAQ-Panels – nicht nur im Hero):
+Apples durchscheinende Ebenen-Optik, übersetzt in Thesariums warme Töne statt Apples Kühl-Palette. Verbindliches Karten-Muster, überall verwendet (Hero-Karten, Feature-Karten, FAQ-Panels – nicht nur im Hero):
 
 ```css
 .glass-card {
@@ -115,8 +115,8 @@ Maximal 3 gleichzeitig sichtbare `backdrop-filter`-Ebenen pro Viewport (Performa
 
 ## Assets (fertig, liegen bereit – nicht neu erzeugen)
 
-- `assets/klarwert-dashboard-dummy.svg` + `.png` + `@2x.png` – Dummy-Screenshot der Übersichtsseite (Sankey-Geldfluss, Donut-Kategorien, KPI-Karten, Transaktionsliste, mit den Design-Tokens oben gebaut). Verwenden für: Hero-Screenshot, Screenshots-Sektion. Deutlich als vorläufig markieren im HTML-Kommentar (`<!-- Platzhalter, ersetzen sobald echte Screenshots vorliegen -->`), aber **nicht** visuell als "Platzhalter" kennzeichnen (kein Wasserzeichen, kein "Demo"-Stempel) – soll wie ein echter Screenshot wirken.
-- Logo: `klarwert-logo.svg`, bereits im Repo (Bugfix siehe oben).
+- `assets/thesarium-dashboard-dummy.svg` + `.png` + `@2x.png` – Dummy-Screenshot der Übersichtsseite (Sankey-Geldfluss, Donut-Kategorien, KPI-Karten, Transaktionsliste, mit den Design-Tokens oben gebaut). Verwenden für: Hero-Screenshot, Screenshots-Sektion. Deutlich als vorläufig markieren im HTML-Kommentar (`<!-- Platzhalter, ersetzen sobald echte Screenshots vorliegen -->`), aber **nicht** visuell als "Platzhalter" kennzeichnen (kein Wasserzeichen, kein "Demo"-Stempel) – soll wie ein echter Screenshot wirken.
+- Logo: `thesarium-logo.svg`, bereits im Repo (Bugfix siehe oben).
 
 ## Hero
 
@@ -147,7 +147,7 @@ Vertrauenszeile (klein, --slate, direkt darunter):
 "Kostenlos für immer. Kein Konto, keine Cloud, kein Abo."
 ```
 
-**Rechts:** schlanker SVG-Notebook-Rahmen (selbst bauen, kein Foto-Bezel – Charcoal/Petrol-Töne, ca. 8–10px Randstärke, leicht abgerundete Ecken), Bildschirminhalt = `klarwert-dashboard-dummy.svg`, nimmt ca. 70 % der Hero-Fläche ein. Davor/darüber ragend: **drei `.glass-card`-Elemente**, Inhalt und Position exakt:
+**Rechts:** schlanker SVG-Notebook-Rahmen (selbst bauen, kein Foto-Bezel – Charcoal/Petrol-Töne, ca. 8–10px Randstärke, leicht abgerundete Ecken), Bildschirminhalt = `thesarium-dashboard-dummy.svg`, nimmt ca. 70 % der Hero-Fläche ein. Davor/darüber ragend: **drei `.glass-card`-Elemente**, Inhalt und Position exakt:
 
 ```
 Karte 1 "Budget" (oben links, leicht über den Notebook-Rand ragend):
@@ -187,11 +187,11 @@ Vier Punkte, Icons aus Lucide, Text exakt:
 
 ```
 1. Icon: upload | Import & Kategorisierung
-   "CSV oder Excel rein, Ordnung raus. Klarwert erkennt Händler und
+   "CSV oder Excel rein, Ordnung raus. Thesarium erkennt Händler und
    Kategorien automatisch – lernt dabei aus deinen eigenen Korrekturen."
 
 2. Icon: repeat | Verträge & Wiederkehrendes
-   "Alle Abos und Daueraufträge an einem Ort. Klarwert erkennt
+   "Alle Abos und Daueraufträge an einem Ort. Thesarium erkennt
    wiederkehrende Zahlungen automatisch aus deinen Buchungen."
 
 3. Icon: piggy-bank | Sparen nach Zweck
@@ -217,11 +217,11 @@ Hover: `translateY(-2px)` + Schatten-Intensität leicht erhöht, keine Farbände
 
 ```
 1. CSV oder Excel exportieren
-   "Aus deinem Online-Banking, in ein paar Klicks. Klarwert liest
+   "Aus deinem Online-Banking, in ein paar Klicks. Thesarium liest
    die gängigen deutschen Bankformate."
 
 2. Automatisch einordnen lassen
-   "Klarwert erkennt Händler, Kategorien und wiederkehrende Zahlungen –
+   "Thesarium erkennt Händler, Kategorien und wiederkehrende Zahlungen –
    lokal, ohne dass irgendwas dein Gerät verlässt."
 
 3. Alles auf einen Blick sehen
@@ -231,33 +231,33 @@ Hover: `translateY(-2px)` + Schatten-Intensität leicht erhöht, keine Farbände
 
 ## Screenshots-Sektion
 
-Überschrift: "So sieht Klarwert aus". `klarwert-dashboard-dummy.svg` groß, im selben SVG-Notebook-Rahmen wie im Hero (Komponente wiederverwenden). Kein Smartphone-Rahmen.
+Überschrift: "So sieht Thesarium aus". `thesarium-dashboard-dummy.svg` groß, im selben SVG-Notebook-Rahmen wie im Hero (Komponente wiederverwenden). Kein Smartphone-Rahmen.
 
 ## FAQ (Accordion, exakter Inhalt)
 
 ```
-Ist Klarwert wirklich kostenlos?
+Ist Thesarium wirklich kostenlos?
 "Ja, vollständig und für immer. Kein Abo, keine Pro-Version,
-keine versteckten Kosten. Klarwert ist Open Source und bleibt es."
+keine versteckten Kosten. Thesarium ist Open Source und bleibt es."
 
 Wo werden meine Daten gespeichert?
 "Ausschließlich auf deinem Gerät, in einer lokalen Datenbank.
-Klarwert hat keine Cloud, keinen Server und kein Login."
+Thesarium hat keine Cloud, keinen Server und kein Login."
 
-Verbindet sich Klarwert mit meiner Bank?
+Verbindet sich Thesarium mit meiner Bank?
 "Nein, bewusst nicht. Du exportierst deine Umsätze als CSV oder Excel
 aus deinem Online-Banking und importierst sie manuell – so bleibt die
 Kontrolle bei dir, ohne dass du Bankzugangsdaten irgendwo hinterlegst."
 
-Für welche Betriebssysteme gibt es Klarwert?
+Für welche Betriebssysteme gibt es Thesarium?
 "Windows, macOS und Linux."
 
 Ist der Code einsehbar?
-"Ja, vollständig. Klarwert ist Open Source – du kannst jede Zeile
+"Ja, vollständig. Thesarium ist Open Source – du kannst jede Zeile
 Code auf GitHub nachlesen."
 
-Unterstützt Klarwert andere Sprachen als Deutsch?
-"Aktuell ist Klarwert bewusst auf den deutschen Finanz- und
+Unterstützt Thesarium andere Sprachen als Deutsch?
+"Aktuell ist Thesarium bewusst auf den deutschen Finanz- und
 Steuerkontext ausgelegt. Weitere Sprachen sind vorbereitet,
 aber noch nicht aktiv."
 ```
@@ -266,11 +266,11 @@ Toggle: Höhe/Opacity-Transition per CSS, minimales Vanilla-JS nur für den offe
 
 ## Footer
 
-Tagline: "Klarwert – deine Finanzen, ganz bei dir." Darunter: Lizenz-Hinweis, Links zu Issues/Discussions (bestehende Templates wiederverwenden).
+Tagline: "Thesarium – deine Finanzen, ganz bei dir." Darunter: Lizenz-Hinweis, Links zu Issues/Discussions (bestehende Templates wiederverwenden).
 
 **Jahr im Footer:** dynamisch generieren (`new Date().getFullYear()` zur Build-Zeit in der Astro-Komponente), niemals hardcodiert – aktuell stand dort "2024".
 
-**Lizenz-Korrektur:** Das Repo `Klarwert/klarwert.github.io` hat aktuell GPL-3.0 als Lizenz, nicht MIT (per GitHub bestätigt). Das App-Repo `Klarwert/Klarwert` läuft unter MIT. Für Konsistenz: `LICENSE`-Datei in diesem Repo durch den MIT-Lizenztext ersetzen (Copyright-Zeile identisch zum App-Repo, `Anselm Josek`), erst danach den Footer-Text "MIT" schreiben – nicht nur den Footer-Text ändern, während GitHub weiterhin GPL-3.0 anzeigt.
+**Lizenz-Korrektur:** Das Repo `Thesarium/Thesarium.github.io` hat aktuell GPL-3.0 als Lizenz, nicht MIT (per GitHub bestätigt). Das App-Repo `Thesarium/Thesarium` läuft unter MIT. Für Konsistenz: `LICENSE`-Datei in diesem Repo durch den MIT-Lizenztext ersetzen (Copyright-Zeile identisch zum App-Repo, `Anselm Josek`), erst danach den Footer-Text "MIT" schreiben – nicht nur den Footer-Text ändern, während GitHub weiterhin GPL-3.0 anzeigt.
 
 **GitHub-Daten (Version, letzter Release, letzter Commit, Stars, Contributors):** Abruf **zur Build-Zeit** in Astro (`fetch` innerhalb der Astro-Komponente, läuft während `astro build` in der bestehenden GitHub Action), Ausgabe als statisches HTML. **Kein Client-seitiger Fetch** – sonst Verstoß gegen "kein unnötiges JavaScript" und Risiko des GitHub-API-Rate-Limits (60 Anfragen/Std./IP unauthentifiziert) bei echtem Besucherverkehr. Werte aktualisieren sich beim nächsten Deploy, nicht live – für diese Kennzahlen unproblematisch.
 
@@ -296,8 +296,8 @@ Nur bei echtem technischen Blocker (z. B. eine CSS-Eigenschaft in Zielbrowsern n
 ## Vorab geklärte Fragen (nicht nochmal aufwerfen)
 
 - **Styling:** Tailwind **behalten**, Design-Tokens zusätzlich in `tailwind.config.mjs` + `src/styles/tokens.css` (siehe oben) – siehe Korrektur ganz oben im Dokument, das war beim letzten Versuch andersrum falsch spezifiziert.
-- **Assets:** keine weiteren Platzhalterbilder generieren, nur die drei `klarwert-dashboard-dummy.*`-Dateien verwenden.
-- **Deploy:** bestehenden Workflow im Repo `Klarwert/klarwert.github.io` unverändert weiterverwenden, nicht neu aufsetzen – nur sicherstellen, dass neue Assets/Pfade damit kompatibel sind.
+- **Assets:** keine weiteren Platzhalterbilder generieren, nur die drei `thesarium-dashboard-dummy.*`-Dateien verwenden.
+- **Deploy:** bestehenden Workflow im Repo `Thesarium/Thesarium.github.io` unverändert weiterverwenden, nicht neu aufsetzen – nur sicherstellen, dass neue Assets/Pfade damit kompatibel sind.
 - **Navigation:** schlanker Sticky-Header – Logo links, Anchor-Links "Funktionen" / "So funktioniert's" / "FAQ" mittig, GitHub-Icon-Link + kompakter "Herunterladen"-Button rechts. Transparent, bekommt erst beim Scrollen den `.glass-card`-Blur-Effekt (`backdrop-filter` erst ab `scrollY > 40px` per kleinem Scroll-Listener oder CSS `@scroll-timeline`, falls unterstützt). Gilt nur für die Startseite; die drei OS-Unterseiten bekommen denselben Header/Footer, aber keine eigene Hero-Umsetzung.
 - **Internationalisierung:** nicht vorbereiten, ausschließlich Deutsch für den Launch.
 - **GitHub-Daten:** natives `fetch()` in einer Astro-Komponente zur Build-Zeit, keine `node-fetch`-Dependency. Kein API-Token nötig (öffentliche Endpunkte, unauthentifiziertes Rate-Limit reicht für einen Build-Lauf pro Deploy).
@@ -310,7 +310,7 @@ Nur bei echtem technischen Blocker (z. B. eine CSS-Eigenschaft in Zielbrowsern n
 **Struktur (eine Zeile, kein Zeilenumbruch):**
 
 ```html
-<p class="carousel-label">Klarwert erkennt automatisch:</p>
+<p class="carousel-label">Thesarium erkennt automatisch:</p>
 <div class="carousel" aria-hidden="true">
   <span class="carousel-item"><span class="mono">Rewe Sagt Danke · 42,17 €</span> <span class="arrow">→</span> <span class="badge badge-gold">Lebensmittel</span></span>
   <span class="carousel-item"><span class="mono">Miete · 1.200,00 €</span> <span class="arrow">→</span> <span class="badge badge-slate">Wohnen</span></span>
@@ -365,7 +365,7 @@ Bewusst **nicht** im Haupt-Headline verwenden – der feste, einzelne Satz dort 
 
 Realistisch eingeordnet: eine statische Astro-Seite auf GitHub Pages ohne Formulare, Login oder Backend hat eine kleine Angriffsfläche. Trotzdem sinnvoll:
 
-- **Fonts selbst hosten statt Google-Fonts-CDN.** Klarwerts eigentliche Kernaussage ist "nichts verlässt dein Gerät" – wenn die Marketing-Seite selbst bei jedem Aufruf `fonts.googleapis.com` kontaktiert (Google sieht damit Besucher-IPs), ist das ein kleiner Widerspruch zur eigenen Botschaft. Fraunces/Inter/IBM Plex Mono als Woff2-Dateien selbst im Repo ausliefern (`@font-face`), kein externer Font-Request mehr. Nebeneffekt: ein Request weniger, minimal schneller.
+- **Fonts selbst hosten statt Google-Fonts-CDN.** Thesariums eigentliche Kernaussage ist "nichts verlässt dein Gerät" – wenn die Marketing-Seite selbst bei jedem Aufruf `fonts.googleapis.com` kontaktiert (Google sieht damit Besucher-IPs), ist das ein kleiner Widerspruch zur eigenen Botschaft. Fraunces/Inter/IBM Plex Mono als Woff2-Dateien selbst im Repo ausliefern (`@font-face`), kein externer Font-Request mehr. Nebeneffekt: ein Request weniger, minimal schneller.
 - **Terminal-Befehl auf der macOS-Seite bleibt statischer Text im Repo**, nie dynamisch aus einer externen Quelle zusammengesetzt oder templated – ein Nutzer, der Befehle von einer Website kopiert und im Terminal ausführt, muss sich auf genau diesen Text verlassen können.
 - **Prüfsummen für die Downloads.** Da die Installer noch nicht code-signiert sind (siehe Backlog), zeigt Windows/macOS beim Ausführen Warnungen – ein SHA-256-Hash je Release-Datei (von der Build-Pipeline als `checksums.txt`-Release-Asset erzeugt) neben jedem Download-Button gibt sicherheitsbewussten Nutzern eine Möglichkeit, die Datei zu verifizieren. Kein Blocker für dieses Redesign, aber ein sinnvoller nächster Schritt – bei Bedarf separat einplanen.
 - **Dependabot-Alerts** für dieses Repo aktivieren (Settings → Security, ein Klick, kostenlos) – öffentliches Repo, kleine zusätzliche Absicherung gegen kompromittierte Abhängigkeiten.
@@ -375,5 +375,5 @@ Realistisch eingeordnet: eine statische Astro-Seite auf GitHub Pages ohne Formul
 
 
 1. `npm run build` fehlerfrei, `npm run dev` starten, jeden Punkt aus "Definition of Done" oben **im Browser** einzeln durchgehen – nicht nur im Code nachlesen.
-2. Screenshot der neuen Seite neben `assets/klarwert-dashboard-dummy.png` halten – wirkt es erkennbar wie dieselbe Marke? Falls nicht: zuerst Petrol/Papier/Fraunces/Mono-Verhältnis prüfen, bevor an der Struktur weitergearbeitet wird.
+2. Screenshot der neuen Seite neben `assets/thesarium-dashboard-dummy.png` halten – wirkt es erkennbar wie dieselbe Marke? Falls nicht: zuerst Petrol/Papier/Fraunces/Mono-Verhältnis prüfen, bevor an der Struktur weitergearbeitet wird.
 3. Abschlussbericht enthält für jeden Punkt der Definition of Done eine explizite Zeile "erledigt, siehe [Datei:Zeile]" – ein Bericht ohne diese Zuordnung gilt als unvollständig.

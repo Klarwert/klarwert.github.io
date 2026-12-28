@@ -1,7 +1,7 @@
 /** Zugriff auf den Stand der App in .app/: Farben, Logo und die Version, zu der die Bilder gehören. */
 import { existsSync } from "node:fs";
 import css from "@app/index.css?raw";
-import icon from "@app/assets/klarwert-icon.svg?raw";
+import icon from "@app/assets/thesarium-icon.svg?raw";
 
 /** Namen auf der Website → Namen in der App */
 const COLORS = {

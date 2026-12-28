@@ -1,4 +1,4 @@
-# Baut die Website aus dem neuesten Release von Klarwert, prüft sie und stellt sie online.
+# Baut die Website aus dem neuesten Release von Thesarium, prüft sie und stellt sie online.
 # Täglich, damit eine neue Version der App von selbst erscheint. Bei Rot bleibt die alte Fassung online.
 name: Website
 
@@ -47,7 +47,7 @@ jobs:
           echo "version=$version" >> "$GITHUB_OUTPUT"
           if [ "$version" = "$(cat src/assets/app/version.txt)" ]; then echo "bilder=aktuell" >> "$GITHUB_OUTPUT"; fi
 
-      # Klarwert zum Ausprobieren im Browser. Klappt der Bau nicht, erscheint die Website ohne diese Seite.
+      # Thesarium zum Ausprobieren im Browser. Klappt der Bau nicht, erscheint die Website ohne diese Seite.
       - run: npm run ausprobieren
 
       # Neue Bilder nur bei einer neuen Version. Scheitert das, gelten die eingecheckten.

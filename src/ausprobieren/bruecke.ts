@@ -1,5 +1,5 @@
 /**
- * Lässt Klarwert ohne Tauri im Browser laufen, für /ausprobieren/. Läuft vor der App und beantwortet ihre nativen
+ * Lässt Thesarium ohne Tauri im Browser laufen, für /ausprobieren/. Läuft vor der App und beantwortet ihre nativen
  * Aufrufe: Die Datenbank liegt nur im Arbeitsspeicher, Abrufe im Internet gibt es nicht. Vorbild: scripts/dev-web.mjs der App.
  */
 import sqlite3InitModule, { type BindableValue } from "@sqlite.org/sqlite-wasm";
@@ -31,7 +31,7 @@ let alpaca = false;
 const only = (what: string) => () => { throw new Error(`${what} gibt es nur in der installierten App.`); };
 
 const commands: Record<string, (args: Args) => unknown> = {
-  "plugin:sql|load": () => "sqlite:klarwert.db",
+  "plugin:sql|load": () => "sqlite:thesarium.db",
   "plugin:sql|execute": async ({ query, values }) => {
     const { sqlite, db } = await opened;
     const bind = bindable(values);
@@ -72,8 +72,8 @@ const commands: Record<string, (args: Args) => unknown> = {
   list_backups: () => [],
   backup_folders: () => ({ standard: "/beispiel", chosen: null, available: true }),
   removal_preview: () => [],
-  remove_klarwert: only("Das"),
-  show_klarwert_program: only("Das"),
+  remove_thesarium: only("Das"),
+  show_thesarium_program: only("Das"),
   open_bank_login: only("Den Abruf bei der Bank"),
   scalable_cli: only("Den Abruf bei Scalable"),
   http_request: only("Abrufe im Internet"),

@@ -7,7 +7,7 @@ const current = (href: string) => (here.startsWith(href) ? "page" : undefined);
 
 <header>
   <div class="wide bar">
-    <a href="/" class="brand" aria-label="Klarwert, zur Startseite"><span class="mark" set:html={logo("kopf")} /><span class="word">Klarwert</span></a>
+    <a href="/" class="brand" aria-label="Thesarium, zur Startseite"><span class="mark" set:html={logo("kopf")} /><span class="word">Thesarium</span></a>
     <nav aria-label="Hauptmenü" class="links">
       {NAV.map(({ href, label }) => <a href={href} aria-current={current(href)}>{label}</a>)}
     </nav>

@@ -30,8 +30,8 @@ export interface Program {
   /** Wann dieses Programm besser passt */
   better: string;
   betterSource: string;
-  /** Wann Klarwert besser passt, nur aus belegten Unterschieden */
-  klarwert: string;
+  /** Wann Thesarium besser passt, nur aus belegten Unterschieden */
+  thesarium: string;
   /** Name der Anleitung unter /banken/, falls es eine eigene Seite gibt */
   guide?: string;
 }
@@ -58,9 +58,9 @@ export const PROGRAMS: Program[] = [
       systeme: { text: "Windows, macOS und Linux. Dazu Apps für iPhone und Android zum Ansehen.", source: "https://www.portfolio-performance.info/download.html" },
       export: { text: "Ja, als CSV und XML.", source: `${PP}/file/export/` },
     },
-    better: "Du willst nur dein Depot auswerten, und das bis ins Detail. Portfolio Performance liest PDF-Belege von mehr als 90 Banken und Brokern, Klarwert liest keine PDFs.",
+    better: "Du willst nur dein Depot auswerten, und das bis ins Detail. Portfolio Performance liest PDF-Belege von mehr als 90 Banken und Brokern, Thesarium liest keine PDFs.",
     betterSource: `${PP}/file/import/pdf-import/`,
-    klarwert: "Du möchtest neben dem Depot auch Konten, Ausgaben, Verträge und Budgets sehen.",
+    thesarium: "Du möchtest neben dem Depot auch Konten, Ausgaben, Verträge und Budgets sehen.",
     guide: "portfolio-performance",
   },
   {
@@ -77,9 +77,9 @@ export const PROGRAMS: Program[] = [
       systeme: { text: "iPhone und Android, dazu Macs mit Apple-Chip.", source: "https://finanzguru.de/sicherheit" },
       export: { text: "Als Excel-Datei mit Plus, ohne Depot-Umsätze.", source: `${FG}/1491650` },
     },
-    better: "Du willst alles auf dem Handy erledigen und Verträge direkt in der App kündigen. Klarwert gibt es nur für den Computer.",
+    better: "Du willst alles auf dem Handy erledigen und Verträge direkt in der App kündigen. Thesarium gibt es nur für den Computer.",
     betterSource: "https://finanzguru.de/",
-    klarwert: "Deine Buchungen sollen auf deinem Rechner bleiben, und du möchtest das Depot ausführlich auswerten.",
+    thesarium: "Deine Buchungen sollen auf deinem Rechner bleiben, und du möchtest das Depot ausführlich auswerten.",
     guide: "finanzguru",
   },
   {
@@ -98,7 +98,7 @@ export const PROGRAMS: Program[] = [
     },
     better: "Du möchtest am Handy und im Browser auf dieselben Daten schauen und deine Depots ohne eigene Einrichtung verbinden.",
     betterSource: `${FF}/preise/`,
-    klarwert: "Du willst kein Konto beim Anbieter der App, deine Daten auf dem eigenen Rechner speichern und alle Auswertungen ohne Abo nutzen.",
+    thesarium: "Du willst kein Konto beim Anbieter der App, deine Daten auf dem eigenen Rechner speichern und alle Auswertungen ohne Abo nutzen.",
   },
   {
     id: "parqet",
@@ -114,9 +114,9 @@ export const PROGRAMS: Program[] = [
       systeme: { text: "Browser, iPhone und Android.", source: `${PQ}/pricing` },
       export: { text: "Als CSV mit Plus oder Investor.", source: "https://faq.parqet.com/de/articles/869437-aktivitaten-als-csv-exportieren" },
     },
-    better: "Du willst dein Depot unterwegs sehen oder wissen, welche Einzelaktien in deinen ETFs stecken. Das zeigt X-Ray in den bezahlten Stufen, Klarwert kann es nicht.",
+    better: "Du willst dein Depot unterwegs sehen oder wissen, welche Einzelaktien in deinen ETFs stecken. Das zeigt X-Ray in den bezahlten Stufen, Thesarium kann es nicht.",
     betterSource: `${PQ}/pricing`,
-    klarwert: "Du möchtest mehrere Depots ohne Abo auswerten und deine Konten und Ausgaben gleich dazu.",
+    thesarium: "Du möchtest mehrere Depots ohne Abo auswerten und deine Konten und Ausgaben gleich dazu.",
     guide: "parqet",
   },
   {
@@ -135,7 +135,7 @@ export const PROGRAMS: Program[] = [
     },
     better: "Du möchtest Depot, Konten, Schulden und Versicherungen am Handy an einem Ort sehen.",
     betterSource: "https://apps.apple.com/de/app/getquin-portfolio-tracker/id1513629447",
-    klarwert: "Du willst deine Daten jederzeit als Datei mitnehmen können und beide Renditen ohne Abo sehen.",
+    thesarium: "Du willst deine Daten jederzeit als Datei mitnehmen können und beide Renditen ohne Abo sehen.",
   },
   {
     id: "excel",
@@ -153,14 +153,14 @@ export const PROGRAMS: Program[] = [
     },
     better: "Du möchtest jede Formel selbst bestimmen und hast Freude an deiner eigenen Tabelle.",
     betterSource: `${MS}/manage-your-household-budget-in-excel`,
-    klarwert: "Du hast genug vom Abtippen. Klarwert liest dieselben CSV-Dateien und ordnet die Buchungen selbst ein. Zurück nach Excel geht es jederzeit per Export.",
+    thesarium: "Du hast genug vom Abtippen. Thesarium liest dieselben CSV-Dateien und ordnet die Buchungen selbst ein. Zurück nach Excel geht es jederzeit per Export.",
   },
 ];
 
-/** Dieselben Merkmale für Klarwert, belegt durch die Dokumentation der App */
-export const KLARWERT: Record<Feature, string> = {
+/** Dieselben Merkmale für Thesarium, belegt durch die Dokumentation der App */
+export const THESARIUM: Record<Feature, string> = {
   preis: "Kostenlos, ohne bezahlte Stufe.",
-  daten: "Verschlüsselt auf deinem Rechner. Einen Klarwert-Server gibt es nicht.",
+  daten: "Verschlüsselt auf deinem Rechner. Einen Thesarium-Server gibt es nicht.",
   konto: "Nein. Nur für den automatischen Abruf vieler Banken legst du einen kostenlosen Zugang bei Enable Banking an.",
   abruf: "Auf Wunsch: DKB, C24 und viele weitere Banken, comdirect und Scalable Capital. Alle anderen über eine Datei.",
   ausgaben: "Ja, mit Kategorien, Verträgen und Budgets.",

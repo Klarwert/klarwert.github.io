@@ -1,7 +1,7 @@
 ---
 import DownloadButton from "../components/DownloadButton.astro";
 import { DEMO } from "../lib/app";
-import { CHECKED, FEATURES, KLARWERT, PROGRAMS, type Feature } from "../content/vergleich";
+import { CHECKED, FEATURES, THESARIUM, PROGRAMS, type Feature } from "../content/vergleich";
 import Layout from "../layouts/Layout.astro";
 const keys = Object.keys(FEATURES) as Feature[];
 const checked = new Date(`${CHECKED}T12:00:00Z`).toLocaleDateString("de-DE", { day: "numeric", month: "long", year: "numeric" });
@@ -11,24 +11,24 @@ const overview: Feature[] = ["preis", "daten", "konto", "abruf", "depot", "offen
 ---
 
 <Layout
-  title="Finanz-Apps im Vergleich: Klarwert und sechs andere"
-  description={`Klarwert, Portfolio Performance, Finanzguru, Finanzfluss Copilot, Parqet, getquin und Excel im Vergleich. Jede Angabe mit Quelle, geprüft am ${checked}.`}
+  title="Finanz-Apps im Vergleich: Thesarium und sechs andere"
+  description={`Thesarium, Portfolio Performance, Finanzguru, Finanzfluss Copilot, Parqet, getquin und Excel im Vergleich. Jede Angabe mit Quelle, geprüft am ${checked}.`}
   crumbs={[{ name: "Vergleich", path: "/vergleich/" }]}
 >
   <header class="wide head">
     <h1>Welches Programm passt zu dir?</h1>
-    <p class="lead">Klarwert ist nicht für alle das Richtige. Hier steht, was es von sechs anderen Programmen unterscheidet und wann du mit einem anderen besser fährst.</p>
+    <p class="lead">Thesarium ist nicht für alle das Richtige. Hier steht, was es von sechs anderen Programmen unterscheidet und wann du mit einem anderen besser fährst.</p>
     <p class="small soft">Alle Angaben über andere stammen von deren eigenen Seiten und Einträgen im App Store, geprüft am {checked}. Jede Angabe führt zu ihrer Quelle. Preise und Funktionen können sich seitdem geändert haben.</p>
   </header>
 
   <div class="scroll" tabindex="0" role="region" aria-label="Tabelle zum Vergleichen, seitlich verschiebbar">
     <table>
-      <thead><tr><td></td><th scope="col" class="own">Klarwert</th>{PROGRAMS.map((p) => <th scope="col"><a href={`#${p.id}`}>{p.name}</a></th>)}</tr></thead>
+      <thead><tr><td></td><th scope="col" class="own">Thesarium</th>{PROGRAMS.map((p) => <th scope="col"><a href={`#${p.id}`}>{p.name}</a></th>)}</tr></thead>
       <tbody>
         {overview.map((key) => (
           <tr>
             <th scope="row">{FEATURES[key]}</th>
-            <td class="own">{KLARWERT[key]}</td>
+            <td class="own">{THESARIUM[key]}</td>
             {PROGRAMS.map(({ facts }) => <td>{facts[key] ? <a href={facts[key].source}>{facts[key].text}</a> : <span class="soft">{none}</span>}</td>)}
           </tr>
         ))}
@@ -38,11 +38,11 @@ const overview: Feature[] = ["preis", "daten", "konto", "abruf", "depot", "offen
 
   {PROGRAMS.map((p) => (
     <section class="wide" id={p.id} aria-labelledby={`${p.id}-titel`}>
-      <h2 id={`${p.id}-titel`}>Klarwert und {p.name}</h2>
+      <h2 id={`${p.id}-titel`}>Thesarium und {p.name}</h2>
       <div>
         <div class="when">
           <div><h3>{p.name} passt besser, wenn</h3><p>{p.better} <a href={p.betterSource} class="small">Quelle</a></p></div>
-          <div><h3>Klarwert passt besser, wenn</h3><p>{p.klarwert}</p></div>
+          <div><h3>Thesarium passt besser, wenn</h3><p>{p.thesarium}</p></div>
         </div>
         <details>
           <summary>Alle Angaben zu {p.name}</summary>
@@ -55,7 +55,7 @@ const overview: Feature[] = ["preis", "daten", "konto", "abruf", "depot", "offen
 
   <section class="wide try">
     <h2>Am besten probierst du es aus.</h2>
-    <div><p class="lead">Klarwert zeigt dir auf Wunsch zuerst Beispieldaten. Gefällt es dir nicht, entfernst du es in den Einstellungen samt allen Daten.</p><DownloadButton />{DEMO && <p><a href="/ausprobieren/" class="more">Erst im Browser ansehen</a></p>}</div>
+    <div><p class="lead">Thesarium zeigt dir auf Wunsch zuerst Beispieldaten. Gefällt es dir nicht, entfernst du es in den Einstellungen samt allen Daten.</p><DownloadButton />{DEMO && <p><a href="/ausprobieren/" class="more">Erst im Browser ansehen</a></p>}</div>
   </section>
 </Layout>
 

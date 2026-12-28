@@ -4,7 +4,7 @@ import { LINKS, NAV } from "../content/site";
 import { DEMO } from "../lib/app";
 import { release } from "../lib/release";
 const groups = [
-  { title: "Klarwert", links: [{ href: "/download/", label: "Herunterladen" }, ...(DEMO ? [{ href: "/ausprobieren/", label: "Ausprobieren" }] : []), ...NAV] },
+  { title: "Thesarium", links: [{ href: "/download/", label: "Herunterladen" }, ...(DEMO ? [{ href: "/ausprobieren/", label: "Ausprobieren" }] : []), ...NAV] },
   { title: "Projekt", links: [{ href: LINKS.repo, label: "Quelltext auf GitHub" }, { href: LINKS.changelog, label: "Was ist neu?" }, { href: LINKS.bug, label: "Fehler melden" }, { href: LINKS.idea, label: "Idee vorschlagen" }] },
   { title: "Sicherheit und Rechtliches", links: [{ href: "/sicherheit/", label: "Sicherheit" }, { href: "/datenschutz/", label: "Datenschutz" }, ...(IMPRINT.lines.length ? [{ href: "/impressum/", label: "Impressum" }] : []), { href: LINKS.license, label: "MIT-Lizenz" }] },
 ];
@@ -21,7 +21,7 @@ const groups = [
       ))}
     </div>
     <p class="small soft">
-      Klarwert {release.version} vom {release.dateText}. Kostenlos und quelloffen. Alle Zahlen in Bildern sind erfundene Beispieldaten.
+      Thesarium {release.version} vom {release.dateText}. Kostenlos und quelloffen. Alle Zahlen in Bildern sind erfundene Beispieldaten.
     </p>
   </div>
 </footer>

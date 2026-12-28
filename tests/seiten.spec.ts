@@ -117,7 +117,7 @@ test("Sitemap, robots.txt und llms.txt sind vollständig", () => {
   expect(urls).toEqual(findable.map((p) => p.path).sort());
   expect(readFileSync(`${DIST}robots.txt`, "utf8")).toContain(`${SITE}/sitemap-index.xml`);
   const llms = readFileSync(`${DIST}llms.txt`, "utf8");
-  for (const [, url] of llms.matchAll(/\]\((https:\/\/klarwert[^)]+)\)/g)) expect.soft(target(new URL(url)), url).toBeDefined();
+  for (const [, url] of llms.matchAll(/\]\((https:\/\/thesarium[^)]+)\)/g)) expect.soft(target(new URL(url)), url).toBeDefined();
 });
 
 test("Die Startseite kommt mit wenig JavaScript aus", async ({ page }) => {

@@ -1,5 +1,5 @@
 /**
- * Holt das neueste Release von Klarwert: die Angaben nach .release.json und den Quelltext nach .app/.
+ * Holt das neueste Release von Thesarium: die Angaben nach .release.json und den Quelltext nach .app/.
  * Daraus entstehen Bankanleitungen, Rechner, Versionsnummer und Download-Links.
  *
  * Ohne Netz gilt der letzte Stand. Fehlt auch der, bricht der Bau ab.
@@ -35,12 +35,14 @@ async function release() {
 }
 
 const { tag } = await release();
+// Bis 0.2.4 trug die App noch ihren alten Namen. Bis zum nächsten Release zeigt die Website deshalb schon den neuen Stand.
+const source = tag === "v0.2.4" ? "main" : tag;
 const present = existsSync(".app/package.json") ? `v${JSON.parse(readFileSync(".app/package.json", "utf8")).version}` : null;
 
 if (present === tag) {
-  console.log(`Klarwert ${tag} ist da.`);
+  console.log(`Thesarium ${tag} ist da.`);
 } else {
   rmSync(".app", { recursive: true, force: true });
-  execFileSync("git", ["-c", "advice.detachedHead=false", "clone", "-q", "--depth", "1", "--branch", tag, `https://github.com/${REPO}.git`, ".app"], { stdio: "inherit" });
-  console.log(`Klarwert ${tag} geholt.`);
+  execFileSync("git", ["-c", "advice.detachedHead=false", "clone", "-q", "--depth", "1", "--branch", source, `https://github.com/${REPO}.git`, ".app"], { stdio: "inherit" });
+  console.log(`Thesarium ${source} geholt.`);
 }

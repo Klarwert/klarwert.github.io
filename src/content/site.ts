@@ -1,10 +1,10 @@
 /** Name, Links und Angaben, die auf mehreren Seiten stehen. */
 export const SITE = {
-  name: "Klarwert",
+  name: "Thesarium",
   url: "https://thesarium.github.io",
   /** Steht in Suchergebnissen der Startseite und in llms.txt */
   description:
-    "Klarwert ist eine kostenlose, quelloffene Finanz-App für macOS, Windows und Linux. Konten, Ausgaben und Depot an einem Ort, verschlüsselt auf deinem eigenen Rechner.",
+    "Thesarium ist eine kostenlose, quelloffene Finanz-App für macOS, Windows und Linux. Konten, Ausgaben und Depot an einem Ort, verschlüsselt auf deinem Rechner.",
   /** Bestätigung der Website bei Google Search Console und Bing Webmaster Tools: nur den Wert eintragen. */
   googleVerification: "6RrhlIdU6ONUOdaOLvKPFE39BTdTKOB1VeL3uNdpJmk",
   bingVerification: "",

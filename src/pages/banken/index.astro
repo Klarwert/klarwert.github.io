@@ -13,8 +13,8 @@ import { bankPath, count, GROUPS, hasPage, providers } from "../../lib/anbieter"
 >
   <div class="wide page">
     <h1>So bekommst du deine Umsätze.</h1>
-    <p class="lead">Als Datei von {count} Banken, Brokern und Apps, Schritt für Schritt. Bei vielen Banken holt Klarwert sie auf Wunsch auch selbst ab. Stand {GUIDES_DATE}.</p>
-    <Suche label="Bank, Broker oder App suchen" empty={`Dafür gibt es noch keine Anleitung. Such im Online-Banking bei den Umsätzen nach „Export“ oder „CSV“. Klarwert erkennt den Aufbau meist von selbst. <a href="${LINKS.idea}">Anleitung vorschlagen</a>`}>
+    <p class="lead">Als Datei von {count} Banken, Brokern und Apps, Schritt für Schritt. Bei vielen Banken holt Thesarium sie auf Wunsch auch selbst ab. Stand {GUIDES_DATE}.</p>
+    <Suche label="Bank, Broker oder App suchen" empty={`Dafür gibt es noch keine Anleitung. Such im Online-Banking bei den Umsätzen nach „Export“ oder „CSV“. Thesarium erkennt den Aufbau meist von selbst. <a href="${LINKS.idea}">Anleitung vorschlagen</a>`}>
       {GROUPS.map(({ key, title }) => {
         const all = providers.filter((p) => p.group === key);
         const [ready, rest] = [all.filter(hasPage), all.filter((p) => !hasPage(p))];
@@ -31,7 +31,7 @@ import { bankPath, count, GROUPS, hasPage, providers } from "../../lib/anbieter"
         );
       })}
     </Suche>
-    <p class="soft text"><strong>Automatisch</strong> heißt: Klarwert kann neue Buchungen selbst abrufen, wenn du es einschaltest. <strong>Meist automatisch</strong> heißt: Das klappt bei vielen dieser Banken über Enable Banking. <a href="/datenschutz/">Was dabei übertragen wird</a></p>
+    <p class="soft text"><strong>Automatisch</strong> heißt: Thesarium kann neue Buchungen selbst abrufen, wenn du es einschaltest. <strong>Meist automatisch</strong> heißt: Das klappt bei vielen dieser Banken über Enable Banking. <a href="/datenschutz/">Was dabei übertragen wird</a></p>
   </div>
 </Layout>
 

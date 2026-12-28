@@ -12,22 +12,22 @@ export interface Step {
   action?: { label: string; href: string };
 }
 
-const NORMAL = "Das ist normal, weil Klarwert kein kostenpflichtiges Zertifikat hat.";
+const NORMAL = "Das ist normal, weil Thesarium kein kostenpflichtiges Zertifikat hat.";
 
 export const INSTALL: Record<Os, { fits: string; steps: Step[]; held?: string }> = {
   macos: {
     fits: "Für alle Macs ab macOS 10.15, mit Apple-Chip oder Intel",
     steps: [
       { title: "Öffne die geladene Datei", text: "Du findest sie im Ordner „Downloads“ oder oben rechts in deinem Browser.", picture: "datei" },
-      { title: "Zieh Klarwert auf „Programme“", text: "Im Fenster steht der Ordner manchmal auf Englisch: „Applications“. Danach kannst du das Fenster schließen.", picture: "ziehen" },
-      { title: "Öffne Klarwert einmal", text: `Du findest es im Ordner „Programme“. Dein Mac hält es zurück. Klick auf „Fertig“, nicht auf den Papierkorb. ${NORMAL}`, picture: "mac-warnung" },
+      { title: "Zieh Thesarium auf „Programme“", text: "Im Fenster steht der Ordner manchmal auf Englisch: „Applications“. Danach kannst du das Fenster schließen.", picture: "ziehen" },
+      { title: "Öffne Thesarium einmal", text: `Du findest es im Ordner „Programme“. Dein Mac hält es zurück. Klick auf „Fertig“, nicht auf den Papierkorb. ${NORMAL}`, picture: "mac-warnung" },
       {
-        title: "Erlaube Klarwert in den Einstellungen",
-        text: "Öffne die Systemeinstellungen und dort „Datenschutz & Sicherheit“. Ganz unten steht Klarwert. Klick auf „Dennoch öffnen“.",
+        title: "Erlaube Thesarium in den Einstellungen",
+        text: "Öffne die Systemeinstellungen und dort „Datenschutz & Sicherheit“. Ganz unten steht Thesarium. Klick auf „Dennoch öffnen“.",
         picture: "mac-einstellung",
         action: { label: "Diese Einstellung öffnen", href: "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Security" },
       },
-      { title: "Bestätige ein letztes Mal", text: "Klick noch einmal auf „Dennoch öffnen“ und leg den Finger auf Touch ID. Ohne Touch ID gibst du das Passwort deines Macs ein. Reagiert Klarwert danach nicht, hängt die Freigabe von macOS: Leg dann einfach noch einmal den Finger auf.", picture: "mac-rueckfrage" },
+      { title: "Bestätige ein letztes Mal", text: "Klick noch einmal auf „Dennoch öffnen“ und leg den Finger auf Touch ID. Ohne Touch ID gibst du das Passwort deines Macs ein. Reagiert Thesarium danach nicht, hängt die Freigabe von macOS: Leg dann einfach noch einmal den Finger auf.", picture: "mac-rueckfrage" },
     ],
   },
   windows: {
@@ -37,7 +37,7 @@ export const INSTALL: Record<Os, { fits: string; steps: Step[]; held?: string }>
       { title: "Öffne die geladene Datei", text: "Du findest sie im Ordner „Downloads“ oder oben rechts in deinem Browser.", picture: "datei" },
       { title: "Klick auf „Weitere Informationen“", text: `Windows zeigt ein blaues Fenster. ${NORMAL}`, picture: "win-weitere" },
       { title: "Klick auf „Trotzdem ausführen“", text: "Der Knopf erscheint erst nach dem vorigen Klick. Windows fragt nur dieses eine Mal.", picture: "win-trotzdem" },
-      { title: "Folge den Schritten", text: "Umstellen musst du nichts. Danach findest du Klarwert im Startmenü." },
+      { title: "Folge den Schritten", text: "Umstellen musst du nichts. Danach findest du Thesarium im Startmenü." },
     ],
   },
   linux: {
@@ -65,7 +65,7 @@ export const TERMINAL = {
   title: "Lieber mit einer Zeile im Terminal?",
   line: "curl -fsSL https://thesarium.github.io/install.sh | sh",
   text: "Die Zeile lädt ein kleines Skript und startet es. Es holt das neueste Release von GitHub, vergleicht die Prüfsumme und bricht ab, wenn sie nicht stimmt. Deine Daten fasst es nie an.",
-  macos: "Klarwert landet im Ordner „Programme“, ohne Administratorrechte. Dein Mac markiert nur Dateien aus dem Browser als geladen, deshalb entfällt hier seine Rückfrage beim ersten Start. Geprüft wird dann nur die Prüfsumme von GitHub.",
+  macos: "Thesarium landet im Ordner „Programme“, ohne Administratorrechte. Dein Mac markiert nur Dateien aus dem Browser als geladen, deshalb entfällt hier seine Rückfrage beim ersten Start. Geprüft wird dann nur die Prüfsumme von GitHub.",
   linux: "Auf Debian, Ubuntu, Fedora und openSUSE nimmt das Skript das passende Paket. Dafür fragt Linux nach deinem Passwort, das Skript kündigt es an. Auf allen anderen legt es das AppImage nach ~/.local/bin.",
   read: "Lies das Skript vorher. Das solltest du bei jeder solchen Zeile tun.",
 };
@@ -73,9 +73,9 @@ export const TERMINAL = {
 export const FIRST_START = {
   title: "Der erste Start",
   steps: [
-    { title: "Schau dich um oder leg los", text: "Trag deinen Namen ein und such deine Bank. Oder sieh dir Klarwert erst mit Beispieldaten an." },
-    { title: "Leg den Wiederherstellungscode ab", text: "Klarwert zeigt ihn dir einmal. Druck ihn aus, speicher ihn als Datei oder leg ihn in deinen Passwortmanager. Ohne ihn kommst du nach einem Defekt nicht mehr an deine Daten." },
-    { title: "Hol deine Umsätze", text: "Klarwert zeigt dir für deine Bank jeden Schritt, automatisch oder über eine Datei." },
+    { title: "Schau dich um oder leg los", text: "Trag deinen Namen ein und such deine Bank. Oder sieh dir Thesarium erst mit Beispieldaten an." },
+    { title: "Leg den Wiederherstellungscode ab", text: "Thesarium zeigt ihn dir einmal. Druck ihn aus, speicher ihn als Datei oder leg ihn in deinen Passwortmanager. Ohne ihn kommst du nach einem Defekt nicht mehr an deine Daten." },
+    { title: "Hol deine Umsätze", text: "Thesarium zeigt dir für deine Bank jeden Schritt, automatisch oder über eine Datei." },
   ],
 };
 
@@ -83,18 +83,18 @@ export const LATER: { id: string; title: string; text: string[] }[] = [
   {
     id: "umsteigen",
     title: "Von Version 0.1 umsteigen",
-    text: ["Installier die neue Version einfach darüber. Deine Daten bleiben. Beim ersten Start verschlüsselt Klarwert, was schon da ist, und zeigt dir deinen Wiederherstellungscode."],
+    text: ["Installier die neue Version einfach darüber. Deine Daten bleiben. Beim ersten Start verschlüsselt Thesarium, was schon da ist, und zeigt dir deinen Wiederherstellungscode."],
   },
   {
     id: "aktualisieren",
     title: "Aktualisieren",
-    text: ["Ab Version 0.2.3 geht das in Klarwert selbst: Einstellungen → Daten & App → Updates → „Jetzt aktualisieren“. Klarwert lädt die neue Version, prüft ihre Unterschrift und startet neu. Von selbst installiert es nie etwas. Schaltest du dort „Updates von selbst suchen“ ein, meldet es sich beim Start.", "Von einer älteren Version lädst du die neue einmal hier und installierst sie darüber, wie beim ersten Mal. Deine Daten bleiben."],
+    text: ["Ab Version 0.2.3 geht das in Thesarium selbst: Einstellungen → Daten & App → Updates → „Jetzt aktualisieren“. Thesarium lädt die neue Version, prüft ihre Unterschrift und startet neu. Von selbst installiert es nie etwas. Schaltest du dort „Updates von selbst suchen“ ein, meldet es sich beim Start.", "Von einer älteren Version lädst du die neue einmal hier und installierst sie darüber, wie beim ersten Mal. Deine Daten bleiben."],
   },
   {
     id: "entfernen",
     title: "Entfernen",
     text: [
-      "Öffne in Klarwert Einstellungen → Daten & App → „Klarwert zurücksetzen oder entfernen“. Du kannst von vorn anfangen, nur die App entfernen oder alles restlos löschen. Vorher siehst du jeden Ordner, der gelöscht wird. Eigene Exporte und Kopien in einer Cloud, auf Sticks oder in Time Machine löschst du selbst.",
+      "Öffne in Thesarium Einstellungen → Daten & App → „Thesarium zurücksetzen oder entfernen“. Du kannst von vorn anfangen, nur die App entfernen oder alles restlos löschen. Vorher siehst du jeden Ordner, der gelöscht wird. Eigene Exporte und Kopien in einer Cloud, auf Sticks oder in Time Machine löschst du selbst.",
       "Am Mac löscht der Papierkorb nur das Programm. Deine Daten bleiben dabei auf dem Rechner.",
     ],
   },
@@ -108,4 +108,4 @@ export const LATER: { id: string; title: string; text: string[] }[] = [
   },
 ];
 
-export const fileName = (kind: FileKind): string => release.files[kind].name || "Klarwert";
+export const fileName = (kind: FileKind): string => release.files[kind].name || "Thesarium";

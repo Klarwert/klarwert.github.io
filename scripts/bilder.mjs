@@ -1,5 +1,5 @@
 /**
- * Fotografiert Klarwert mit Beispieldaten, hell und dunkel, nach src/assets/app/.
+ * Fotografiert Thesarium mit Beispieldaten, hell und dunkel, nach src/assets/app/.
  *
  * Erst wenn alle Bilder da sind, ersetzen sie die alten. Scheitert etwas, gelten die eingecheckten weiter.
  */
@@ -56,6 +56,7 @@ const NARROW = {
   merkliste: (page) => depotCard(page, "Planung", "Merkliste"),
   umzug: async (page) => {
     await page.getByRole("button", { name: "Neue Daten holen" }).first().click();
+    await page.getByText("Bank verbinden oder Datei einlesen", { exact: true }).first().click();
     await open(page, "So kommst du an die Datei deiner Bank");
     await page.getByRole("dialog").getByPlaceholder("Bank, Broker oder App suchen").fill("Portfolio Performance");
     await page.getByRole("dialog").getByText("Portfolio Performance").first().click();

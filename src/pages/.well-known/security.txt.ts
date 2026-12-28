@@ -6,7 +6,7 @@ const HALF_YEAR = 182 * 86_400_000;
 export const GET = () =>
   new Response(
     [
-      "# Sicherheitslücke in Klarwert gefunden? Bitte über den privaten Meldeweg auf GitHub.",
+      "# Sicherheitslücke in Thesarium gefunden? Bitte über den privaten Meldeweg auf GitHub.",
       `Contact: ${LINKS.report}`,
       `Policy: ${LINKS.security}`,
       "Preferred-Languages: de, en",

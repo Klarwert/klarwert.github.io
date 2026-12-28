@@ -1,4 +1,4 @@
-/** Startet Klarwert aus .app/ als Browser-Fassung mit Beispieldaten und einer leeren Datenbank in einem eigenen Ordner. */
+/** Startet Thesarium aus .app/ als Browser-Fassung mit Beispieldaten und einer leeren Datenbank in einem eigenen Ordner. */
 import { execFileSync, spawn } from "node:child_process";
 import { existsSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -6,10 +6,10 @@ import { join } from "node:path";
 
 export async function startApp(port) {
   if (!existsSync(".app/node_modules")) execFileSync("npm", ["ci", "--ignore-scripts", "--no-audit", "--no-fund"], { cwd: ".app", stdio: "inherit" });
-  const temp = mkdtempSync(join(tmpdir(), "klarwert-website-"));
+  const temp = mkdtempSync(join(tmpdir(), "thesarium-website-"));
   const server = spawn(process.execPath, ["node_modules/vite/bin/vite.js", "--mode", "web", "--port", String(port), "--strictPort"], {
     cwd: ".app",
-    env: { ...process.env, KLARWERT_DEV_DB: join(temp, "beispiel.db") },
+    env: { ...process.env, THESARIUM_DEV_DB: join(temp, "beispiel.db") },
     stdio: "ignore",
   });
   const url = `http://localhost:${port}/`;
@@ -28,7 +28,8 @@ export async function startApp(port) {
       const page = await context.newPage();
       page.setDefaultTimeout(10_000);
       await page.goto(url);
-      await page.getByRole("button", { name: "Erst mit Beispieldaten ansehen" }).click();
+      // Der erste Aufruf übersetzt die ganze App. Auf den Rechnern von GitHub dauert das manchmal länger als zehn Sekunden.
+      await page.getByRole("button", { name: "Erst mit Beispieldaten ansehen" }).click({ timeout: 60_000 });
       await page.getByRole("heading", { name: "Geldfluss" }).waitFor({ timeout: 60_000 });
       return page;
     },

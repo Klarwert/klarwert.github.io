@@ -69,12 +69,12 @@ const others = [...same.slice(place + 1), ...same.slice(0, place)].slice(0, 6);
 
     <aside>
       <h2>Und was machst du mit der Datei?</h2>
-      <p class="lead">{p.group === "app" ? "" : "Zieh sie in Klarwert. "}{result(p)} Alles auf deinem Rechner, kostenlos.</p>
+      <p class="lead">{p.group === "app" ? "" : "Zieh sie in Thesarium. "}{result(p)} Alles auf deinem Rechner, kostenlos.</p>
       <DownloadButton />
       {p.file === "account" ? (
-        <AppBild name="transaktionen" narrow="verfuegbar" alt="Die Buchungen in Klarwert, jede mit ihrer Kategorie." sizes="(max-width: 1420px) 84vw, 1160px" />
+        <AppBild name="transaktionen" narrow="verfuegbar" alt="Die Buchungen in Thesarium, jede mit ihrer Kategorie." sizes="(max-width: 1420px) 84vw, 1160px" />
       ) : (
-        <AppBild name="depot" narrow="verlauf" alt="Das Depot in Klarwert mit Wert und eingezahltem Geld im Verlauf." sizes="(max-width: 1420px) 84vw, 1160px" />
+        <AppBild name="depot" narrow="verlauf" alt="Das Depot in Thesarium mit Wert und eingezahltem Geld im Verlauf." sizes="(max-width: 1420px) 84vw, 1160px" />
       )}
     </aside>
 

@@ -1,6 +1,6 @@
-# Website von Klarwert
+# Website von Thesarium
 
-[thesarium.github.io](https://thesarium.github.io), die Website zu [Klarwert](https://github.com/Thesarium/Thesarium). Gebaut mit [Astro](https://astro.build), ohne Cookies, Statistik und fremde Skripte.
+[thesarium.github.io](https://thesarium.github.io), die Website zu [Thesarium](https://github.com/Thesarium/Thesarium). Gebaut mit [Astro](https://astro.build), ohne Cookies, Statistik und fremde Skripte.
 
 ## Pflegt sich selbst
 
@@ -9,7 +9,7 @@ Jeden Morgen baut GitHub die Seite neu und nimmt dafür das neueste Release der 
 - Version, Dateien, Größen und Prüfsummen auf der Download-Seite
 - Bankanleitungen, Rechner samt Steuerwerten, Farben und Logo
 - Bilder der App, neu fotografiert bei jeder neuen Version
-- Klarwert zum Ausprobieren im Browser, nach jedem Bau einmal durchgeklickt. Klappt das nicht, erscheint die Website ohne diese Seite
+- Thesarium zum Ausprobieren im Browser, nach jedem Bau einmal durchgeklickt. Klappt das nicht, erscheint die Website ohne diese Seite
 - Vorschaubilder, Sitemap und `llms.txt`
 
 Vor jedem Livegang laufen alle Prüfungen. Schlägt eine fehl, bleibt die alte Fassung online und GitHub schickt eine Mail. Jeden Montag werden alle Links nach außen geprüft, tote landen in einem Issue.
@@ -40,7 +40,7 @@ npm run build         # nach dist/ bauen
 npm test              # alle Seiten prüfen, vorher bauen
 npm run lighthouse    # Geschwindigkeit messen, vorher bauen
 npm run bilder        # Bilder der App neu aufnehmen
-npm run ausprobieren  # Klarwert für den Browser bauen, für /ausprobieren/
+npm run ausprobieren  # Thesarium für den Browser bauen, für /ausprobieren/
 ```
 
 Dafür brauchst du Node 24 oder neuer und einmal `npx playwright install chromium`.

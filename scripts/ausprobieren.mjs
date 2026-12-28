@@ -1,5 +1,5 @@
 /**
- * Baut Klarwert zum Ausprobieren im Browser nach public/ausprobieren/app/ und klickt es einmal durch.
+ * Baut Thesarium zum Ausprobieren im Browser nach public/ausprobieren/app/ und klickt es einmal durch.
  *
  * Geht dabei etwas schief, gibt es keine Vorschau und die Seite /ausprobieren/ sagt das. Die übrige Website erscheint trotzdem.
  */

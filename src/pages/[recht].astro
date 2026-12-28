@@ -5,7 +5,7 @@ import Layout from "../layouts/Layout.astro";
 export const getStaticPaths = () => (IMPRINT.lines.length ? [{ params: { recht: "impressum" } }] : []);
 ---
 
-<Layout title="Impressum von Klarwert" description="Wer für die Website von Klarwert verantwortlich ist, mit Anschrift und E-Mail-Adresse." crumbs={[{ name: "Impressum", path: "/impressum/" }]} hidden>
+<Layout title="Impressum von Thesarium" description="Wer für die Website von Thesarium verantwortlich ist, mit Anschrift und E-Mail-Adresse." crumbs={[{ name: "Impressum", path: "/impressum/" }]} hidden>
   <section class="wide block">
     <h1>Impressum</h1>
     <p class="lead" style="margin-top:2rem">{IMPRINT.lines.map((line) => <>{line}<br /></>)}</p>

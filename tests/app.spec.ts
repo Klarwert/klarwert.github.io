@@ -30,7 +30,7 @@ for (const { id, tab, name, changes } of CASES)
       // Die App merkt sich Eingaben in ihrer Datenbank.
       await page.evaluate((value) => {
         const { invoke } = (window as unknown as { __TAURI_INTERNALS__: { invoke: (command: string, args: unknown) => Promise<unknown> } }).__TAURI_INTERNALS__;
-        return invoke("plugin:sql|execute", { db: "sqlite:klarwert.db", query: "insert or replace into settings (key, value) values ('calculator_inputs', $1)", values: [value] });
+        return invoke("plugin:sql|execute", { db: "sqlite:thesarium.db", query: "insert or replace into settings (key, value) values ('calculator_inputs', $1)", values: [value] });
       }, JSON.stringify({ activeTab: tab, ...change }));
       await page.reload();
       await page.getByRole("button", { name: "Rechner", exact: true }).first().click();

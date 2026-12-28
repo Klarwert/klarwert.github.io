@@ -32,7 +32,7 @@ const notes = Object.fromEntries((Object.keys(OS_NAMES) as Os[]).map((os) => [os
     const label = box.querySelector("[data-label]")!;
     const note = box.querySelector("[data-note]")!;
     if (os === "phone") {
-      note.textContent = "Klarwert läuft auf dem Computer. Schick dir den Link.";
+      note.textContent = "Thesarium läuft auf dem Computer. Schick dir den Link.";
       label.textContent = "Link teilen";
       box.querySelector("[data-icon]")!.setAttribute("d", "M9 11.5V2M4.8 6.2 9 2l4.2 4.2M3 9.5v6h12v-6");
       box.querySelector<HTMLElement>("[data-others]")!.hidden = true;

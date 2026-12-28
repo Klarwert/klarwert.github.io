@@ -19,17 +19,17 @@ Astro.csp?.insertScriptHash(`sha256-${createHash("sha256").update(choose).digest
 ---
 
 <Layout
-  title="Klarwert herunterladen für macOS, Windows und Linux"
-  description={`Klarwert ${release.version} kostenlos laden und Schritt für Schritt installieren. Für macOS, Windows und Linux, ohne Konto und ohne Terminal.`}
+  title="Thesarium herunterladen für macOS, Windows und Linux"
+  description={`Thesarium ${release.version} kostenlos laden und Schritt für Schritt installieren. Für macOS, Windows und Linux, ohne Konto und ohne Terminal.`}
   crumbs={crumbs}
   data={[software]}
 >
   <div data-install data-version={release.version}>
     <div class="wide head">
-      <h1>Klarwert installieren.</h1>
+      <h1>Thesarium installieren.</h1>
       <p class="lead">Ein Klick lädt die Datei. Danach führt dich diese Seite durch jeden Schritt, ohne Terminal.</p>
       <div class="phone card" id="handy">
-        <h2>Klarwert läuft auf dem Computer.</h2>
+        <h2>Thesarium läuft auf dem Computer.</h2>
         <p class="soft">Schick dir den Link und öffne ihn dort. Die Datei lädst du dann mit einem Klick.</p>
         <button type="button" class="button" data-share>Link teilen</button>
       </div>
@@ -266,7 +266,7 @@ Astro.csp?.insertScriptHash(`sha256-${createHash("sha256").update(choose).digest
   share.addEventListener("click", async () => {
     const url = `${location.origin}/download/`;
     try {
-      if (navigator.share) return await navigator.share({ title: "Klarwert herunterladen", url });
+      if (navigator.share) return await navigator.share({ title: "Thesarium herunterladen", url });
       await navigator.clipboard.writeText(url);
       share.textContent = "Link kopiert ✓";
     } catch {

@@ -9,10 +9,10 @@ const icon = (id: string) => logo(`${id}-${kind}-${file.replace(/\W/g, "")}`);
 
 const LABELS: Record<Picture, string> = {
   datei: `Die geladene Datei heißt ${file}.`,
-  ziehen: "Ein Fenster mit dem Symbol von Klarwert links und dem Ordner „Programme“ rechts. Ein Pfeil zeigt nach rechts.",
-  "mac-warnung": "Meldung: „Klarwert“ nicht geöffnet. Der Knopf „Fertig“ ist markiert.",
-  "mac-einstellung": "Einstellung „Datenschutz & Sicherheit“: „Klarwert“ wurde blockiert, um deinen Mac zu schützen. Der Knopf „Dennoch öffnen“ ist markiert.",
-  "mac-rueckfrage": "Meldung: „Klarwert“ öffnen? Der Knopf „Dennoch öffnen“ ist markiert.",
+  ziehen: "Ein Fenster mit dem Symbol von Thesarium links und dem Ordner „Programme“ rechts. Ein Pfeil zeigt nach rechts.",
+  "mac-warnung": "Meldung: „Thesarium“ nicht geöffnet. Der Knopf „Fertig“ ist markiert.",
+  "mac-einstellung": "Einstellung „Datenschutz & Sicherheit“: „Thesarium“ wurde blockiert, um deinen Mac zu schützen. Der Knopf „Dennoch öffnen“ ist markiert.",
+  "mac-rueckfrage": "Meldung: „Thesarium“ öffnen? Der Knopf „Dennoch öffnen“ ist markiert.",
   "win-weitere": "Blaues Fenster: Der Computer wurde durch Windows geschützt. Der Link „Weitere Informationen“ ist markiert.",
   "win-trotzdem": "Dasselbe blaue Fenster, jetzt mit dem Knopf „Trotzdem ausführen“. Er ist markiert.",
 };
@@ -27,7 +27,7 @@ const LABELS: Record<Picture, string> = {
       <div class="window">
         <i class="lights"><u /><u /><u /></i>
         <div class="drag">
-          <span><span class="logo" set:html={icon("z")} />Klarwert</span>
+          <span><span class="logo" set:html={icon("z")} />Thesarium</span>
           <svg width="96" height="36" viewBox="0 0 96 36" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18h84M74 5l14 13-14 13" /></svg>
           <span>
             <svg class="folder" viewBox="0 0 88 72"><path d="M4 14a8 8 0 0 1 8-8h19a8 8 0 0 1 6 2.6l5 5.4h34a8 8 0 0 1 8 8v36a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8z" fill="#3f9ee8" /><path d="M4 26h80v32a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8z" fill="#63b8f7" /><path d="m44 33-11 24m11-24 11 24m-19-8h16" fill="none" stroke="#2c86cf" stroke-width="4" stroke-linecap="round" /></svg>
@@ -39,8 +39,8 @@ const LABELS: Record<Picture, string> = {
     {kind === "mac-warnung" && (
       <div class="alert">
         <span class="logo" set:html={icon("w")} />
-        <b>„Klarwert“ nicht geöffnet</b>
-        <p>Apple konnte nicht überprüfen, ob „Klarwert“ frei von Schadsoftware ist, die deinen Mac beschädigen oder deine Privatsphäre verletzen kann.</p>
+        <b>„Thesarium“ nicht geöffnet</b>
+        <p>Apple konnte nicht überprüfen, ob „Thesarium“ frei von Schadsoftware ist, die deinen Mac beschädigen oder deine Privatsphäre verletzen kann.</p>
         <span class="buttons"><span class="right">Fertig</span><span>In den Papierkorb legen</span></span>
       </div>
     )}
@@ -48,13 +48,13 @@ const LABELS: Record<Picture, string> = {
       <div class="window settings">
         <i class="lights"><u /><u /><u /></i>
         <b>Datenschutz & Sicherheit</b>
-        <div class="row"><span>„Klarwert“ wurde blockiert, um deinen Mac zu schützen.</span><span class="buttons"><span class="right">Dennoch öffnen</span></span></div>
+        <div class="row"><span>„Thesarium“ wurde blockiert, um deinen Mac zu schützen.</span><span class="buttons"><span class="right">Dennoch öffnen</span></span></div>
       </div>
     )}
     {kind === "mac-rueckfrage" && (
       <div class="alert">
         <span class="logo" set:html={icon("r")} />
-        <b>„Klarwert“ öffnen?</b>
+        <b>„Thesarium“ öffnen?</b>
         <p>Öffne es nicht, außer du bist sicher, dass die Quelle vertrauenswürdig ist.</p>
         <span class="buttons"><span class="right">Dennoch öffnen</span><span>In den Papierkorb legen</span><span>Fertig</span></span>
       </div>

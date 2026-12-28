@@ -105,7 +105,7 @@ export function mistakes(p: Provider): Hint[] {
   const file = layout(p);
   return [
     /nicht in der App|App gibt nur PDF/.test(steps) && { title: "In der App gesucht", text: "Den Export gibt es im Online-Banking im Browser, am besten am Computer." },
-    /MT940/.test(steps) && { title: "MT940 gewählt", text: "Das ist ein Format für Buchhaltungsprogramme. Für Tabellen und Klarwert brauchst du CSV-CAMT." },
+    /MT940/.test(steps) && { title: "MT940 gewählt", text: "Das ist ein Format für Buchhaltungsprogramme. Für Tabellen und Thesarium brauchst du CSV-CAMT." },
     /Tage|Monate|Jahre|zurückreichen/.test(note) && { title: "Zeitraum zu kurz", text: /letzten|höchstens \d+ Tage zurück/.test(note) ? `${note} Hol dir deshalb regelmäßig eine neue Datei.` : note },
     /höchstens 365 Tage/.test(steps) && { title: "Zeitraum zu kurz", text: "Eine Abfrage reicht höchstens 365 Tage. Führ sie für jedes Jahr einmal aus." },
     /nur ein Monat/.test(steps) && { title: "Nur ein Monat in der Datei", text: "So ist es voreingestellt. Ändere den Zeitraum, bevor du exportierst." },
@@ -120,12 +120,12 @@ export function mistakes(p: Provider): Hint[] {
 export interface Way { label: string; text: string }
 /** Geht es auch ohne Datei? Dieselbe Einteilung wie in der App. */
 export function automatic(p: Provider): Way {
-  if (p.connect?.provider === "enable_banking") return { label: "Automatisch", text: "Klarwert ruft dein Konto auf Wunsch von selbst ab, kostenlos über Enable Banking. Dafür legst du einmal einen eigenen Zugang an, das dauert etwa zehn Minuten." };
-  if (p.connect?.provider === "comdirect") return { label: "Automatisch", text: "Klarwert ruft Konto und Depot über die offizielle Schnittstelle von comdirect ab. Den kostenlosen Zugang schaltest du im Online-Banking frei. Bei jedem Abruf verlangt comdirect eine TAN." };
-  if (p.connect) return { label: "Automatisch", text: "Klarwert liest dein Depot über das offizielle Programm von Scalable. Du installierst es einmal und meldest dich im Terminal an. PRIME+ brauchst du dafür nicht." };
-  if (p.group === "bank") return { label: "Meist automatisch", text: "Viele deutsche Banken kann Klarwert über Enable Banking von selbst abrufen, kostenlos. Ob deine dabei ist, siehst du in Klarwert, wenn du sie verbindest. Mit der Datei klappt es immer." };
+  if (p.connect?.provider === "enable_banking") return { label: "Automatisch", text: "Thesarium ruft dein Konto auf Wunsch von selbst ab, kostenlos über Enable Banking. Dafür legst du einmal einen eigenen Zugang an, das dauert etwa zehn Minuten." };
+  if (p.connect?.provider === "comdirect") return { label: "Automatisch", text: "Thesarium ruft Konto und Depot über die offizielle Schnittstelle von comdirect ab. Den kostenlosen Zugang schaltest du im Online-Banking frei. Bei jedem Abruf verlangt comdirect eine TAN." };
+  if (p.connect) return { label: "Automatisch", text: "Thesarium liest dein Depot über das offizielle Programm von Scalable. Du installierst es einmal und meldest dich im Terminal an. PRIME+ brauchst du dafür nicht." };
+  if (p.group === "bank") return { label: "Meist automatisch", text: "Viele deutsche Banken kann Thesarium über Enable Banking von selbst abrufen, kostenlos. Ob deine dabei ist, siehst du in Thesarium, wenn du sie verbindest. Mit der Datei klappt es immer." };
   if (p.file === "none") return { label: "Von Hand", text: "" };
-  return { label: "Per Datei", text: p.group === "app" ? "Beim Umzug genügt die Datei einmal. Danach holt Klarwert neue Buchungen von deiner Bank oder deinem Broker." : `Einen automatischen Abruf gibt es für ${shortName(p)} nicht. Hol dir ab und zu eine neue Datei. Was Klarwert schon kennt, überspringt es.` };
+  return { label: "Per Datei", text: p.group === "app" ? "Beim Umzug genügt die Datei einmal. Danach holt Thesarium neue Buchungen von deiner Bank oder deinem Broker." : `Einen automatischen Abruf gibt es für ${shortName(p)} nicht. Hol dir ab und zu eine neue Datei. Was Thesarium schon kennt, überspringt es.` };
 }
 
 export interface ConnectStep { title: string; items: string[]; command?: string; link?: { text: string; url: string } }
@@ -138,16 +138,16 @@ export function connectSteps(p: Provider): ConnectStep[] {
     const own = (login.hint as Record<string, string>)[p.id];
     return [
       { title: setup.signIn, items: [setup.signInText], link: { text: "Zu Enable Banking", url: "https://enablebanking.com/cp/applications" } },
-      { title: setup.form, items: [form.environment, form.key, "Die übrigen Felder füllst du mit den Texten, die Klarwert dir beim Verbinden zum Kopieren zeigt.", form.register.replace("auf diesen Knopf", "auf „Register“")] },
+      { title: setup.form, items: [form.environment, form.key, "Die übrigen Felder füllst du mit den Texten, die Thesarium dir beim Verbinden zum Kopieren zeigt.", form.register.replace("auf diesen Knopf", "auf „Register“")] },
       { title: fill(link.title), items: [link.open, link.choose, link.login, link.every].map(fill) },
-      { title: "In Klarwert verbinden", items: [`Wähl unter „Neue Daten holen“ ${name} und dann die heruntergeladene Datei aus.`, `Klick auf „Bei ${name} anmelden“. Es öffnet sich die Seite von Enable Banking. Dort gibst du deine Zugangsdaten ein, Enable Banking reicht sie an ${name} weiter. Klarwert bekommt sie nicht zu sehen.`, ...(own ? [own] : [])] },
+      { title: "In Thesarium verbinden", items: [`Wähl unter „Neue Daten holen“ ${name} und dann die heruntergeladene Datei aus.`, `Klick auf „Bei ${name} anmelden“. Es öffnet sich die Seite von Enable Banking. Dort gibst du deine Zugangsdaten ein, Enable Banking reicht sie an ${name} weiter. Thesarium bekommt sie nicht zu sehen.`, ...(own ? [own] : [])] },
     ];
   }
   if (p.connect?.provider === "comdirect") {
     const { activate, copy } = sync.comdirect;
     return [
       { title: activate.title, items: [activate.web, activate.path, activate.toggle] },
-      { title: "API-Daten nach Klarwert kopieren", items: [`Wähl unter „Neue Daten holen“ comdirect. ${copy.hint}`] },
+      { title: "API-Daten nach Thesarium kopieren", items: [`Wähl unter „Neue Daten holen“ comdirect. ${copy.hint}`] },
       { title: sync.comdirect.login.title, items: ["Gib Zugangsnummer und PIN ein und bestätige die TAN.", sync.comdirect.pinHint] },
     ];
   }
@@ -164,10 +164,10 @@ export function connectSteps(p: Provider): ConnectStep[] {
 
 export const result = (p: Provider): string =>
   p.file === "account"
-    ? "Klarwert ordnet die Buchungen in Kategorien ein, erkennt Verträge und Umbuchungen und zeigt dir, was diesen Monat noch übrig ist."
+    ? "Thesarium ordnet die Buchungen in Kategorien ein, erkennt Verträge und Umbuchungen und zeigt dir, was diesen Monat noch übrig ist."
     : p.id === "trade-republic"
-      ? "Klarwert füllt aus dieser einen Datei Verrechnungskonto und Depot und berechnet deine Rendite, zeit- und geldgewichtet."
-      : "Klarwert berechnet aus deinen Käufen und Verkäufen die Rendite deines Depots, zeit- und geldgewichtet, und vergleicht sie mit jedem anderen Wertpapier.";
+      ? "Thesarium füllt aus dieser einen Datei Verrechnungskonto und Depot und berechnet deine Rendite, zeit- und geldgewichtet."
+      : "Thesarium berechnet aus deinen Käufen und Verkäufen die Rendite deines Depots, zeit- und geldgewichtet, und vergleicht sie mit jedem anderen Wertpapier.";
 
 /** Kurze Auskunft in der Übersicht, wo es keine eigene Seite gibt */
 export const shortInfo = (p: Provider): string => (p.file === "none" || !p.unproven || /genauen Weg/.test(p.note?.[0] ?? "") ? (p.note?.[0] ?? p.steps[0]?.[0] ?? "") : "Es gibt einen Export. Wie die Datei aufgebaut ist, haben wir noch nicht geprüft.");

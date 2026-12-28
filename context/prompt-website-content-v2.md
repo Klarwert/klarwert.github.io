@@ -1,11 +1,11 @@
-# Klarwert-Website – Content & Struktur v2 (verifizierte Bugs + Positionierung)
+# Thesarium-Website – Content & Struktur v2 (verifizierte Bugs + Positionierung)
 
 Baut auf der bereits umgesetzten visuellen Basis (`prompt-website-redesign.md`) auf. Dieser Prompt ändert **Inhalt und Struktur**, nicht das Design-System (Farben/Typografie/Glass-Cards bleiben wie spezifiziert). Alle Texte unten sind final, nicht umformulieren.
 
 ## Teil A – Drei verifizierte Bugs (zuerst, vor jedem Content-Update)
 
 - [ ] 1. **GitHub-Stats sind auf `/download` korrekt (echte Werte), auf Start und `/windows` (vermutlich auch `/macos`, `/linux`) weiterhin `—`.** Prüfen, ob es zwei unterschiedliche Footer-Implementierungen gibt, oder ob nur eine Seite die Fetch-Funktion tatsächlich aufruft und die anderen eine statische Fallback-Version rendern. Eine einzige, wirklich geteilte Footer-Komponente auf allen Seiten.
-- [ ] 2. **Alle Repo-Links zeigen auf `AnselmJo/Klarwert`** (GitHub-Icon, "Quellcode ansehen", Issues, Discussions, Release-Link) statt `Klarwert/Klarwert`. Zentrale Repo-Referenz (`src/lib/repo.ts` laut README) korrigieren, nicht einzelne Links.
+- [ ] 2. **Alle Repo-Links zeigen auf `AnselmJo/Thesarium`** (GitHub-Icon, "Quellcode ansehen", Issues, Discussions, Release-Link) statt `Thesarium/Thesarium`. Zentrale Repo-Referenz (`src/lib/repo.ts` laut README) korrigieren, nicht einzelne Links.
 - [ ] 3. **`/download` und die drei OS-Einzelseiten (`/windows`, `/macos`, `/linux`) enthalten denselben Inhalt doppelt.** Entscheidung: `/download` wird die einzige vollständige Seite (alle drei OS hintereinander, wie aktuell schon dort vorhanden). Die drei Einzelseiten werden zu schlanken Weiterleitungen auf `/download#windows` / `/download#macos` / `/download#linux` (Anker auf die jeweilige Sektion der kombinierten Seite) – Inhalt existiert dann nur noch an einer Stelle. Alle bestehenden Links auf `/windows` etc. (Hero, andere Seiten) entsprechend auf die Anker anpassen.
 
 ## Teil B – Startseite: Subhead, neue Sektion, Feature-Gruppierung
@@ -14,7 +14,7 @@ Baut auf der bereits umgesetzten visuellen Basis (`prompt-website-redesign.md`) 
 
   ```
   Mehrere Konten, ein Depot, eine Excel-Tabelle, die nie aktuell ist –
-  und trotzdem kein wirklicher Überblick. Klarwert bringt deine Finanzen
+  und trotzdem kein wirklicher Überblick. Thesarium bringt deine Finanzen
   zusammen, ohne dass du sie einem Unternehmen anvertraust.
   ```
 
@@ -23,14 +23,14 @@ Baut auf der bereits umgesetzten visuellen Basis (`prompt-website-redesign.md`) 
   ```
   Deine Finanzdaten gehören dir.
 
-  Klarwert hat keinen Server, keine Cloud, kein Login.
+  Thesarium hat keinen Server, keine Cloud, kein Login.
   Deine Bankumsätze werden auf deinem Gerät verarbeitet – und bleiben dort.
   ```
 
   Darunter ein einfacher, reiner CSS/HTML-Ablauf (keine Grafik-Datei, kein JS – vier Textboxen mit Pfeilen dazwischen, `.glass-card`-Stil):
 
   ```
-  Online-Banking  →  CSV/Excel  →  Klarwert  →  deine lokale Datenbank
+  Online-Banking  →  CSV/Excel  →  Thesarium  →  deine lokale Datenbank
   ```
 
   Darunter klein, `--slate`: `✕ keine Cloud · ✕ kein Login · ✕ kein Tracking`
@@ -53,13 +53,13 @@ Baut auf der bereits umgesetzten visuellen Basis (`prompt-website-redesign.md`) 
   ```
   Wenn im März die Steuererklärung ansteht
 
-  Klarwert hat deine relevanten Buchungen bereits kategorisiert und
+  Thesarium hat deine relevanten Buchungen bereits kategorisiert und
   zugeordnet. Ausgaben → Kategorien → steuerrelevante Positionen →
-  Unterlagen für den Steuerberater. Vorsichtig formuliert: Klarwert
+  Unterlagen für den Steuerberater. Vorsichtig formuliert: Thesarium
   bereitet vor, es ersetzt keine Steuerberatung.
   ```
 
-- [ ] 7. **Annotierter Screenshot statt reinem Bild**, im "So sieht Klarwert aus"-Bereich: vier native `<details>`/`<summary>`-Elemente absolut über dem bestehenden `klarwert-dashboard-dummy.svg` positioniert (kleiner runder Marker mit Zahl als `<summary>`, Tooltip-Text als aufklappbarer Inhalt) – **kein JavaScript**, nativ tastaturbedienbar und screenreader-zugänglich per Default:
+- [ ] 7. **Annotierter Screenshot statt reinem Bild**, im "So sieht Thesarium aus"-Bereich: vier native `<details>`/`<summary>`-Elemente absolut über dem bestehenden `thesarium-dashboard-dummy.svg` positioniert (kleiner runder Marker mit Zahl als `<summary>`, Tooltip-Text als aufklappbarer Inhalt) – **kein JavaScript**, nativ tastaturbedienbar und screenreader-zugänglich per Default:
 
   ```
   ① Geldfluss — „Wo ist dein Geld diesen Monat hingeflossen?“
@@ -73,7 +73,7 @@ Baut auf der bereits umgesetzten visuellen Basis (`prompt-website-redesign.md`) 
   ```
   Du musst uns nicht vertrauen.
 
-  Klarwert ist Open Source. Du kannst selbst überprüfen, welche Daten
+  Thesarium ist Open Source. Du kannst selbst überprüfen, welche Daten
   gespeichert werden, wie der Import funktioniert und ob irgendetwas
   an einen Server gesendet wird.
 
@@ -83,13 +83,13 @@ Baut auf der bereits umgesetzten visuellen Basis (`prompt-website-redesign.md`) 
 - [ ] 9. **"Für wen"-Sektion**, neu, vor der FAQ:
 
   ```
-  Klarwert ist für dich, wenn du …
+  Thesarium ist für dich, wenn du …
   – mehrere Konten oder ein Depot hast und den Überblick verlierst
   – bisher Excel oder mehrere Apps für deine Finanzen nutzt
   – deine Bankzugangsdaten keiner weiteren App geben willst
   – lieber selbst entscheidest, statt dir Empfehlungen geben zu lassen
 
-  Klarwert ist nicht für dich, wenn du …
+  Thesarium ist nicht für dich, wenn du …
   – deine Konten automatisch synchronisiert haben willst
   – eine fertige Anlageberatung erwartest
   ```
@@ -106,35 +106,35 @@ Baut auf der bereits umgesetzten visuellen Basis (`prompt-website-redesign.md`) 
 Ersetzt die bestehenden 6 Fragen durch diese 7 (Reihenfolge wie unten):
 
 ```
-Ist Klarwert wirklich kostenlos?
+Ist Thesarium wirklich kostenlos?
 Ja, vollständig und für immer. Kein Abo, keine Pro-Version,
-keine versteckten Kosten. Klarwert ist Open Source und bleibt es.
+keine versteckten Kosten. Thesarium ist Open Source und bleibt es.
 
-Warum verbindet sich Klarwert nicht direkt mit meiner Bank?
+Warum verbindet sich Thesarium nicht direkt mit meiner Bank?
 Bewusste Entscheidung: der Export dauert bei den meisten Banken nur
 wenige Klicks. Dafür gibst du niemals deine Bankzugangsdaten weiter,
 und deine Daten landen auf keinem fremden Server.
 
 Muss ich meine Umsätze jedes Mal komplett neu importieren?
-Nein – Klarwert erkennt bereits importierte Buchungen automatisch
+Nein – Thesarium erkennt bereits importierte Buchungen automatisch
 und überspringt sie. Du kannst dieselbe Exportdatei jederzeit
 erneut importieren, ohne Duplikate zu erzeugen.
 
-Was passiert mit meinen Daten, wenn ich Klarwert lösche?
+Was passiert mit meinen Daten, wenn ich Thesarium lösche?
 Nichts weiter – deine Daten liegen in einer einzelnen Datei auf
 deinem Gerät. Löschst du die App, bleibt diese Datei, bis du sie
 selbst löschst oder vorher exportierst.
 
-Was passiert, wenn Klarwert irgendwann nicht mehr weiterentwickelt wird?
-Klarwert bleibt funktionsfähig, weil alles lokal auf deinem Gerät
+Was passiert, wenn Thesarium irgendwann nicht mehr weiterentwickelt wird?
+Thesarium bleibt funktionsfähig, weil alles lokal auf deinem Gerät
 läuft, unabhängig von uns. Und weil der Code offen ist, kann jeder –
 auch du – die Entwicklung fortführen.
 
-Für welche Betriebssysteme gibt es Klarwert?
+Für welche Betriebssysteme gibt es Thesarium?
 Windows, macOS und Linux.
 
-Unterstützt Klarwert andere Sprachen als Deutsch?
-Aktuell ist Klarwert bewusst auf den deutschen Finanz- und
+Unterstützt Thesarium andere Sprachen als Deutsch?
+Aktuell ist Thesarium bewusst auf den deutschen Finanz- und
 Steuerkontext ausgelegt. Weitere Sprachen sind vorbereitet,
 aber noch nicht aktiv.
 ```
@@ -146,7 +146,7 @@ aber noch nicht aktiv.
   ```
   Deine Daten. Dein Rechner.
 
-  |                          | Klarwert |
+  |                          | Thesarium |
   |--------------------------|----------|
   | Cloud                    | ❌       |
   | Benutzerkonto            | ❌       |
@@ -156,11 +156,11 @@ aber noch nicht aktiv.
   | Lokale Datenbank         | ✅       |
   | Open Source              | ✅       |
 
-  Was Klarwert lokal speichert
+  Was Thesarium lokal speichert
   [kurz: Kontobewegungen, Kategorien, Verträge, Einstellungen –
   alles in einer lokalen SQLite-Datei]
 
-  Was Klarwert niemals überträgt
+  Was Thesarium niemals überträgt
   [Bankzugangsdaten, Kontostände, Transaktionsdetails]
 
   Welche Netzwerkverbindungen die App überhaupt nutzt

@@ -1,5 +1,5 @@
 ---
-/** Klarwert mit Beispieldaten im Browser. Gibt es nur, wenn scripts/ausprobieren.mjs die Vorschau gebaut hat. */
+/** Thesarium mit Beispieldaten im Browser. Gibt es nur, wenn scripts/ausprobieren.mjs die Vorschau gebaut hat. */
 import AppBild from "../../components/AppBild.astro";
 import DownloadButton from "../../components/DownloadButton.astro";
 import Layout from "../../layouts/Layout.astro";
@@ -8,21 +8,21 @@ export const getStaticPaths = () => (DEMO ? [{ params: { seite: undefined } }] :
 ---
 
 <Layout
-  title="Klarwert ausprobieren, ohne Installation"
-  description="Klarwert mit Beispieldaten direkt im Browser ansehen: Übersicht, Depot, Budgets und Rechner. Ohne Konto und ohne Installation, nichts wird gespeichert."
+  title="Thesarium ausprobieren, ohne Installation"
+  description="Thesarium mit Beispieldaten direkt im Browser ansehen: Übersicht, Depot, Budgets und Rechner. Ohne Konto und ohne Installation, nichts wird gespeichert."
   crumbs={[{ name: "Ausprobieren", path: "/ausprobieren/" }]}
 >
   <div class="wide page">
     <header>
       <h1>Sieh dich erst mal um.</h1>
       <div>
-        <p class="lead">Das ist Klarwert mit erfundenen Beispieldaten, direkt im Browser. Klick dich durch, kaputt machen kannst du nichts.</p>
+        <p class="lead">Das ist Thesarium mit erfundenen Beispieldaten, direkt im Browser. Klick dich durch, kaputt machen kannst du nichts.</p>
         <noscript><p>Dafür muss JavaScript eingeschaltet sein.</p></noscript>
         <button type="button" class="button" data-open>Beispiel öffnen</button>
         <p class="small soft">Lädt etwa 1 MB. Nach dem Schließen ist alles wieder weg.</p>
       </div>
     </header>
-    <AppBild name="uebersicht" narrow="vermoegen" alt="Die Übersicht von Klarwert mit Vermögen, Konten und Depot, gefüllt mit Beispieldaten." sizes="(max-width: 1420px) 92vw, 1320px" eager />
+    <AppBild name="uebersicht" narrow="vermoegen" alt="Die Übersicht von Thesarium mit Vermögen, Konten und Depot, gefüllt mit Beispieldaten." sizes="(max-width: 1420px) 92vw, 1320px" eager />
     <section>
       <h2>Was hier fehlt</h2>
       <div>
@@ -32,7 +32,7 @@ export const getStaticPaths = () => (DEMO ? [{ params: { seite: undefined } }] :
     </section>
   </div>
 
-  <dialog aria-label="Klarwert mit Beispieldaten" data-demo>
+  <dialog aria-label="Thesarium mit Beispieldaten" data-demo>
     <div class="strip">
       <p><strong>Beispieldaten.</strong> <span>Nichts wird gespeichert.</span></p>
       <a class="button slim" href="/download/">Herunterladen</a>
@@ -45,7 +45,7 @@ export const getStaticPaths = () => (DEMO ? [{ params: { seite: undefined } }] :
   const demo = document.querySelector<HTMLDialogElement>("[data-demo]")!;
   document.querySelector("[data-open]")!.addEventListener("click", () => {
     const frame = document.createElement("iframe");
-    frame.title = "Klarwert mit Beispieldaten";
+    frame.title = "Thesarium mit Beispieldaten";
     frame.src = "/ausprobieren/app/";
     demo.append(frame);
     demo.showModal();

@@ -1,4 +1,4 @@
-/** Klarwert im Browser: öffnet mit Beispieldaten, fragt nichts im Internet ab und vergisst alles beim Schließen. */
+/** Thesarium im Browser: öffnet mit Beispieldaten, fragt nichts im Internet ab und vergisst alles beim Schließen. */
 import { expect, test } from "@playwright/test";
 import { existsSync } from "node:fs";
 
