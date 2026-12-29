@@ -123,6 +123,8 @@ export function automatic(p: Provider): Way {
   if (p.connect?.provider === "enable_banking") return { label: "Automatisch", text: "Thesarium ruft dein Konto auf Wunsch von selbst ab, kostenlos über Enable Banking. Dafür legst du einmal einen eigenen Zugang an, das dauert etwa zehn Minuten." };
   if (p.connect?.provider === "comdirect") return { label: "Automatisch", text: "Thesarium ruft Konto und Depot über die offizielle Schnittstelle von comdirect ab. Den kostenlosen Zugang schaltest du im Online-Banking frei. Bei jedem Abruf verlangt comdirect eine TAN." };
   if (p.connect) return { label: "Automatisch", text: "Thesarium liest dein Depot über das offizielle Programm von Scalable. Du installierst es einmal und meldest dich im Terminal an. PRIME+ brauchst du dafür nicht." };
+  if (p.fints && p.file === "none") return { label: "Automatisch", text: `Thesarium liest den Bestand bei ${shortName(p)} direkt über FinTS ab, mit aktuellen Kursen, aber ohne Käufe, Verkäufe oder Dividenden. Einen eigenen Zugang brauchst du dafür nicht, nur Anmeldename und PIN deines Online-Bankings. Manche Banken lassen ein neues Programm wie Thesarium erst einige Wochen nach dessen Erscheinen zu.` };
+  if (p.fints) return { label: "Automatisch", text: `Thesarium ruft ${shortName(p)} direkt über FinTS ab, ohne Dienst dazwischen und ohne eigenen Zugang. Dafür reichen Anmeldename und PIN deines Online-Bankings. Manche Banken lassen ein neues Programm wie Thesarium erst einige Wochen nach dessen Erscheinen zu.` };
   if (p.group === "bank") return { label: "Meist automatisch", text: "Viele deutsche Banken kann Thesarium über Enable Banking von selbst abrufen, kostenlos. Ob deine dabei ist, siehst du in Thesarium, wenn du sie verbindest. Mit der Datei klappt es immer." };
   if (p.file === "none") return { label: "Von Hand", text: "" };
   return { label: "Per Datei", text: p.group === "app" ? "Beim Umzug genügt die Datei einmal. Danach holt Thesarium neue Buchungen von deiner Bank oder deinem Broker." : `Einen automatischen Abruf gibt es für ${shortName(p)} nicht. Hol dir ab und zu eine neue Datei. Was Thesarium schon kennt, überspringt es.` };
@@ -170,5 +172,10 @@ export const result = (p: Provider): string =>
       : "Thesarium berechnet aus deinen Käufen und Verkäufen die Rendite deines Depots, zeit- und geldgewichtet, und vergleicht sie mit jedem anderen Wertpapier.";
 
 /** Kurze Auskunft in der Übersicht, wo es keine eigene Seite gibt */
-export const shortInfo = (p: Provider): string => (p.file === "none" || !p.unproven || /genauen Weg/.test(p.note?.[0] ?? "") ? (p.note?.[0] ?? p.steps[0]?.[0] ?? "") : "Es gibt einen Export. Wie die Datei aufgebaut ist, haben wir noch nicht geprüft.");
+export const shortInfo = (p: Provider): string =>
+  p.fints && p.file === "none"
+    ? "Direkt über FinTS automatisch: Bestand mit aktuellen Kursen, aber keine Käufe, Verkäufe oder Dividenden. Einen eigenen Zugang brauchst du nicht."
+    : p.file === "none" || !p.unproven || /genauen Weg/.test(p.note?.[0] ?? "")
+      ? (p.note?.[0] ?? p.steps[0]?.[0] ?? "")
+      : "Es gibt einen Export. Wie die Datei aufgebaut ist, haben wir noch nicht geprüft.";
 export const reportUrl = (p: Provider): string => `${LINKS.bug}&title=${encodeURIComponent(`Anleitung ${shortName(p)}: `)}`;

@@ -10,6 +10,7 @@ export const PRIVACY = {
     rows: [
       ["Bankkonten abrufen", "Enable Banking und darüber deine Bank", "Kontonummern und Zeitraum hin, Buchungen und Kontostand zurück. Enable Banking leitet beides weiter und sieht es dabei. Zum Anmelden gibst du deine Zugangsdaten auf der Seite von Enable Banking ein, bei manchen Banken auf deren eigener Seite. Thesarium bekommt sie nicht zu sehen."],
       ["comdirect abrufen", "comdirect", "Zugangsnummer, PIN, TAN und deine API-Daten hin, Buchungen, Kontostand und Depotbestand zurück. Die PIN tippst du in Thesarium ein. Sie geht nur an comdirect und wird nicht gespeichert."],
+      ["Direkt über FinTS abrufen", "Der Server deiner Bank, ohne Dienst dazwischen", "Anmeldename, PIN und Zeitraum hin, Buchungen, Kontostand oder Depotbestand zurück. Die PIN tippst du in Thesarium ein. Sie geht nur an deine Bank und wird nicht gespeichert."],
       ["Scalable Capital abrufen", "Scalable, über dessen eigenes Programm auf deinem Rechner", "Bestand, Buchungen und Guthaben zurück"],
       ["Kurse laden", "Yahoo Finance oder Alpaca", "Kennungen und Namen deiner Wertpapiere, keine Stückzahlen und keine Beträge"],
       ["Kurssymbol suchen, wenn Yahoo keins kennt", "OpenFIGI, ein offenes Verzeichnis von Bloomberg", "Nur die ISIN oder WKN des Wertpapiers. Gehört zum Schalter für Kurse."],
@@ -38,6 +39,13 @@ export const PRIVACY = {
         text: ["Thesarium spricht direkt mit der Bank, ohne Dienst dazwischen. Sie hat deine Kontodaten ohnehin und bewahrt sie nach den gesetzlichen Fristen auf."],
         end: "In Thesarium mit „Trennen“. Den API-Zugang selbst verwaltest du bei comdirect",
         links: [["Datenschutzhinweise", "https://www.comdirect.de/datenschutzhinweise"]],
+      },
+      {
+        name: "Deine Bank über FinTS",
+        who: "Die Bank, die du beim Einrichten auswählst, etwa DKB, Sparkasse oder Volksbank.",
+        text: ["Thesarium spricht direkt mit ihr, ohne Dienst dazwischen, genau wie bei comdirect. Sie hat deine Kontodaten ohnehin und bewahrt sie nach den gesetzlichen Fristen auf."],
+        end: "In Thesarium mit „Trennen“",
+        links: [],
       },
       {
         name: "Scalable Capital",

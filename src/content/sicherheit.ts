@@ -57,15 +57,15 @@ export const SECURITY = {
       id: "bankverbindungen",
       title: "Automatische Bankverbindungen",
       text: [
-        "Ab Werk ist keine eingerichtet. Die meisten Banken fragt Thesarium über Enable Banking ab, comdirect direkt und Scalable Capital über dessen eigenes Programm.",
-        "Thesarium liest nur. Adressen für Überweisungen und Orders fehlen auf der Liste dessen, was es überhaupt aufrufen kann. Bei comdirect kommt es allein auf diese Liste an, denn einen reinen Lesezugang bietet die Bank nicht.",
+        "Ab Werk ist keine eingerichtet. Die meisten Banken fragt Thesarium über Enable Banking ab, viele auch direkt über FinTS, comdirect über dessen eigene Schnittstelle und Scalable Capital über dessen eigenes Programm.",
+        "Thesarium liest nur. Adressen für Überweisungen und Orders fehlen auf der Liste dessen, was es überhaupt aufrufen kann. Bei comdirect und FinTS kommt es allein auf diese Liste an, denn einen reinen Lesezugang bieten die Banken nicht.",
       ],
       link: { text: "Wie der Abruf funktioniert", url: LINKS.sync },
     },
     {
       id: "dienste",
       title: "Externe Finanzdienstleister",
-      text: ["Für Banken sind das Enable Banking, comdirect und Scalable Capital, für Kurse Yahoo Finance oder Alpaca und das Verzeichnis OpenFIGI. Wer dahintersteckt, was der Dienst erfährt und wie lange er es behält, steht beim Datenschutz."],
+      text: ["Für Banken sind das Enable Banking, comdirect und Scalable Capital, über FinTS deine Bank direkt, für Kurse Yahoo Finance oder Alpaca und das Verzeichnis OpenFIGI. Wer dahintersteckt, was der Dienst erfährt und wie lange er es behält, steht beim Datenschutz."],
       link: { text: "Alle Dienste im Einzelnen", url: "/datenschutz/#dienste" },
     },
     {
@@ -75,6 +75,7 @@ export const SECURITY = {
         "Über Enable Banking darf Thesarium Kontostände und Buchungen lesen, bis die Freigabe abläuft, meist nach 180 Tagen. Mit „Trennen“ beendest du sie vorher. Deine Buchungen bleiben.",
         ...since("Anmelden kannst du dich im eigenen Browser. Dort siehst du die Adresse, und dein Passwortmanager erkennt falsche Seiten. Wie lange die Freigabe gilt, wählst du selbst: 30 Tage, 90 Tage oder so lange, wie die Bank erlaubt."),
         "Banking-PIN und TAN speichert Thesarium nie. Schlüssel und API-Daten, die du für den automatischen Abruf hinterlegst, liegen verschlüsselt auf deinem Rechner. Thesarium zeigt sie danach nicht mehr an.",
+        "Bei FinTS stoppt Thesarium nach zwei falschen PIN-Versuchen, bis du bestätigst, dass du dich bei deiner Bank anmelden konntest. So sperrt es dein Online-Banking nicht.",
         ...since("Unter Einstellungen → Sicherheit siehst du alle Verbindungen mit Weg, Rechten und Ablaufdatum. Dort schaltest du jede einzeln ab oder mit „Alle trennen“ alle auf einmal."),
       ],
       link: { text: "Umgang mit Zugangsdaten", url: LINKS.encryption },
@@ -82,7 +83,7 @@ export const SECURITY = {
     {
       id: "netzwerk",
       title: "Netzwerkverbindungen",
-      text: ["Für Banken und Kurse kennt Thesarium eine feste Liste von Adressen. Alles andere lehnt es ab, auch Umleitungen. Übertragen wird nur verschlüsselt."],
+      text: ["Für Banken, auch über FinTS, und für Kurse kennt Thesarium eine feste Liste von Adressen. Alles andere lehnt es ab, auch Umleitungen. Übertragen wird nur verschlüsselt."],
       link: { text: "Die Liste im Quelltext", url: LINKS.rulesList },
     },
     {
