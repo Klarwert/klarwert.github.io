@@ -6,7 +6,7 @@ export const SITE = {
   description:
     "Thesarium ist eine kostenlose, quelloffene Finanz-App für macOS, Windows und Linux. Konten, Ausgaben und Depot an einem Ort, verschlüsselt auf deinem Rechner.",
   /** Bestätigung der Website bei Google Search Console und Bing Webmaster Tools: nur den Wert eintragen. */
-  googleVerification: "6RrhlIdU6ONUOdaOLvKPFE39BTdTKOB1VeL3uNdpJmk",
+  googleVerification: "YEkZd0MNKPUdYCnyMOtILNSI456fA4oNE3dOw1mF76M",
   bingVerification: "",
   /** Öffentlicher Schlüssel für IndexNow, liegt gleichlautend in public/<schlüssel>.txt */
   indexNowKey: "5b1f0c7e9a3d4c2f8e6a7d905c4b3e21",
